@@ -14,32 +14,40 @@ import (
 const EveryApp = ""
 
 // apps reads the tablet and shows the list (FR-060).
-func (s *Session) apps(ctx context.Context) screen {
-	catalogue, instead := s.published(ctx, s.apps)
-	if instead != nil {
-		return instead
+func (s *Session) apps(context.Context) screen { return s.list("") }
+
+// list is that screen with what a refresh brought, if there was one.
+func (s *Session) list(news string) screen {
+	return func(ctx context.Context) screen {
+		catalogue, instead := s.published(ctx, s.list(news))
+		if instead != nil {
+			return instead
+		}
+		selection, err := read(ctx, s, func(ctx context.Context, l *application.Link) (domain.Selection, error) {
+			return application.ListApps(ctx, l, catalogue.Apps)
+		})
+		if err != nil {
+			return s.unread(err)
+		}
+		facts, err := read(ctx, s, application.ReadFacts)
+		if err != nil {
+			return s.unread(err)
+		}
+		return s.choose(selection, facts, news)
 	}
-	selection, err := read(ctx, s, func(ctx context.Context, l *application.Link) (domain.Selection, error) {
-		return application.ListApps(ctx, l, catalogue.Apps)
-	})
-	if err != nil {
-		return s.unread(err)
-	}
-	facts, err := read(ctx, s, application.ReadFacts)
-	if err != nil {
-		return s.unread(err)
-	}
-	return s.choose(selection, facts)
 }
 
-func (s *Session) choose(selection domain.Selection, facts application.Facts) screen {
+func (s *Session) choose(selection domain.Selection, facts application.Facts, news string) screen {
 	return func(ctx context.Context) screen {
 		// The boxes as they stand when it is come back to.
-		here := func(context.Context) screen { return s.choose(selection, facts) }
+		here := func(context.Context) screen { return s.choose(selection, facts, news) }
 		title := chooseTitle(selection)
-		ways := []way{{action("tablet", "Tablet"), s.tablet}}
+		ways := []way{{action("tablet", "Tablet"), s.tablet}, {action("refresh", "Refresh"), s.refresh}}
 		scene := func() Scene {
-			shown := Scene{Screen: screenApps, Title: title, Note: totalsNote(selection), Actions: []Action{ways[0].Action}}
+			shown := Scene{
+				Screen: screenApps, Title: title, Lead: news, Note: totalsNote(selection),
+				Actions: []Action{ways[0].Action, ways[1].Action},
+			}
 			if len(selection.ToInstall()) > 0 {
 				shown.Actions = append(shown.Actions, goAhead("install", "Install"))
 			}

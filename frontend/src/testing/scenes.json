@@ -11,6 +11,11 @@
     "key": "tablet",
     "label": "Tablet",
     "kind": ""
+   },
+   {
+    "key": "refresh",
+    "label": "Refresh",
+    "kind": ""
    }
   ],
   "wait": false,
@@ -104,6 +109,11 @@
    {
     "key": "tablet",
     "label": "Tablet",
+    "kind": ""
+   },
+   {
+    "key": "refresh",
+    "label": "Refresh",
     "kind": ""
    },
    {
@@ -203,6 +213,11 @@
    {
     "key": "tablet",
     "label": "Tablet",
+    "kind": ""
+   },
+   {
+    "key": "refresh",
+    "label": "Refresh",
     "kind": ""
    },
    {
@@ -1471,6 +1486,105 @@
   "progress": {
    "percent": 0,
    "status": "Removing the apps, AppLoad and xovi. The tablet's screen restarts."
+  }
+ },
+ "refreshed": {
+  "serial": 0,
+  "page": 0,
+  "screen": "apps",
+  "title": "Choose your apps",
+  "lead": "New on the list: InkGem, WildFolio.",
+  "note": "Tick an app to install it",
+  "actions": [
+   {
+    "key": "tablet",
+    "label": "Tablet",
+    "kind": ""
+   },
+   {
+    "key": "refresh",
+    "label": "Refresh",
+    "kind": ""
+   }
+  ],
+  "wait": false,
+  "list": {
+   "rows": [
+    {
+     "id": "inkquirer",
+     "name": "The Inkquirer",
+     "line": "A newspaper",
+     "icon": "data:image/png;base64,iVBORw0=",
+     "state": [
+      "7 MB"
+     ],
+     "new": false,
+     "on": false,
+     "fixed": false
+    },
+    {
+     "id": "inkboard",
+     "name": "InkBoard",
+     "line": "A dashboard",
+     "icon": "data:image/png;base64,iVBORw0=",
+     "state": [
+      "6 MB"
+     ],
+     "new": false,
+     "on": false,
+     "fixed": false
+    },
+    {
+     "id": "curiovault",
+     "name": "CurioVault",
+     "line": "An illustrated encyclopaedia",
+     "icon": "data:image/png;base64,iVBORw0=",
+     "state": [
+      "11 MB"
+     ],
+     "new": false,
+     "on": false,
+     "fixed": false
+    },
+    {
+     "id": "inkcosmos",
+     "name": "InkCosmos",
+     "line": "A tour of the universe",
+     "icon": "data:image/png;base64,iVBORw0=",
+     "state": [
+      "123 MB"
+     ],
+     "new": false,
+     "on": false,
+     "fixed": false
+    },
+    {
+     "id": "inkgem",
+     "name": "InkGem",
+     "line": "A cabinet of gemstones",
+     "icon": "data:image/png;base64,iVBORw0=",
+     "state": [
+      "40 MB"
+     ],
+     "new": false,
+     "on": false,
+     "fixed": false
+    },
+    {
+     "id": "wildfolio",
+     "name": "WildFolio",
+     "line": "A nature field guide",
+     "icon": "data:image/png;base64,iVBORw0=",
+     "state": [
+      "56 MB"
+     ],
+     "new": false,
+     "on": false,
+     "fixed": false
+    }
+   ],
+   "choosing": true,
+   "prepared": "Needed by every app. Running on this tablet."
   }
  },
  "remove": {

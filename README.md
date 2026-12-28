@@ -46,6 +46,7 @@ Site: [ernster.dev/InkFoundry](https://ernster.dev/InkFoundry/)
 - **Installs.** Every file is checked against its published SHA-256. An app is
   swapped into place whole or not at all.
 - **Updates, repairs and removes.** Notes are kept unless you ask twice.
+- **Finds new apps.** Refresh reads the published list again and names what was added.
 
 ## What it does not do
 

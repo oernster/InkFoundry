@@ -497,6 +497,15 @@ command shall write the catalogue from the published files, never from the local
 builds.
 Verified by: `cmd/catalogue/main_test.go::TestWrittenFromWhatIsPublished`
 
+**FR-105 Looking for new apps.** When the user presses "Refresh" on the Apps
+screen, the window shall fetch the catalogue again, read the tablet again and
+name the apps that were not on the list before.
+Verified by: `internal/window/refresh_test.go::TestRefreshing`
+
+**FR-106 A refresh that fails.** If that fetch fails, then the window shall say
+so and go on with the catalogue it had.
+Verified by: `internal/window/refresh_test.go::TestARefreshThatFails`
+
 ### 3.10 The window
 
 **FR-110 Work has its own screen.** When an operation starts, the window shall

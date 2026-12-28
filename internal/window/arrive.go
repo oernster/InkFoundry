@@ -115,17 +115,13 @@ func (s *Session) leadTo(route domain.Route) screen {
 	return s.prepare
 }
 
-// published fetches the catalogue once a visit. When it cannot, it gives the screen that says so
-// (FR-101).
+// published gives the catalogue, fetched the first time it is needed. When it cannot, it gives the
+// screen that says so (FR-101).
 func (s *Session) published(ctx context.Context, again screen) (domain.Catalogue, screen) {
 	if s.catalogue == nil {
-		s.working("One moment", "Fetching the list of apps")
-		c, err := application.LoadCatalogue(ctx, s.Catalogue)
-		if err != nil {
-			s.Log.Line("no catalogue: " + err.Error())
+		if err := s.fetch(ctx); err != nil {
 			return domain.Catalogue{}, s.offline(again)
 		}
-		s.catalogue = &c
 	}
 	if release, newer := s.catalogue.NewerThan(s.Version); newer && !s.toldNewer {
 		s.toldNewer = true

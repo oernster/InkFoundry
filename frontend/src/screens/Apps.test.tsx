@@ -59,3 +59,9 @@ test('the facts about the tablet have their buttons', async () => {
   press(scenes.tabletnew.facts!.find((fact) => fact.name === 'AppLoad')!.action!.label)
   expect(program.asked).toEqual(['choose 1 ready []'])
 })
+
+test('what a refresh brought is said beside the title', async () => {
+  await opened('refreshed')
+  expect(screen.getByRole('status').textContent).toBe(scenes.refreshed.lead)
+  expect(button('Refresh')).toBeTruthy()
+})

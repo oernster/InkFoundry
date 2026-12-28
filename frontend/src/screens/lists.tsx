@@ -19,12 +19,13 @@ export function Apps({ scene, calls }: ScreenProps) {
         <h1>{scene.title}</h1>
         {list.choosing && (
           <>
+            <p className="lead small news" role="status">{scene.lead}</p>
             <button type="button" className="btn slim" onClick={() => calls.tick(EVERY, true)}>Select all</button>
             <button type="button" className="btn slim" onClick={() => calls.tick(EVERY, false)}>Select none</button>
           </>
         )}
       </div>
-      {scene.lead && <p className="lead">{scene.lead}</p>}
+      {!list.choosing && <p className="lead">{scene.lead}</p>}
       <Preparation list={list} calls={calls} />
       <div className="apps" style={half} {...along}>
         {rows.map((row) => <App key={row.id} row={row} choosing={list.choosing} calls={calls} />)}
