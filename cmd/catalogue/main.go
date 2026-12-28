@@ -1,9 +1,11 @@
 // Command catalogue writes the list of apps that InkFoundry reads. Everything it states of a file
-// comes from the file that is published, fetched as a user would, never from a local build.
+// comes from the file that is published, fetched as a user would, never from a local build. A file
+// that the list already names is not fetched again: delete the list to have all of it checked anew.
 //
 //	go run ./cmd/catalogue -sources <sources.json> -out <catalogue.json>
 //
 // The sources name the repositories, the order of the apps and what no package says of itself.
+// A token in GITHUB_TOKEN is shown to GitHub alone, which answers more questions an hour with one.
 package main
 
 import (
@@ -29,7 +31,9 @@ const (
 	patience = 30 * time.Minute
 	// maxAnswer bounds what GitHub says of one release.
 	maxAnswer = 4 << 20
-	releases  = "https://api.github.com/repos/%s/releases/latest"
+	server    = "api.github.com"
+	releases  = "https://" + server + "/repos/%s/releases/latest"
+	tokenName = "GITHUB_TOKEN"
 	sumPrefix = "sha256:"
 )
 
@@ -86,14 +90,19 @@ func run(from, out string) error {
 	if err != nil {
 		return err
 	}
+	say := func(words string) { fmt.Println(words) }
+	before, err := previous(out, say)
+	if err != nil {
+		return err
+	}
 	folder, err := os.MkdirTemp("", "inkfoundry-catalogue")
 	if err != nil {
 		return err
 	}
 	ctx, stop := context.WithTimeout(context.Background(), patience)
 	defer stop()
-	client := web.NewClient(nil)
-	p := publisher{client: client, downloads: web.Downloads{Client: client, Folder: folder}, say: func(words string) { fmt.Println(words) }}
+	client := web.NewClient(web.Signed(server, os.Getenv(tokenName)))
+	p := publisher{client: client, downloads: web.Downloads{Client: client, Folder: folder}, say: say, before: before}
 	list, err := p.publish(ctx, text)
 	if err = errors.Join(err, p.downloads.Clear()); err != nil {
 		return err
@@ -105,6 +114,8 @@ type publisher struct {
 	client    *web.Client
 	downloads web.Downloads
 	say       func(string)
+	// before is the list as it stands.
+	before domain.Catalogue
 }
 
 // publish gives the text of the list (FR-104).
@@ -122,7 +133,11 @@ func (p publisher) publish(ctx context.Context, text []byte) ([]byte, error) {
 	c := domain.Catalogue{Format: domain.CatalogueFormat, InkFoundry: domain.Release{Version: own.version(), Page: own.Page}}
 	for _, one := range s.Preparation {
 		set := domain.PrepSet{Software: one.Software, Xovi: domain.File(one.Xovi), AppLoad: domain.File(one.AppLoad)}
-		for _, f := range []domain.File{set.Xovi, set.AppLoad} {
+		files := []domain.File{set.Xovi, set.AppLoad}
+		if p.checked(set) {
+			files = nil
+		}
+		for _, f := range files {
 			if _, err := p.fetch(ctx, f); err != nil {
 				return nil, err
 			}
@@ -131,6 +146,13 @@ func (p publisher) publish(ctx context.Context, text []byte) ([]byte, error) {
 	}
 	for _, one := range s.Apps {
 		app, err := p.app(ctx, one.ID, one.Repository)
+		if errors.Is(err, errNotYet) {
+			had := false
+			if app, had = p.waiting(one.ID, err); !had {
+				continue
+			}
+			err = nil
+		}
 		if err != nil {
 			return nil, fmt.Errorf("%s: %w", one.ID, err)
 		}
@@ -163,16 +185,23 @@ func (p publisher) latest(ctx context.Context, repository string) (release, erro
 // app reads an app from the package its latest release carries.
 func (p publisher) app(ctx context.Context, id, repository string) (domain.App, error) {
 	r, err := p.latest(ctx, repository)
+	if errors.Is(err, web.ErrMissing) {
+		return domain.App{}, fmt.Errorf("%w: %s has no release", errNotYet, repository)
+	}
 	if err != nil {
 		return domain.App{}, err
 	}
 	name := pack.FileName(id, r.version())
 	for _, a := range r.Assets {
 		if a.Name == name {
-			return p.open(ctx, id, r.version(), domain.File{URL: a.URL, SHA256: strings.TrimPrefix(a.Digest, sumPrefix), Size: a.Size})
+			file := domain.File{URL: a.URL, SHA256: strings.TrimPrefix(a.Digest, sumPrefix), Size: a.Size}
+			if was, had := p.listed(id); had && was.Version == r.version() && was.Package == file {
+				return was, nil
+			}
+			return p.open(ctx, id, r.version(), file)
 		}
 	}
-	return domain.App{}, fmt.Errorf("its release %s carries no %s", r.Tag, name)
+	return domain.App{}, fmt.Errorf("%w: the release %s carries no %s", errNotYet, r.Tag, name)
 }
 
 func (p publisher) open(ctx context.Context, id, version string, file domain.File) (domain.App, error) {

@@ -29,6 +29,9 @@ const (
 	folderPerm = 0o700
 )
 
+// ErrMissing is an address with nothing at it.
+var ErrMissing = errors.New("the server answered 404 Not Found")
+
 var (
 	errNotHTTPS = errors.New("the server sent the request to an address without https")
 	errHops     = errors.New("the server kept sending the request elsewhere")
@@ -108,6 +111,9 @@ func (c *Client) ask(ctx context.Context, address string, read func(io.Reader) e
 		return err
 	}
 	defer func() { _ = answer.Body.Close() }()
+	if answer.StatusCode == http.StatusNotFound {
+		return ErrMissing
+	}
 	if answer.StatusCode != http.StatusOK {
 		return fmt.Errorf("the server answered %s", answer.Status)
 	}

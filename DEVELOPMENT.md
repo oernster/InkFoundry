@@ -71,16 +71,20 @@ Attach the file to the app's release on GitHub.
 
 ## Publishing the list of apps
 
-Once the releases carry their packages:
+The list writes itself. A GitHub job in the paperdev.ink repository runs the command below twice an
+hour, commits the list when a release has changed and has the site built. Its Actions page starts it
+at once. A new app needs one line in `sources.json`, which can be there before its first release.
+
+The same by hand:
 
 ```powershell
 go run ./cmd/catalogue -sources ../paperdev.ink/inkfoundry/sources.json -out ../paperdev.ink/docs/inkfoundry/catalogue.json
 ```
 
-It fetches the latest release of InkFoundry and of each app, downloads every package
-with the files of the preparation, checks each checksum, then writes the list from what
-it found. Nothing is taken from a local build. Commit the result in the paperdev.ink
-repository.
+It asks for the latest release of InkFoundry and of each app. A file the list does not name yet, by
+address and checksum, is downloaded and checked; the others stand. Nothing is taken from a local build.
+An app whose release has no package keeps the version already listed, else it is left out; the
+command says so. Delete the list first to have every file checked anew.
 
 A new version of tablet software, xovi or AppLoad goes into `sources.json` only after a
 trial on a tablet.
@@ -101,7 +105,7 @@ properties. The site names versions only in its release history.
 2. Run `./build.ps1`.
 3. Commit, tag `v<version>` and push.
 4. Create a GitHub release for the tag and attach `build/bin/InkFoundry.exe`.
-5. Publish the list of apps again: it is how running copies hear of the new version.
+5. The list of apps follows by itself: it is how running copies hear of the new version.
 
 ## The site
 

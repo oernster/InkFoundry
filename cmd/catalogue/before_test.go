@@ -1,0 +1,101 @@
+package main
+
+import (
+	"bytes"
+	"fmt"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+
+	"inkfoundry/internal/infrastructure/catalogue"
+)
+
+// again publishes over a list written before, with only the servers that are left.
+func again(t *testing.T, g github, sources string, before []byte) (text []byte, said []string, err error) {
+	t.Helper()
+	path := filepath.Join(t.TempDir(), "catalogue.json")
+	if before != nil {
+		if err := os.WriteFile(path, before, 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	say := func(words string) { said = append(said, words) }
+	p := newPublisher(t, g)
+	p.say = say
+	if p.before, err = previous(path, say); err != nil {
+		t.Fatal(err)
+	}
+	text, err = p.publish(t.Context(), []byte(sources))
+	return text, said, err
+}
+
+func first(t *testing.T, g github, sources string) []byte {
+	t.Helper()
+	text, err := publish(t, g, sources)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return text
+}
+
+// TestNothingIsFetchedTwice is FR-107: with every file gone from the servers, the same list comes out.
+func TestNothingIsFetchedTwice(t *testing.T) {
+	t.Parallel()
+	g, sources := published(t)
+	before := first(t, g, sources)
+	for address := range g {
+		if !strings.HasPrefix(address, "https://api.github.com/") {
+			delete(g, address)
+		}
+	}
+	text, _, err := again(t, g, sources, before)
+	if err != nil || !bytes.Equal(text, before) {
+		t.Errorf("got %v and another list: %.300s", err, text)
+	}
+	if _, _, err := again(t, g, sources, nil); err == nil {
+		t.Error("with no list before, a file that is not there was not missed")
+	}
+	if _, said, err := again(t, g, sources, []byte("{}")); err == nil || len(said) == 0 {
+		t.Errorf("a list that cannot be used was used: %v, %q", err, said)
+	}
+	if text, _, err := again(t, g, strings.Replace(sources, "A sample.", "Other words.", 1), before); err != nil || !bytes.Contains(text, []byte("Other words.")) {
+		t.Errorf("words changed in the sources were missed: %v", err)
+	}
+}
+
+// TestAFileThatWasReplaced keeps the version and changes the file.
+func TestAFileThatWasReplaced(t *testing.T) {
+	t.Parallel()
+	g, sources := published(t)
+	before := first(t, g, sources)
+	body := packed(t, strings.Replace(manifest, "Sample", "Example", 1), picture(t, side, side))
+	g.release(t, "owner/Sample", "v1.2.3", map[string][]byte{file: body})
+	text, _, err := again(t, g, sources, before)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if c, err := catalogue.Read(text); err != nil || c.Apps[0].Name != "Example" || c.Apps[0].Package.SHA256 != sum(body) {
+		t.Errorf("got %+v, %v", c.Apps, err)
+	}
+}
+
+// TestAReleaseThatIsNotFinished is FR-108.
+func TestAReleaseThatIsNotFinished(t *testing.T) {
+	t.Parallel()
+	g, sources := published(t)
+	before := first(t, g, sources)
+	g.release(t, "owner/Sample", "v1.3.0", nil)
+	sources = strings.Replace(sources, `"apps": [`, `"apps": [{"id": "coming", "repository": "owner/Coming", "line": "Not yet."}, `, 1)
+	text, said, err := again(t, g, sources, before)
+	if err != nil || !bytes.Equal(text, before) {
+		t.Errorf("got %v and another list: %.300s", err, text)
+	}
+	if words := strings.Join(said, "\n"); !strings.Contains(words, "coming is left out") || !strings.Contains(words, "sample stays at 1.2.3") {
+		t.Errorf("said %q", words)
+	}
+	delete(g, fmt.Sprintf(releases, "owner/InkFoundry"))
+	if _, _, err := again(t, g, sources, before); err == nil {
+		t.Error("a list was written without InkFoundry's own release")
+	}
+}

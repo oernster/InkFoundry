@@ -109,11 +109,15 @@ func published(t *testing.T) (github, string) {
 		sum([]byte("xovi")), sum([]byte("appload")))
 }
 
-func publish(t *testing.T, g github, sources string) ([]byte, error) {
+func newPublisher(t *testing.T, g github) publisher {
 	t.Helper()
 	client := web.NewClient(g)
-	p := publisher{client: client, downloads: web.Downloads{Client: client, Folder: t.TempDir()}, say: func(string) {}}
-	return p.publish(context.Background(), []byte(sources))
+	return publisher{client: client, downloads: web.Downloads{Client: client, Folder: t.TempDir()}, say: func(string) {}}
+}
+
+func publish(t *testing.T, g github, sources string) ([]byte, error) {
+	t.Helper()
+	return newPublisher(t, g).publish(context.Background(), []byte(sources))
 }
 
 // TestWrittenFromWhatIsPublished is FR-104.

@@ -79,6 +79,7 @@ Dependencies point inwards. Only `main.go` joins the window to the infrastructur
 | A cable that no longer answers means trying Wi-Fi | Pulling the cable out is what people do once Wi-Fi works. |
 | After 5 seconds without an answer the window says it waits | The tablet sleeps within seconds of the last touch and answers nothing then. The user can wake it or give up the question. |
 | The list of apps is one published file | A new app needs no new InkFoundry. |
+| A job on GitHub writes that file twice an hour | Nobody has to remember it after a release. It runs InkFoundry's own command, so the checks are the same. |
 | xovi and AppLoad are pinned by checksum to a software version | They are replaced only after a trial, never because something newer exists. |
 | The lists' maker is InkFoundry's own code | The program that reads a package or a list also writes it, so the two cannot disagree. |
 

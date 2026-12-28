@@ -506,6 +506,16 @@ Verified by: `internal/window/refresh_test.go::TestRefreshing`
 so and go on with the catalogue it had.
 Verified by: `internal/window/refresh_test.go::TestARefreshThatFails`
 
+**FR-107 The list follows the releases.** When a release has changed, the
+catalogue command shall fetch and check only the files that the catalogue does
+not yet name by address and checksum.
+Verified by: `cmd/catalogue/before_test.go::TestNothingIsFetchedTwice`
+
+**FR-108 A release that is not finished.** If an app's latest release holds no
+package, then the catalogue command shall keep the version already listed, else
+leave the app out. It shall say which.
+Verified by: `cmd/catalogue/before_test.go::TestAReleaseThatIsNotFinished`
+
 ### 3.10 The window
 
 **FR-110 Work has its own screen.** When an operation starts, the window shall
