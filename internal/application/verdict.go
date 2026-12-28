@@ -1,0 +1,163 @@
+package application
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"strings"
+)
+
+// Verdict is how an operation ended, in the user's words (FR-111). Every operation
+// ends in one.
+type Verdict struct {
+	Good  bool
+	Title string
+	Lead  string
+	// Results names what was done and what was not.
+	Results []Result
+	// ShowLog is true when the user should be told where the log is (FR-112).
+	ShowLog bool
+}
+
+// Result is one line of a verdict.
+type Result struct {
+	Name  string
+	OK    bool
+	Words string
+}
+
+// words says an error to the user; an empty one for none.
+func words(err error) string {
+	switch {
+	case err == nil:
+		return "done"
+	case errors.Is(err, context.Canceled):
+		return "stopped before it was installed"
+	}
+	// Two faults joined are one line to the user.
+	return strings.ReplaceAll(err.Error(), "\n", "; ")
+}
+
+func installedWords(had, now string) string {
+	switch had {
+	case "":
+		return now + " installed"
+	case now:
+		return now + " installed again"
+	}
+	return fmt.Sprintf("updated from %s to %s", had, now)
+}
+
+func installedVerdict(results []Result) Verdict {
+	missed := 0
+	for _, r := range results {
+		if !r.OK {
+			missed++
+		}
+	}
+	v := Verdict{Results: results, Good: missed == 0, ShowLog: missed > 0}
+	switch {
+	case missed == 0:
+		v.Title = "Your apps are on the tablet"
+		v.Lead = "Open AppLoad from the menu at the top left of My files, then tap an app."
+	case missed == len(results):
+		v.Title = "Nothing was installed"
+		v.Lead = "Every app that was on the tablet before is still there."
+	default:
+		were := "were"
+		if missed == 1 {
+			were = "was"
+		}
+		v.Title = fmt.Sprintf("%d of %d apps %s not installed", missed, len(results), were)
+		v.Lead = "The rest are ready to use. An app that was there before still works."
+	}
+	return v
+}
+
+func nothingDoneVerdict(err error) Verdict {
+	v := Verdict{Title: "Nothing was changed", Lead: sentence(words(err)), ShowLog: true}
+	if short := (NoRoom{}); errors.As(err, &short) {
+		v.Title = "There is not enough room on the tablet"
+		v.Lead += " Choose fewer apps or make room on the tablet."
+		v.ShowLog = false
+	}
+	return v
+}
+
+func sentence(words string) string { return words + "." }
+
+// stageResults words the stages that were done, then the one that was not.
+func stageResults(done []Stage, failed Stage, err error) []Result {
+	var results []Result
+	for _, s := range done {
+		results = append(results, Result{Name: string(s), OK: true})
+	}
+	if err != nil {
+		results = append(results, Result{Name: string(failed), Words: words(err)})
+	}
+	return results
+}
+
+// preparedVerdict ends a preparation that worked. What went wrong after it, such as
+// remembering the tablet, does not undo it.
+func preparedVerdict(done []Stage, after error) Verdict {
+	v := Verdict{
+		Good: true, Title: "The tablet is ready", Results: stageResults(done, "", nil),
+		Lead: "AppLoad is in the menu at the top left of My files. Now choose your apps.",
+	}
+	if after != nil {
+		v.Lead += " One thing on this computer did not work: " + sentence(words(after))
+		v.ShowLog = true
+	}
+	return v
+}
+
+func notPreparedVerdict(done []Stage, failed Stage, err error) Verdict {
+	return Verdict{
+		Title: "The tablet could not be prepared", ShowLog: true, Results: stageResults(done, failed, err),
+		Lead: "The tablet's own screen was not touched.",
+	}
+}
+
+func putBackVerdict(done []Stage, failed Stage, err, back error) Verdict {
+	v := Verdict{Title: "The tablet could not be prepared", ShowLog: true, Results: stageResults(done, failed, err)}
+	if back == nil {
+		v.Lead = "The normal reMarkable screen is back and running."
+		v.Results = append(v.Results, Result{Name: string(StageStock), OK: true})
+		return v
+	}
+	v.Lead = "InkFoundry could not see that the normal screen is back. Restart the tablet, then connect the cable and try again."
+	v.Results = append(v.Results, Result{Name: string(StageStock), Words: words(back)})
+	return v
+}
+
+func notStartedVerdict(err, back error) Verdict {
+	v := putBackVerdict(nil, StageStart, err, back)
+	v.Title = "AppLoad did not start"
+	return v
+}
+
+func startedVerdict() Verdict {
+	return Verdict{Good: true, Title: "AppLoad is running", Lead: "It is in the menu at the top left of My files."}
+}
+
+func removedVerdict(name string, notes bool, err error) Verdict {
+	if err != nil {
+		return Verdict{Title: name + " was not removed", Lead: sentence(words(err)), ShowLog: true}
+	}
+	v := Verdict{Good: true, Title: name + " was removed", Lead: "Your notes and settings are still on the tablet."}
+	if notes {
+		v.Lead = "Your notes and settings for it were deleted as well."
+	}
+	return v
+}
+
+func putBackAllVerdict(err error) Verdict {
+	if err != nil {
+		return Verdict{Title: "The tablet was not put back completely", Lead: sentence(words(err)) + " You can try again.", ShowLog: true}
+	}
+	return Verdict{
+		Good: true, Title: "The tablet is as it was",
+		Lead: "The notes you made in the apps are still there. So are developer mode and access over Wi-Fi.",
+	}
+}

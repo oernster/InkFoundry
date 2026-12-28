@@ -1,0 +1,605 @@
+# InkFoundry requirements
+
+Your gateway to the PaperDev ecosystem.
+
+This is the baselined specification of InkFoundry, approved by Oliver on
+2026-12-28. Each requirement has an identifier that is never reused or
+renumbered, an EARS statement and an acceptance example. The tests named are
+the ones that verify each rule; those of the domain and application layers are
+written.
+
+The rule every other one follows from:
+
+> The user shall always know what is about to happen to the tablet, what has
+> happened to it and how to put it back.
+
+## 1. Introduction
+
+### 1.1 Purpose
+
+InkFoundry is a Windows program that puts the PaperDev apps on a reMarkable
+Paper Pro. It guides a newcomer from a stock tablet to a running app, then
+serves as the place to add, update, repair and remove apps. It replaces a
+process that needs Go, Git, a terminal and several repositories.
+
+### 1.2 Audience
+
+This document is for whoever approves, builds or tests InkFoundry.
+
+### 1.3 Scope
+
+In scope: the guide to backing up and to developer mode, the first connection
+over the USB cable, a key for each computer, access over Wi-Fi, installing xovi
+and AppLoad with their start after a restart, choosing apps, updates, repair,
+removal and InkBoard's place.
+
+Won't this time:
+
+- macOS and Linux. The Windows parts are kept apart so they can follow.
+- Any tablet other than the reMarkable Paper Pro.
+- Turning on developer mode for the user. It is done on the tablet, by hand.
+- Backing up or restoring the reMarkable's own documents. The guide says how.
+- Copying the apps' notes to the computer.
+- An offline edition carrying every app (about 560 MB compressed).
+- Apps by anyone else.
+- Updating the tablet's own software.
+- Running in the background, a tray icon or starting with Windows.
+
+### 1.4 Definitions
+
+| Term | Meaning |
+|---|---|
+| App | One of the PaperDev apps, such as InkGem. |
+| Package | One compressed file holding a built app, attached to its GitHub release. |
+| Catalogue | The published list of apps, their versions, sizes and checksums, with the preparation sets. |
+| Preparation | Everything a tablet needs before an app runs: xovi, AppLoad and the autostart. |
+| Preparation set | The preparation files that suit one range of tablet software, each with its checksum. |
+| Autostart | The service that starts AppLoad after the tablet restarts, from reMarkablePro-common. |
+| Known tablet | A tablet whose SSH identity this computer recorded over the cable. |
+| Identity | The tablet's SSH host key. |
+| Stock interface | reMarkable's own interface, without xovi. |
+| Notes | What a user made in an app: handwriting, journals, collections, bookmarks and settings. |
+
+### 1.5 Decisions (2026-12-28, Oliver)
+
+| Decision | Value |
+|---|---|
+| Name and tagline | InkFoundry: "Your gateway to the PaperDev ecosystem." |
+| Who it is for | everyone; nothing specific to one user is built in |
+| xovi and AppLoad | InkFoundry installs them itself |
+| Choosing apps | a check box for each app |
+| Where apps come from | a small program that downloads the chosen apps only |
+| Delivery | one file, run again for updates; nothing to install |
+| Technology | Go and Wails v2, in the house setup style |
+
+### 1.6 Proposed with the draft and approved with it
+
+| Decision | Why |
+|---|---|
+| No check box for reMarkablePro-common | It is compiled into every app: all 14 built binaries are statically linked and carry it. Nothing of it is installed by itself. |
+| One greyed, ticked row named "Tablet preparation" instead | xovi and AppLoad really are required, so the list says so. |
+| The first connection from each computer is over the cable | The password then never crosses a network and never reaches a machine that only looks like the tablet. |
+| The autostart is installed; xovi-tripletap is not | The autostart does the same job unasked. Tripletap's own script fetches whatever version is newest, so its files cannot be checked against a known checksum. One already there is left alone. |
+| Preparation only on tablet software 3.29 at first | It is the only version it has been used on. The catalogue can widen this without a new InkFoundry. |
+
+## 2. Overall description
+
+### 2.1 Context
+
+```
+GitHub releases ----- packages -----+
+paperdev.ink -------- catalogue ----+--> InkFoundry (Windows) == SSH ==> tablet
+xovi, AppLoad releases -- files ----+                        cable or Wi-Fi
+```
+
+The computer does every download. The tablet needs no internet access.
+
+### 2.2 Users
+
+| User | Needs | May not |
+|---|---|---|
+| Newcomer: owns a stock tablet, has never used SSH | a guide with a picture at each step and one password to type | be led to developer mode without the warning about erasing |
+| Returning user: has a prepared tablet | updates and new apps in a few clicks over Wi-Fi | lose notes |
+| Existing user: prepared the tablet by hand | InkFoundry to accept what is there | have a working setup replaced unasked |
+
+### 2.3 Environment, with how each fact is known
+
+| Fact | Known from |
+|---|---|
+| Over the cable the tablet is at `10.11.99.1` | reMarkable's guide; used in every install so far |
+| SSH over Wi-Fi is off until `rm-ssh-over-wlan on` is run | reMarkable's guide; SETUP.md in reMarkablePro-common |
+| `ip -4 addr show wlan0` gives the Wi-Fi address | SETUP.md |
+| The root password is in Settings, General, Help, About, Copyrights and Licenses | SETUP.md |
+| Developer mode erases the tablet | reMarkable's guide |
+| 14 apps are released; none has a package | GitHub, 2026-12-28 |
+| The built apps are 11 to 130 MB each; 6 to 123 MB compressed | measured, 2026-12-28 |
+| An app is three files: binary, icon and manifest | the build folders of all 14 |
+| Apps sit in `/home/root/xovi/exthome/appload/<name>` | the deploy scripts |
+| Notes sit in `/home/root/.config/<name>`; caches in `/home/root/.cache/<name>` | the apps' DEVELOPMENT.md |
+| AppLoad 0.5.3 is too old for tablet software 3.28 and later | SETUP.md |
+| An open app's file cannot be overwritten | the deploy scripts |
+| The tablet sleeps within seconds unless held awake | measured for the apps |
+
+Windows 10 or 11 on x64 with the WebView2 runtime.
+
+### 2.4 Constraints
+
+- Go and Wails v2 with no CGO; the layering held by structural tests.
+- The preparation method follows remagic (MIT), credited in About. The files
+  come from their authors' releases: xovi (LGPL-3.0), its extensions and
+  AppLoad (GPL-3.0). InkFoundry is GPL-3.0.
+- Every operation can be run from a test without a window.
+
+### 2.5 Assumptions
+
+| Assumption | Owner | Confirm by |
+|---|---|---|
+| Each app release from now on carries a package | Oliver | confirmed 2026-12-28 |
+| paperdev.ink may serve the catalogue | Oliver | confirmed 2026-12-28 |
+| The authors' release files stay where they are | InkFoundry's build | each release: the build fetches and checks them |
+
+## 3. Functional requirements
+
+Every requirement is a Must unless it says otherwise.
+
+### 3.1 Starting and the guide
+
+**FR-001 One reading decides the route.** When InkFoundry starts, the route
+service shall choose one route from the known tablets and what each answers:
+Welcome, Connect, Prepare, Apps or Repair.
+Acceptance: with no known tablet the route is Welcome; with one that answers
+and is prepared it is Apps.
+Verified by: `internal/domain/route_test.go::TestEveryRoute`
+
+**FR-002 Ask what state the tablet is in.** While the route is Welcome, the
+window shall offer "Developer mode is on" and "It is new or I am not sure".
+Verified by: `frontend/src/screens/Welcome.test.tsx`
+
+**FR-003 Back up before developer mode.** When the user chooses "It is new or I
+am not sure", the guide shall show the backup steps before any step that leads
+to developer mode.
+Verified by: `internal/application/guide_test.go::TestBackupComesFirst`
+
+**FR-004 The erasing is agreed to.** If the user has not ticked "I have backed
+up; I know this erases the tablet", then the guide shall not show the developer
+mode steps.
+Verified by: `internal/application/guide_test.go::TestErasingIsAgreedTo`
+
+**FR-005 A picture at each step.** The guide shall show each step done on the
+tablet with a drawing of the screen to look for and the names of its menus.
+Acceptance: eight steps, each with one drawing made for InkFoundry; no picture
+is copied from another project.
+Verified by: `internal/application/guide_test.go::TestEveryStepHasItsDrawing`
+
+### 3.2 The first connection
+
+**FR-010 Find the cable.** While the Connect screen shows, the connection
+service shall look for a tablet at the cable address every 2 seconds and show
+whether one answers.
+Verified by: `internal/application/connect_test.go::TestTheCableIsLookedFor`
+
+**FR-011 No answer.** If no tablet has answered over the cable for 30 seconds,
+then the window shall list what to check: the cable, the tablet being awake and
+developer mode being on.
+Verified by: `internal/application/connect_test.go::TestWhatToCheck`
+
+**FR-012 Ask for the password.** When a tablet that does not accept this
+computer's key answers over the cable, the window shall ask for the password
+and show where on the tablet it is written.
+Verified by: `frontend/src/screens/Password.test.tsx`
+
+**FR-013 The password is not kept.** The connection service shall hold the
+password in memory only and drop it once the key has been accepted. It shall
+not write the password to a file, a log or an error message.
+Acceptance: after a connection with the password `sample-pass`, no file
+InkFoundry wrote contains `sample-pass`.
+Verified by: `internal/infrastructure/tablet/password_test.go::TestThePasswordIsNowhere`
+
+**FR-014 A wrong password.** If the tablet refuses the password, then the window
+shall say so, keep the screen and let the user try again.
+Verified by: `internal/application/connect_test.go::TestAWrongPassword`
+
+**FR-015 The right tablet.** If the connected device is not a reMarkable Paper
+Pro, then the connection service shall change nothing on it and name what it
+found.
+Acceptance: a device whose model does not hold `Ferrari` is refused.
+Verified by: `internal/domain/device_test.go::TestOnlyThePaperPro`
+
+### 3.3 The key and the tablet's identity
+
+**FR-020 A key of its own.** When a tablet accepts the password, the key service
+shall make an Ed25519 key for this computer unless one exists, then add its
+public half to the tablet's `authorized_keys`.
+Verified by: `internal/application/keys_test.go::TestAKeyIsMadeOnce`
+
+**FR-021 Other keys are kept.** The key service shall leave every other line of
+`authorized_keys` as it was. It shall not read or change the user's own `.ssh`
+folder.
+Verified by: `internal/infrastructure/tablet/keys_test.go::TestOtherKeysStay`
+
+**FR-022 The key is protected.** The key store shall encrypt the private key
+with the Windows data protection of the signed-in user.
+Verified by: `internal/infrastructure/keystore/keystore_windows_test.go::TestTheKeyIsNotReadable`
+
+**FR-023 The key is proved.** When the public key has been added, the key
+service shall open a new connection with the key alone before it reports
+success.
+Verified by: `internal/application/keys_test.go::TestTheKeyIsProved`
+
+**FR-024 Remember the identity.** When a tablet is first connected over the
+cable, the connection service shall record its identity.
+Verified by: `internal/application/known_test.go::TestTheIdentityIsRecorded`
+
+**FR-025 A different identity over Wi-Fi.** If a device reached over Wi-Fi shows
+an identity that is not recorded, then the connection service shall close the
+connection, send it nothing and ask for the cable.
+Verified by: `internal/infrastructure/tablet/identity_test.go::TestAStrangerIsRefused`
+
+**FR-026 A tablet that was reset.** If a device on the cable shows an identity
+that is not recorded, then the window shall say that it is a new or reset tablet
+and offer to connect it as one.
+Verified by: `internal/application/known_test.go::TestAResetTablet`
+
+**FR-027 Forget this computer.** When the user confirms "Forget this computer",
+the key service shall remove this computer's line from the tablet, then delete
+the private key and the record of the tablet.
+Verified by: `internal/application/keys_test.go::TestForgetting`
+
+**FR-028 Forgetting out of reach.** If the tablet does not answer when the user
+confirms "Forget this computer", then the window shall say that the tablet still
+holds the public key and offer to delete the local half alone.
+Verified by: `internal/application/keys_test.go::TestForgettingOutOfReach`
+
+### 3.4 Wi-Fi
+
+**FR-030 Turn on access over Wi-Fi.** When a tablet has been connected over the
+cable and the user agrees, the connection service shall turn on SSH over Wi-Fi.
+Verified by: `internal/application/wifi_test.go::TestAccessIsTurnedOn`
+
+**FR-031 Read the address from the tablet.** When a tablet is connected over the
+cable, the connection service shall read its Wi-Fi address from it and show it.
+The user is never asked to type one.
+Acceptance: from `inet 192.168.1.50/24` the address shown is `192.168.1.50`.
+Verified by: `internal/domain/device_test.go::TestReadingTheAddress`
+
+**FR-032 The tablet has no Wi-Fi.** If the tablet has no Wi-Fi address, then the
+window shall say how to join a network on the tablet and let the user go on over
+the cable.
+Verified by: `internal/application/wifi_test.go::TestNoWiFi`
+
+**FR-033 Prove Wi-Fi works.** When access over Wi-Fi has been turned on, the
+connection service shall connect to the Wi-Fi address and report whether it
+answered.
+Verified by: `internal/application/wifi_test.go::TestWiFiIsProved`
+
+**FR-034 Find a tablet whose address changed.** When a known tablet does not
+answer at its last address, the finder shall ask each address of the computer's
+own local networks, at most 254 for each, for its identity and take the one that
+matches the record.
+Verified by: `internal/application/finder_test.go::TestAnAddressThatChanged`
+
+**FR-035 Not found.** If no address shows the recorded identity, then the window
+shall ask the user to wake the tablet and offer "Look again" and "Use the
+cable".
+Verified by: `internal/application/finder_test.go::TestNotFound`
+
+### 3.5 Preparing the tablet
+
+**FR-040 Accept what is there.** When the tablet already runs an AppLoad that
+suits its software, the preparation service shall leave xovi and AppLoad as they
+are.
+Verified by: `internal/application/prepare_test.go::TestAPreparedTabletIsLeft`
+
+**FR-041 Say what will change.** Before it changes the tablet, the window shall
+list each change and wait for "Prepare the tablet".
+Verified by: `frontend/src/screens/Prepare.test.tsx`
+
+**FR-042 Untested tablet software.** If the catalogue holds no preparation set
+for the tablet's software, then the preparation service shall change nothing and
+the window shall name the software found and the software covered.
+Acceptance: with a set for 3.29, software `3.30.0.1` is refused.
+Verified by: `internal/domain/prepset_test.go::TestSoftwareOutsideTheSets`
+
+**FR-043 Checked files only.** The preparation service shall install only files
+whose SHA-256 matches the preparation set.
+Verified by: `internal/application/prepare_test.go::TestAWrongChecksumStops`
+
+**FR-044 Install xovi and AppLoad.** When the user starts the preparation, the
+preparation service shall install xovi and AppLoad, build the table of interface
+resources, then start AppLoad.
+Verified by: `internal/application/prepare_test.go::TestTheStepsInOrder`; by hand on a tablet
+
+**FR-045 AppLoad is proved.** When AppLoad has been started, the preparation
+service shall report success only after the interface has run without a restart
+for 20 seconds with AppLoad loaded in it.
+Verified by: `internal/application/prepare_test.go::TestAppLoadIsProved`
+
+**FR-046 Put the stock interface back.** If any step of the preparation fails,
+then the preparation service shall restore the stock interface, check that it is
+running and report which step failed.
+Verified by: `internal/application/prepare_test.go::TestEveryFailureRestoresStock`
+
+**FR-047 Survive a lost connection.** While a step stops or restarts the
+interface, the tablet shall run that step by itself, so a lost connection does
+not leave it half done.
+Verified by: `internal/application/prepare_test.go::TestALostConnection`; by hand on a tablet
+
+**FR-048 Start after a restart.** When AppLoad has been proved, the preparation
+service shall install the autostart for the tablet's present software.
+Verified by: `internal/application/prepare_test.go::TestTheAutostartComesLast`
+
+**FR-049 After a reMarkable update.** When a known tablet's software differs
+from the version it was prepared for, the route service shall choose Repair and
+the window shall offer to prepare it again.
+Verified by: `internal/domain/route_test.go::TestAfterASoftwareUpdate`
+
+**FR-050 Start AppLoad now.** Where a prepared tablet is running the stock
+interface, the window shall offer "Start AppLoad".
+Verified by: `internal/application/prepare_test.go::TestStartingAppLoad`
+
+### 3.6 Choosing and installing apps
+
+**FR-060 A check box for each app.** The Apps screen shall show each app of the
+catalogue with a check box, its icon, name, one line about it, its size and its
+state: not installed, up to date or update ready.
+Verified by: `frontend/src/screens/Apps.test.tsx`
+
+**FR-061 The tablet preparation row.** The Apps screen shall show "Tablet
+preparation" as its first row, ticked and greyed, with the words "Needed by
+every app".
+Verified by: `frontend/src/screens/Apps.test.tsx`
+
+**FR-062 Boxes start from what is true.** When the Apps screen opens, the boxes
+of installed apps shall be ticked; all others shall be clear.
+Verified by: `internal/domain/selection_test.go::TestBoxesStartFromTheTablet`
+
+**FR-063 Select all and none.** The Apps screen shall offer "Select all" and
+"Select none".
+Verified by: `internal/domain/selection_test.go::TestAllAndNone`
+
+**FR-064 Clearing a box is not removal.** When the user clears the box of an
+installed app, the selection shall leave that app out of the update. It shall
+not remove it.
+Verified by: `internal/domain/selection_test.go::TestClearingLeavesTheApp`
+
+**FR-065 The total.** While apps are selected, the Apps screen shall show the
+size of the download and the room needed on the tablet.
+Verified by: `internal/domain/selection_test.go::TestTheTotals`
+
+**FR-066 Not enough room.** If the tablet has less free room than the selection
+needs, then the install service shall change nothing and say how much is short.
+Verified by: `internal/application/install_test.go::TestNoRoom`
+
+**FR-067 Download and check.** When the user starts an install, the install
+service shall download each selected package and compare its SHA-256 with the
+catalogue before anything is copied to the tablet.
+Verified by: `internal/application/install_test.go::TestCheckedBeforeCopying`
+
+**FR-068 A package that does not match.** If a package's SHA-256 differs from
+the catalogue, then the install service shall delete it, skip that app and name
+it in the verdict.
+Verified by: `internal/application/install_test.go::TestAPackageThatDiffers`
+
+**FR-069 An archive that climbs out.** If a package holds a path outside its own
+folder, a link or a file other than those the app is made of, then the install
+service shall refuse the whole package.
+Verified by: `internal/infrastructure/pack/pack_test.go::TestWhatIsRefused`
+
+**FR-070 Whole or not at all.** The install service shall copy an app to a
+holding folder on the tablet, check its SHA-256 there, then swap it into place.
+Acceptance: with the connection cut halfway through InkCosmos, the version
+installed before still opens.
+Verified by: `internal/application/install_test.go::TestACutConnection`; by hand on a tablet
+
+**FR-071 An app that is open.** If an app to be replaced is open on the tablet,
+then the window shall name it and wait for the user to close it, skip it or stop.
+InkFoundry shall not close it.
+Verified by: `internal/application/install_test.go::TestAnOpenApp`
+
+**FR-072 Notes are kept.** The install service shall not write to or delete
+anything in an app's notes folder, with InkBoard's place (FR-090) as the one
+exception.
+Verified by: `internal/application/install_test.go::TestNotesAreUntouched`
+
+**FR-073 One failure does not stop the rest.** If one app fails to install, then
+the install service shall go on to the next.
+Verified by: `internal/application/install_test.go::TestOneFailureOfThree`
+
+**FR-074 Stopping.** When the user presses Stop during a download, the install
+service shall finish or undo the app in hand, start no other and show the
+verdict.
+Verified by: `internal/application/install_test.go::TestStopping`
+
+### 3.7 Updates, repair and removal
+
+**FR-080 Updates.** When a known tablet is connected, the install service shall
+compare each installed version with the catalogue and mark those that are older.
+Verified by: `internal/domain/versions_test.go::TestWhatIsOlder`
+
+**FR-081 A newer app on the tablet.** If an installed app is newer than the
+catalogue's, then the Apps screen shall say so and leave its box clear.
+Verified by: `internal/domain/selection_test.go::TestANewerAppIsLeft`
+
+**FR-082 Repair an app.** When the user chooses Repair for an installed app, the
+install service shall install the catalogue's version again.
+Verified by: `internal/application/install_test.go::TestRepair`
+
+**FR-083 Remove an app.** When the user confirms the removal of a named app, the
+install service shall delete the app's folder and keep its notes.
+Verified by: `internal/application/remove_test.go::TestNotesOutliveTheApp`
+
+**FR-084 Remove the notes as well.** Where the user also ticks "Delete my notes
+and settings", the install service shall ask once more, name what is lost, then
+delete the app's notes and cache.
+Verified by: `internal/application/remove_test.go::TestNotesNeedASecondYes`
+
+**FR-085 Put the tablet back (Should).** When the user confirms "Remove
+everything InkFoundry installed", the preparation service shall restore the stock
+interface, remove the autostart and remove xovi with the apps under it. Notes
+stay.
+Verified by: `internal/application/remove_test.go::TestPuttingTheTabletBack`; by hand on a tablet
+
+**FR-086 A newer InkFoundry.** When the catalogue names a newer InkFoundry, the
+window shall say so and offer its download page.
+Verified by: `internal/domain/catalogue_test.go::TestANewerInkFoundry`
+
+### 3.8 InkBoard's place
+
+**FR-090 Ask for the place.** When InkBoard is selected and the tablet holds no
+settings for it, the window shall ask for a place name or a postcode with its
+country and write the match the user picks into InkBoard's settings.
+Verified by: `internal/application/place_test.go::TestAPlaceIsWritten`
+
+**FR-091 Several places or none.** If the lookup finds several places, then the
+window shall list them for the user to pick; if it finds none, it shall say so
+and let the user try again.
+Verified by: `internal/application/place_test.go::TestSeveralAndNone`
+
+**FR-092 Without a place.** If the user skips the place, then the install service
+shall leave InkBoard out and name it in the verdict as waiting for one.
+Verified by: `internal/application/place_test.go::TestSkipping`
+
+**FR-093 Existing settings.** When the tablet already holds InkBoard's settings,
+the install service shall leave them as they are.
+Verified by: `internal/application/place_test.go::TestSettingsStay`
+
+### 3.9 The catalogue and the packages
+
+**FR-100 One catalogue.** When InkFoundry needs the list of apps, the catalogue
+service shall fetch one file over HTTPS and refuse one it cannot read in full.
+Verified by: `internal/infrastructure/catalogue/catalogue_test.go::TestWhatIsRefused`
+
+**FR-101 No internet.** If the catalogue cannot be fetched, then the window shall
+say so and still offer what needs none: starting AppLoad, removal and forgetting
+this computer.
+Verified by: `internal/application/catalogue_test.go::TestWithoutTheInternet`
+
+**FR-102 A new app needs no new InkFoundry.** The Apps screen shall show an app
+added to the catalogue without a change to InkFoundry.
+Verified by: `internal/application/catalogue_test.go::TestAFifteenthApp`
+
+**FR-103 Making a package.** When an app is released, the packaging command shall
+write one package holding the app's three files with its licence and notices. It
+shall name the version from the app's own `VERSION`.
+Verified by: `cmd/package/main_test.go::TestWhatAPackageHolds`
+
+**FR-104 Writing the catalogue.** When packages are published, the catalogue
+command shall write the catalogue from the published files, never from the local
+builds.
+Verified by: `cmd/catalogue/main_test.go::TestWrittenFromWhatIsPublished`
+
+### 3.10 The window
+
+**FR-110 Work has its own screen.** When an operation starts, the window shall
+move to a progress screen naming the step now running, the app and the bytes
+done.
+Verified by: `frontend/src/screens/Progress.test.tsx`
+
+**FR-111 Every path ends in a verdict.** When an operation ends, the window shall
+say what was done, what was not and what to do next, with each app named.
+Verified by: `internal/application/verdict_test.go::TestEveryEnding`
+
+**FR-112 The log.** The log shall record each step as it happens in one file,
+flushed at each line; a failure's verdict shall name that file.
+Verified by: `internal/infrastructure/steplog/steplog_test.go::TestEachLineIsKept`
+
+**FR-113 Closing during work.** If the user closes the window while the tablet's
+interface is being changed, then the window shall ask them to wait and stay
+open.
+Verified by: `internal/application/closing_test.go::TestClosingDuringPreparation`
+
+**FR-114 About.** The window shall offer About, with the version, the licence, the
+libraries used directly and credit to the authors of xovi, AppLoad and remagic,
+plus the donation button the other apps' sites carry.
+Verified by: `frontend/src/screens/About.test.tsx`
+
+## 4. Non-functional requirements
+
+**NFR-SAFE-001 Room to go back.** For each step of the preparation there shall be
+a test that fails it and finds the stock interface restored: 100% of steps.
+
+**NFR-SEC-001 Nothing open.** InkFoundry shall listen on no network port, measured
+with `netstat` during an install.
+
+**NFR-SEC-002 Limits on what is fetched.** The catalogue shall be refused above
+1 MiB; a package shall be refused above the size the catalogue states.
+
+**NFR-PRIV-001 Who is told what.** InkFoundry shall contact only the catalogue's
+host, the hosts of the packages and preparation files, the place services when
+a place is asked for and the tablet. It sends no account, name or usage figure.
+
+**NFR-PRIV-002 The log is clean.** The log shall hold no password, private key or
+place.
+
+**NFR-USER-001 Per user.** InkFoundry shall write only under
+`%LOCALAPPDATA%\InkFoundry` and never ask for administrator rights.
+
+**NFR-SPEED-001 The window.** The window shall show its first screen within
+2 seconds of starting at the 95th percentile over 20 starts, whether or not a
+tablet or the internet answers.
+
+**NFR-SPEED-002 Finding.** FR-034 shall finish within 10 seconds on one network of
+254 addresses.
+
+**NFR-SIZE-001 Small.** The program shall be no larger than 30 MB.
+
+**NFR-KEYS-001 Keyboard.** Every action shall be reachable by keyboard in the
+house model: a neutral start, a ring on controls only and Enter to activate.
+
+**NFR-LOOK-001 The look.** The colours shall come from InkFoundry's own icon,
+brass and deep teal, in light and dark, with text at a contrast of at least 4.5
+to 1.
+
+**NFR-COVER-001 Coverage.** Tests shall cover 100% of the domain and application
+layers.
+
+**What InkFoundry does not claim:** the catalogue is protected by HTTPS and is not
+signed, so whoever controlled its site could change it. The preparation files are
+community projects, not reMarkable's.
+
+## 5. Data
+
+| What | Where | Kept |
+|---|---|---|
+| This computer's private key, encrypted | `%LOCALAPPDATA%\InkFoundry\key` | until forgotten |
+| Known tablets: identity, last address, software prepared for | `%LOCALAPPDATA%\InkFoundry\tablets.json` | until forgotten |
+| Downloads | `%LOCALAPPDATA%\InkFoundry\downloads` | deleted when the operation ends |
+| The log | `%LOCALAPPDATA%\InkFoundry\InkFoundry.log` | the last 1 MiB |
+
+## 6. Risks
+
+| Risk | Answer |
+|---|---|
+| The tablet's interface does not start after the preparation | FR-045 to FR-048; the method is tried against stand-ins first |
+| A reMarkable update breaks xovi | FR-042 and FR-049; a new preparation set is published only after a trial |
+| The user loses documents to developer mode | FR-003 and FR-004 |
+| Windows warns about a program it does not know | the site shows what the warning looks like and the file's checksum |
+
+## 7. Open questions
+
+| No. | Question | Owner | Due |
+|---|---|---|---|
+| Q1 | How long does each app take to copy over the cable and over Wi-Fi? | Claude, with the tablet connected | before the progress screen is built |
+| Q2 | Does AppLoad list a new app at once or only after its Reload button? | Claude, with the tablet connected | before the verdict's wording is settled |
+| Q3 | Does swapping an app's folder behave as FR-070 needs? | Claude, with the tablet connected | before FR-070 is built |
+| Q4 | What does a freshly reset tablet do on its first preparation? It cannot be tried on Oliver's tablet without erasing it. | Oliver | before InkFoundry is offered to others |
+
+## 8. What this asks of the other repositories
+
+- **Each app:** a package attached to its release. No app code changes.
+- **reMarkablePro-common:** InkBoard's place lookup moves there from InkBoard,
+  since two programs then need it; InkFoundry carries the autostart from there.
+- **InkBoard:** uses the moved lookup.
+- **paperdev.ink:** serves the catalogue and offers InkFoundry. The apps' install
+  pages point to it once it is released.
+
+## 9. Order of work
+
+1. Approval of this document: given 2026-12-28.
+2. Drawings of every screen, light and dark: approved 2026-12-28.
+3. The domain and application layers, proved against a stand-in tablet: done
+   2026-12-28.
+4. SSH, downloads and the key store, then the questions of section 7 on the real
+   tablet.
+5. The window.
+6. Packages for the 14 apps, the catalogue, the site and the first release.

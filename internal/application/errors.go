@@ -1,0 +1,74 @@
+package application
+
+import (
+	"errors"
+	"fmt"
+	"strings"
+)
+
+var (
+	// ErrNoAnswer is an address where nothing answers.
+	ErrNoAnswer = errors.New("the tablet did not answer")
+	// ErrRefused is a key or a password the tablet does not accept.
+	ErrRefused = errors.New("the tablet did not accept it")
+	// ErrLost is a connection that has gone.
+	ErrLost = errors.New("the connection was lost")
+	// ErrStranger is a device without a known tablet's identity (FR-025).
+	ErrStranger = errors.New("the device does not have your tablet's identity")
+	// ErrNeedsPassword is a tablet that does not hold this computer's key.
+	ErrNeedsPassword = errors.New("the tablet does not know this computer yet")
+	// ErrNoWiFi is a tablet that has joined no network (FR-032).
+	ErrNoWiFi = errors.New("the tablet is not on Wi-Fi")
+	// ErrNotFound is a known tablet that no address answers for (FR-035).
+	ErrNotFound = errors.New("the tablet was not found")
+	// ErrChecksum is a file that is not the one the catalogue names.
+	ErrChecksum = errors.New("the file that arrived is not the one published")
+	// ErrTimedOut is a step that took too long.
+	ErrTimedOut = errors.New("it took too long")
+	// ErrStepFailed is a step the tablet says has failed.
+	ErrStepFailed = errors.New("the tablet reports that it failed")
+	// ErrNotUp is an interface that did not stay up with AppLoad in it (FR-045).
+	ErrNotUp = errors.New("AppLoad did not stay up")
+	// ErrStillOpen is an app the user chose not to close.
+	ErrStillOpen = errors.New("it is open on the tablet")
+	// ErrAskAgain is a deletion of notes that was agreed to only once (FR-084).
+	ErrAskAgain = errors.New("deleting the notes needs a second yes")
+	// ErrNotAgreed is a guide step that needs the user's agreement (FR-004).
+	ErrNotAgreed = errors.New("say first that you have backed up")
+	// ErrNoPlace is a lookup that found nothing (FR-091).
+	ErrNoPlace = errors.New("no place of that name was found")
+)
+
+// WrongDevice is a device that is not a Paper Pro (FR-015).
+type WrongDevice struct{ Model string }
+
+func (e WrongDevice) Error() string {
+	return fmt.Sprintf("the device calls itself %q, which is not a reMarkable Paper Pro", e.Model)
+}
+
+// Untested is tablet software that no preparation was tried on (FR-042).
+type Untested struct {
+	Software string
+	Covered  []string
+}
+
+func (e Untested) Error() string {
+	return fmt.Sprintf("the tablet runs %s; InkFoundry has been tried with %s", e.Software, strings.Join(e.Covered, ", "))
+}
+
+// NoRoom is a tablet with too little free room (FR-066).
+type NoRoom struct{ Needed, Free int64 }
+
+// Short is how many bytes are missing.
+func (e NoRoom) Short() int64 { return e.Needed - e.Free }
+
+func (e NoRoom) Error() string {
+	return fmt.Sprintf("%s are needed and %s are free, so %s are missing", megabytes(e.Needed), megabytes(e.Free), megabytes(e.Short()))
+}
+
+const bytesInMB = 1_000_000
+
+// megabytes words a size, rounded up so that a shortage never reads as nought.
+func megabytes(size int64) string {
+	return fmt.Sprintf("%d MB", (size+bytesInMB-1)/bytesInMB)
+}
