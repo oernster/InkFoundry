@@ -283,6 +283,15 @@ shall ask the user to wake the tablet and offer "Look again" and "Use the
 cable".
 Verified by: `internal/application/finder_test.go::TestNotFound`
 
+**FR-036 A cable that comes out.** If the tablet stops answering over the cable and
+access over Wi-Fi was turned on, then the connection service shall go on over Wi-Fi.
+Verified by: `internal/window/quiet_test.go::TestTheCableComesOut`
+
+**FR-037 A tablet that is slow to answer.** While the tablet has not answered a
+question for 5 seconds, the window shall say that it waits, ask the user to wake the
+tablet and offer "Look again", which gives the question up at once.
+Verified by: `internal/window/quiet_test.go::TestATabletThatIsSlowToAnswer`
+
 ### 3.5 Preparing the tablet
 
 **FR-040 Accept what is there.** When the tablet already runs an AppLoad that
@@ -513,6 +522,11 @@ libraries used directly and credit to the authors of xovi, AppLoad and remagic,
 plus the donation button the other apps' sites carry.
 Verified by: `frontend/src/screens/About.test.tsx`
 
+**FR-115 The licence reads itself.** While the licence shows, the window shall hold it
+still for 5 seconds, then move it slowly to its end and back; when the user scrolls,
+presses a key or clicks, it shall stay still for 2.5 seconds, then go on from there.
+Verified by: `frontend/src/useAutoScroll.test.tsx`
+
 ## 4. Non-functional requirements
 
 **NFR-SAFE-001 Room to go back.** For each step of the preparation there shall be
@@ -610,4 +624,8 @@ Answered on a Paper Pro with software 3.29.1.0 and AppLoad 0.6.0, 2026-12-28:
    on a tablet.
 5. The window: done 2026-12-28. Two things in it wait for others: the list of apps
    for step 6 to publish it; the place lookup for the shared module that will hold it.
-6. Packages for the 16 apps, the catalogue, the site and the first release.
+6. Packages for the 16 apps, the catalogue, the site and the first release. Made on
+   2026-12-28: the packages of the 14 released apps, built from their release tags, plus
+   the commands, the documents and the site. InkCacao and InkFudge follow their own
+   first releases. InkBoard is packaged and stays off the list until its place can be
+   looked up (FR-090).

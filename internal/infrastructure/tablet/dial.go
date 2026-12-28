@@ -91,12 +91,19 @@ func (d *Dialer) login(ctx context.Context, address, identity string, proof ssh.
 	if err != nil {
 		return nil, err
 	}
+	// It can fall asleep before the pulse that would notice has begun.
+	beginning, done := context.WithTimeout(ctx, greetFor)
+	defer done()
+	unwatch := context.AfterFunc(beginning, func() { _ = client.Close() })
 	c, err := newConn(client, d)
-	if err != nil {
-		_ = client.Close()
-		return nil, application.ErrLost
+	if unwatch() && err == nil {
+		return c, nil
 	}
-	return c, nil
+	_ = client.Close()
+	if ctx.Err() != nil {
+		return nil, ctx.Err()
+	}
+	return nil, application.ErrLost
 }
 
 // greet connects and logs in. meet sees the device's identity before anything is sent to it

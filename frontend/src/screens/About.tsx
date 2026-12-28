@@ -26,9 +26,9 @@ export function About({ about, donate }: { about: Words; donate: () => void }) {
 
 export function Licence({ text }: { text: string }) {
   return (
-    <>
+    <div className="licence">
       <h1>Licence</h1>
-      <pre className="licence">{text}</pre>
-    </>
+      <pre>{text}</pre>
+    </div>
   )
 }

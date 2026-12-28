@@ -32,13 +32,14 @@ func (s *Session) agree(ctx context.Context, scene Scene, yes Action, here, late
 	if instead != nil {
 		return instead
 	}
-	s.reading()
-	plan, err := s.Preparer.Plan(ctx, s.link, catalogue.Sets)
+	plan, err := read(ctx, s, func(ctx context.Context, l *application.Link) (application.Plan, error) {
+		return s.Preparer.Plan(ctx, l, catalogue.Sets)
+	})
 	if untested := (application.Untested{}); errors.As(err, &untested) {
 		return s.ended(ctx, application.Problem(err), way{action("tablet", "Tablet"), s.tablet}, s.quit())
 	}
 	if err != nil {
-		return s.trouble(err, s.opening)
+		return s.unread(err)
 	}
 	if len(plan.Stages()) == 0 {
 		// Somebody prepared it for this software already: that is noted; nothing is changed.

@@ -179,8 +179,7 @@ func (s *Session) met(link *application.Link, err error) screen {
 // offerWiFi shows the tablet's address and offers access over Wi-Fi (FR-030 to FR-032).
 func (s *Session) offerWiFi(then screen) screen {
 	return func(ctx context.Context) screen {
-		s.reading()
-		address, err := s.Finder.WiFiAddress(ctx, s.link)
+		address, err := read(ctx, s, s.Finder.WiFiAddress)
 		if errors.Is(err, application.ErrNoWiFi) {
 			return s.offer(ctx, Scene{
 				Screen: screenPlain, Title: "The tablet is not on Wi-Fi",
@@ -188,7 +187,7 @@ func (s *Session) offerWiFi(then screen) screen {
 			}, way{action("again", "Look again"), s.offerWiFi(then)}, way{goAhead("on", "Go on with the cable"), then})
 		}
 		if err != nil {
-			return s.trouble(err, s.opening)
+			return s.unread(err)
 		}
 		return s.offer(ctx, Scene{
 			Screen: screenPlain, Title: "Connected", Lead: "This computer now has its own key to the tablet.",
@@ -216,7 +215,8 @@ func (s *Session) allowWiFi(then screen) screen {
 			}, way{action("again", "Try again"), s.allowWiFi(then)}, way{goAhead("on", "Go on with the cable"), then})
 		}
 		return s.offer(ctx, Scene{
-			Screen: screenPlain, Title: "Wi-Fi works", Lead: "The tablet answered there. From the next visit on, the cable is not needed.",
+			Screen: screenPlain, Title: "Wi-Fi works", Lead: "The tablet answered there. Leave the cable in for this visit if you can: copying is quicker over it. " +
+				"After that it is not needed.",
 			Boxes: []Box{{Title: "It is at", Lines: []string{address}, Big: true}},
 		}, way{goAhead("on", "Go on"), then})
 	}

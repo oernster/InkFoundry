@@ -46,6 +46,8 @@ const (
 
 	// idleTime is how long a tablet is held awake with nobody doing anything.
 	idleTime = 10 * time.Minute
+	// slowTime is how long the tablet may take to answer before the window says that it waits.
+	slowTime = 5 * time.Second
 )
 
 func main() {
@@ -95,6 +97,7 @@ func newApp(home, logFile string, fault error, log application.Log) *App {
 		Catalogue: web.Catalogue{Client: client, Address: catalogueAddress},
 		Places:    noPlaces{}, Log: log, LogFile: logFile, Version: version, Fault: fault,
 		Idle: func(ctx context.Context) error { return machine.Clock{}.Sleep(ctx, idleTime) },
+		Slow: func(ctx context.Context) error { return machine.Clock{}.Sleep(ctx, slowTime) },
 		Show: app.show, Open: app.browse, Quit: app.quit,
 	})
 	return app

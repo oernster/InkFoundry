@@ -17,10 +17,11 @@ import (
 // install asks for the places that are missing, then does the work.
 func (s *Session) install(apps []domain.App, settings application.Settings) screen {
 	return func(ctx context.Context) screen {
-		s.reading()
-		waiting, err := application.NeedPlace(ctx, s.link, apps)
+		waiting, err := read(ctx, s, func(ctx context.Context, l *application.Link) ([]domain.App, error) {
+			return application.NeedPlace(ctx, l, apps)
+		})
 		if err != nil {
-			return s.trouble(err, s.opening)
+			return s.unread(err)
 		}
 		next := s.installing(apps, settings)
 		for _, app := range slices.Backward(waiting) {

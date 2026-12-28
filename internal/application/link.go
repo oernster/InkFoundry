@@ -63,14 +63,32 @@ func (l *Link) do(ctx context.Context, work func(Tablet) error) error {
 		if err := l.clock.Sleep(ctx, redialWait); err != nil {
 			return err
 		}
-		tablet, err := l.dialer.WithKey(ctx, l.at, l.Known.Identity, l.key)
-		switch {
-		case err == nil:
-			l.tablet = tablet
-		case !errors.Is(err, ErrNoAnswer) && !errors.Is(err, ErrLost):
+		if err := l.redial(ctx); err != nil && !away(err) {
 			return err
 		}
 	}
+}
+
+// away tells whether an error means only that nothing answers there now.
+func away(err error) bool { return errors.Is(err, ErrNoAnswer) || errors.Is(err, ErrLost) }
+
+// redial connects again where the tablet was. A cable that came out answers no more, so the
+// tablet's address on Wi-Fi is tried as well. Whoever else is found there is passed over.
+func (l *Link) redial(ctx context.Context) error {
+	err := l.login(ctx, l.at)
+	if away(err) && l.OnCable() && l.Known.Address != "" && l.login(ctx, l.Known.Address) == nil {
+		return nil
+	}
+	return err
+}
+
+func (l *Link) login(ctx context.Context, address string) error {
+	tablet, err := l.dialer.WithKey(ctx, address, l.Known.Identity, l.key)
+	if err != nil {
+		return err
+	}
+	l.tablet, l.at = tablet, address
+	return nil
 }
 
 // ask reads one thing from the tablet.

@@ -4,6 +4,7 @@
 
 import { createRoot } from 'react-dom/client'
 import { App } from '../App'
+import licence from '../../../LICENSE?raw'
 import icon from '../assets/icon.png'
 import '../theme.css'
 import '../look.css'
@@ -47,6 +48,6 @@ function Sheet() {
 const name = asked.get('scene')
 if (name) {
   localStorage.setItem('theme', theme)
-  standIn(filled(scenes[name]))
+  standIn(filled(scenes[name]), licence)
 }
 createRoot(document.getElementById('root')!).render(name ? <App /> : <Sheet />)

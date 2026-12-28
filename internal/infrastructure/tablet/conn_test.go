@@ -44,6 +44,38 @@ func TestATabletThatGoesQuiet(t *testing.T) {
 	}
 }
 
+// TestACommandIsCalledOff on a line that is dead: the user need not wait for the pulse to notice.
+func TestACommandIsCalledOff(t *testing.T) {
+	t.Parallel()
+	w := newWorld(t)
+	tablet := w.open()
+	w.set(func(s *server) { s.deaf = true })
+	asking, stop := context.WithCancel(t.Context())
+	time.AfterFunc(100*time.Millisecond, stop)
+	began := time.Now()
+	_, err := tablet.Model(asking)
+	fails(t, "the command", err, context.Canceled)
+	if waited := time.Since(began); waited > 2*time.Second {
+		t.Errorf("it took %v to let go", waited)
+	}
+	tablet.Close()
+}
+
+// TestALoginIsCalledOff when the tablet falls asleep just after it let this computer in.
+func TestALoginIsCalledOff(t *testing.T) {
+	t.Parallel()
+	w := newWorld(t)
+	w.set(func(s *server) { s.deaf = true })
+	asking, stop := context.WithCancel(t.Context())
+	time.AfterFunc(500*time.Millisecond, stop)
+	began := time.Now()
+	_, err := w.dialer.WithPassword(asking, "tablet", w.identity(), password)
+	fails(t, "the login", err, context.Canceled)
+	if waited := time.Since(began); waited > 3*time.Second {
+		t.Errorf("it took %v to let go", waited)
+	}
+}
+
 func TestTheTabletIsKeptAwake(t *testing.T) {
 	t.Parallel()
 	w := newWorld(t)

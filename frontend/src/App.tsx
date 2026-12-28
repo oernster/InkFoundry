@@ -13,6 +13,7 @@ import { Plain, Welcome } from './screens/asking'
 import { Apps, Tablet } from './screens/lists'
 import { Ending, Working } from './screens/working'
 import { useTheme } from './theme'
+import { useAutoScroll } from './useAutoScroll'
 import type { About as AboutWords, Action, Scene } from './wire'
 
 const HELD_OPEN = "The tablet's screen is being changed. InkFoundry can close when that is done."
@@ -22,6 +23,7 @@ type Over = 'about' | 'licence' | null
 
 export function App() {
   const shell = useRef<HTMLDivElement>(null)
+  const reading = useRef<HTMLElement>(null)
   const [theme, switchTheme] = useTheme()
   const [scene, setScene] = useState<Scene | null>(null)
   const [typed, setTyped] = useState({ page: 0, text: '' })
@@ -29,6 +31,7 @@ export function App() {
   const [about, setAbout] = useState<AboutWords | null>(null)
   const [over, setOver] = useState<Over>(null)
   useKeyboard(shell)
+  useAutoScroll(reading, over === 'licence')
 
   useEffect(() => {
     // Scenes can arrive out of order: the first is asked for, the rest are sent.
@@ -103,7 +106,7 @@ export function App() {
         </button>
       </header>
       {/* A new page starts afresh: at its top, with nothing picked out. */}
-      <main className="body" key={over ?? page} data-scrolls="">
+      <main className="body" key={over ?? page} ref={reading} data-scrolls="">
         <div className="middle">{body}</div>
       </main>
       <footer className="footer" key={`foot ${over ?? page}`}>

@@ -134,8 +134,8 @@ func TestAGivenUpFetchIsNeverWhole(t *testing.T) {
 
 func TestTheCatalogueIsFetched(t *testing.T) {
 	t.Parallel()
-	long, url := server(t, says(strings.Repeat(" ", maxCatalogue+1)))
-	if _, err := (Catalogue{Client: long, Address: url}).Fetch(t.Context()); !errors.Is(err, errCatalogueTooLong) {
+	long, url := server(t, says(strings.Repeat(" ", MaxCatalogue+1)))
+	if _, err := (Catalogue{Client: long, Address: url}).Fetch(t.Context()); !errors.Is(err, errTooMuch) {
 		t.Errorf("a catalogue without end: %v", err)
 	}
 	const text = `{"format":1,"inkFoundry":{"version":"1.0.0","page":"https://example.com/"},"apps":[{"id":"sample","name":"Sample",

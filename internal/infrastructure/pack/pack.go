@@ -21,6 +21,8 @@ const (
 	// Manifest is the file AppLoad reads about an app; Icon is its picture.
 	Manifest = "external.manifest.json"
 	Icon     = "icon.png"
+	// Licence is the paper that every package made here holds.
+	Licence = "LICENSE"
 
 	// maxFile bounds one file of a package. The largest app is 130 MB.
 	maxFile = 1 << 30
@@ -32,7 +34,7 @@ const (
 func Needed(id string) []string { return []string{id, Icon, Manifest} }
 
 // Papers are the files a package may hold besides.
-func Papers() []string { return []string{"LICENSE", "NOTICE.md"} }
+func Papers() []string { return []string{Licence, "NOTICE.md"} }
 
 // Unpack writes the files of the app's package into a folder. A package that holds
 // anything but the app's own files is refused whole (FR-069).

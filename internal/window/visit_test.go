@@ -121,6 +121,7 @@ func newVisit(t *testing.T) *visit {
 				return nil
 			}
 		},
+		Slow: func(ctx context.Context) error { <-ctx.Done(); return ctx.Err() },
 		Show: func(s Scene) { v.shown <- s },
 		Open: func(address string) error { v.opened = append(v.opened, address); return v.openErr },
 		Quit: func() { close(v.quit) },

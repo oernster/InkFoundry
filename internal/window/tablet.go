@@ -9,10 +9,9 @@ import (
 // This file looks after the tablet itself: what it is, forgetting it and putting it back.
 
 func (s *Session) tablet(ctx context.Context) screen {
-	s.reading()
-	facts, err := application.ReadFacts(ctx, s.link)
+	facts, err := read(ctx, s, application.ReadFacts)
 	if err != nil {
-		return s.trouble(err, s.opening)
+		return s.unread(err)
 	}
 	forget, putBack := risky("forget", "Forget…"), risky("putback", "Put back…")
 	words, button := s.prepared(facts)
@@ -107,10 +106,9 @@ func (s *Session) offerForgetHere(identities []string, title, lead string) scree
 
 // putBack removes everything InkFoundry installed once the user agrees (FR-085).
 func (s *Session) putBack(ctx context.Context) screen {
-	s.reading()
-	held, err := application.OnTablet(ctx, s.link)
+	held, err := read(ctx, s, application.OnTablet)
 	if err != nil {
-		return s.trouble(err, s.opening)
+		return s.unread(err)
 	}
 	putting := func(ctx context.Context) screen {
 		s.work(Scene{

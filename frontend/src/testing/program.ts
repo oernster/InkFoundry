@@ -6,7 +6,7 @@ import kept from './scenes.json'
 
 export const scenes = kept as unknown as Record<string, Scene>
 
-const about: About = {
+const words: About = {
   name: 'InkFoundry',
   version: '1.0.0',
   by: 'By its author.',
@@ -24,7 +24,7 @@ export interface Program {
   show: (scene: Scene, change?: Partial<Scene>) => void
 }
 
-export function standIn(first: Scene): Program {
+export function standIn(first: Scene, licence = words.licence): Program {
   const asked: string[] = []
   let serial = 1
   let refusal = ''
@@ -40,7 +40,7 @@ export function standIn(first: Scene): Program {
         Scene: async () => ({ ...first, serial, page: 1 }),
         Choose: (page, key, text) => answer(`choose ${page} ${key} [${text}]`, undefined),
         Tick: (page, name, on) => answer(`tick ${page} [${name}] ${on}`, undefined),
-        About: () => answer('about', about),
+        About: () => answer('about', { ...words, licence }),
         Donate: () => answer('donate', undefined),
       },
     },

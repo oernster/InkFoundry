@@ -133,7 +133,12 @@ input:checked + .check::after { transform: rotate(45deg) scale(1); }
 .aboutpage { display: grid; grid-template-columns: 1fr 210px; gap: 34px; align-items: center; }
 .donate { padding: 12px; align-items: center; }
 .donate img { width: 170px; }
-.licence { font: 14px/1.45 Consolas, monospace; white-space: pre-wrap; margin: 0; user-select: text; }
+/* A column in the middle, as wide as most of the licence's lines; its few longer ones run on past it.
+   The scroll bar's room is kept on both sides, else the bar would push the column off the middle. */
+.body:has(.licence) { scrollbar-gutter: stable both-edges; }
+.licence { width: fit-content; margin: 0 auto; }
+.licence h1 { text-align: center; }
+.licence pre { width: 70ch; font: 14px/1.45 Consolas, monospace; white-space: pre; margin: 0; user-select: text; }
 
 /* the drawing of the tablet */
 .tablet { fill: var(--ink); }

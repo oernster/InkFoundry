@@ -33,6 +33,7 @@ var (
 	errNotHTTPS = errors.New("the server sent the request to an address without https")
 	errHops     = errors.New("the server kept sending the request elsewhere")
 	errStalled  = errors.New("the server stopped sending")
+	errTooMuch  = errors.New("the answer is too long")
 	errTooLong  = errors.New("the file is larger than the catalogue says")
 )
 
@@ -77,6 +78,20 @@ func (c *Client) get(ctx context.Context, address string, read func(io.Reader) e
 		return fmt.Errorf("fetch %s: %w", address, err)
 	}
 	return nil
+}
+
+// Read gives what is at an address, up to a length; more than that is refused.
+func (c *Client) Read(ctx context.Context, address string, most int64) ([]byte, error) {
+	var text []byte
+	err := c.get(ctx, address, func(body io.Reader) error {
+		var err error
+		text, err = io.ReadAll(io.LimitReader(body, most+1))
+		if err == nil && int64(len(text)) > most {
+			err = errTooMuch
+		}
+		return err
+	})
+	return text, err
 }
 
 func (c *Client) ask(ctx context.Context, address string, read func(io.Reader) error) error {

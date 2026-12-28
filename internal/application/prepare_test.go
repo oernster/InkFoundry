@@ -207,6 +207,40 @@ func TestAConnectionThatStaysLost(t *testing.T) {
 	fails(t, "another device after the loss", err, application.ErrStranger)
 }
 
+// TestTheCableThatCameOut: the tablet is reached over Wi-Fi instead, once access there was turned on.
+func TestTheCableThatCameOut(t *testing.T) {
+	t.Parallel()
+	w := newWorld()
+	l := w.link(t)
+	if _, err := w.connect.AllowWiFi(t.Context(), l); err != nil {
+		t.Fatal(err)
+	}
+	w.tablet.Before["Software"] = once(application.ErrLost)
+	w.net.Put(domain.CableAddress, nil)
+	if _, err := application.ReadFacts(t.Context(), l); err != nil {
+		t.Fatal(err)
+	}
+	same(t, "it is on the cable", l.OnCable(), false)
+}
+
+// TestAStrangerAtTheOldAddress: with the cable out, whoever has the tablet's old address is passed over.
+func TestAStrangerAtTheOldAddress(t *testing.T) {
+	t.Parallel()
+	w := newWorld()
+	l := w.link(t)
+	l.Known.Address = "192.168.1.60"
+	other := standin.NewTablet(w.clock)
+	other.Identity, other.WiFiOn = "another", true
+	w.net.Put(l.Known.Address, other)
+	w.tablet.Before["Software"] = func() error {
+		w.net.Put(domain.CableAddress, nil)
+		return application.ErrLost
+	}
+	_, err := application.ReadFacts(t.Context(), l)
+	fails(t, "nothing but a stranger", err, application.ErrLost)
+	same(t, "logins at the stranger", other.Connections(), 0)
+}
+
 func TestTheAutostartComesLast(t *testing.T) {
 	t.Parallel()
 	w := newWorld()

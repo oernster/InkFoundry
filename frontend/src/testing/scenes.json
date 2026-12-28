@@ -1959,6 +1959,26 @@
    "log": "C:\\Logs\\InkFoundry.log"
   }
  },
+ "waiting": {
+  "serial": 0,
+  "page": 0,
+  "screen": "progress",
+  "title": "Waiting for the tablet",
+  "lead": "It may be asleep or its cable may have come out. Press its power button once. InkFoundry keeps trying.",
+  "note": "",
+  "actions": [
+   {
+    "key": "again",
+    "label": "Look again",
+    "kind": "primary"
+   }
+  ],
+  "wait": false,
+  "progress": {
+   "percent": 0,
+   "status": "Reading the tablet"
+  }
+ },
  "welcome": {
   "serial": 0,
   "page": 0,
@@ -2029,7 +2049,7 @@
   "page": 0,
   "screen": "plain",
   "title": "Wi-Fi works",
-  "lead": "The tablet answered there. From the next visit on, the cable is not needed.",
+  "lead": "The tablet answered there. Leave the cable in for this visit if you can: copying is quicker over it. After that it is not needed.",
   "note": "",
   "actions": [
    {

@@ -26,6 +26,8 @@ type Parts struct {
 	Fault error
 	// Idle waits as long as a tablet may be held awake with nobody doing anything.
 	Idle func(ctx context.Context) error
+	// Slow waits as long as the tablet may take to answer before the page says that it does.
+	Slow func(ctx context.Context) error
 	// Show hands a scene to the page, Open opens an address in the browser and Quit ends the
 	// program.
 	Show func(Scene)

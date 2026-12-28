@@ -1,0 +1,213 @@
+// Command catalogue writes the list of apps that InkFoundry reads. Everything it states of a file
+// comes from the file that is published, fetched as a user would, never from a local build.
+//
+//	go run ./cmd/catalogue -sources <sources.json> -out <catalogue.json>
+//
+// The sources name the repositories, the order of the apps and what no package says of itself.
+package main
+
+import (
+	"bytes"
+	"context"
+	"encoding/json"
+	"errors"
+	"flag"
+	"fmt"
+	"os"
+	"path/filepath"
+	"strings"
+	"time"
+
+	"inkfoundry/internal/domain"
+	"inkfoundry/internal/infrastructure/catalogue"
+	"inkfoundry/internal/infrastructure/pack"
+	"inkfoundry/internal/infrastructure/web"
+)
+
+const (
+	// patience is how long the whole may take: some hundreds of megabytes are fetched.
+	patience = 30 * time.Minute
+	// maxAnswer bounds what GitHub says of one release.
+	maxAnswer = 4 << 20
+	releases  = "https://api.github.com/repos/%s/releases/latest"
+	sumPrefix = "sha256:"
+)
+
+// sources is what the publisher writes by hand.
+type sources struct {
+	// InkFoundry is its own repository, as owner/name.
+	InkFoundry  string `json:"inkFoundry"`
+	Preparation []struct {
+		Software []string `json:"software"`
+		Xovi     pinned   `json:"xovi"`
+		AppLoad  pinned   `json:"appLoad"`
+	} `json:"preparation"`
+	Apps []struct {
+		ID         string `json:"id"`
+		Repository string `json:"repository"`
+		Line       string `json:"line"`
+		NeedsPlace bool   `json:"needsPlace"`
+	} `json:"apps"`
+}
+
+// pinned is a file of somebody else's, held to what it was when the preparation was tried.
+type pinned struct {
+	URL    string `json:"url"`
+	SHA256 string `json:"sha256"`
+	Size   int64  `json:"size"`
+}
+
+// release is what GitHub says of a repository's latest.
+type release struct {
+	Tag    string `json:"tag_name"`
+	Page   string `json:"html_url"`
+	Assets []struct {
+		Name   string `json:"name"`
+		Size   int64  `json:"size"`
+		Digest string `json:"digest"`
+		URL    string `json:"browser_download_url"`
+	} `json:"assets"`
+}
+
+func (r release) version() string { return strings.TrimPrefix(r.Tag, "v") }
+
+func main() {
+	from := flag.String("sources", "sources.json", "the publisher's list of repositories")
+	out := flag.String("out", "catalogue.json", "the list to write")
+	flag.Parse()
+	if err := run(*from, *out); err != nil {
+		fmt.Fprintln(os.Stderr, "catalogue:", err)
+		os.Exit(1)
+	}
+}
+
+func run(from, out string) error {
+	text, err := os.ReadFile(from)
+	if err != nil {
+		return err
+	}
+	folder, err := os.MkdirTemp("", "inkfoundry-catalogue")
+	if err != nil {
+		return err
+	}
+	ctx, stop := context.WithTimeout(context.Background(), patience)
+	defer stop()
+	client := web.NewClient(nil)
+	p := publisher{client: client, downloads: web.Downloads{Client: client, Folder: folder}, say: func(words string) { fmt.Println(words) }}
+	list, err := p.publish(ctx, text)
+	if err = errors.Join(err, p.downloads.Clear()); err != nil {
+		return err
+	}
+	return os.WriteFile(out, list, 0o644)
+}
+
+type publisher struct {
+	client    *web.Client
+	downloads web.Downloads
+	say       func(string)
+}
+
+// publish gives the text of the list (FR-104).
+func (p publisher) publish(ctx context.Context, text []byte) ([]byte, error) {
+	var s sources
+	strict := json.NewDecoder(bytes.NewReader(text))
+	strict.DisallowUnknownFields()
+	if err := strict.Decode(&s); err != nil {
+		return nil, fmt.Errorf("read the sources: %w", err)
+	}
+	own, err := p.latest(ctx, s.InkFoundry)
+	if err != nil {
+		return nil, err
+	}
+	c := domain.Catalogue{Format: domain.CatalogueFormat, InkFoundry: domain.Release{Version: own.version(), Page: own.Page}}
+	for _, one := range s.Preparation {
+		set := domain.PrepSet{Software: one.Software, Xovi: domain.File(one.Xovi), AppLoad: domain.File(one.AppLoad)}
+		for _, f := range []domain.File{set.Xovi, set.AppLoad} {
+			if _, err := p.fetch(ctx, f); err != nil {
+				return nil, err
+			}
+		}
+		c.Sets = append(c.Sets, set)
+	}
+	for _, one := range s.Apps {
+		app, err := p.app(ctx, one.ID, one.Repository)
+		if err != nil {
+			return nil, fmt.Errorf("%s: %w", one.ID, err)
+		}
+		if app.Line = one.Line; app.Line == "" {
+			return nil, fmt.Errorf("%s: the sources say nothing about it", one.ID)
+		}
+		app.NeedsPlace = one.NeedsPlace
+		c.Apps = append(c.Apps, app)
+		p.say(fmt.Sprintf("%s %s: %d bytes to fetch, %d on the tablet", app.Name, app.Version, app.Package.Size, app.Room))
+	}
+	list, err := catalogue.Write(c)
+	if err == nil && len(list) > web.MaxCatalogue {
+		err = fmt.Errorf("the list is %d bytes; InkFoundry reads no more than %d", len(list), web.MaxCatalogue)
+	}
+	return list, err
+}
+
+func (p publisher) latest(ctx context.Context, repository string) (release, error) {
+	text, err := p.client.Read(ctx, fmt.Sprintf(releases, repository), maxAnswer)
+	if err != nil {
+		return release{}, err
+	}
+	var r release
+	if err := json.Unmarshal(text, &r); err != nil {
+		return release{}, fmt.Errorf("read the latest release of %s: %w", repository, err)
+	}
+	return r, nil
+}
+
+// app reads an app from the package its latest release carries.
+func (p publisher) app(ctx context.Context, id, repository string) (domain.App, error) {
+	r, err := p.latest(ctx, repository)
+	if err != nil {
+		return domain.App{}, err
+	}
+	name := pack.FileName(id, r.version())
+	for _, a := range r.Assets {
+		if a.Name == name {
+			return p.open(ctx, id, r.version(), domain.File{URL: a.URL, SHA256: strings.TrimPrefix(a.Digest, sumPrefix), Size: a.Size})
+		}
+	}
+	return domain.App{}, fmt.Errorf("its release %s carries no %s", r.Tag, name)
+}
+
+func (p publisher) open(ctx context.Context, id, version string, file domain.File) (domain.App, error) {
+	path, err := p.fetch(ctx, file)
+	if err != nil {
+		return domain.App{}, err
+	}
+	pieces, err := p.downloads.Unpack(path, id)
+	if err != nil {
+		return domain.App{}, err
+	}
+	folder := filepath.Dir(pieces[0].Path)
+	about, err := pack.ReadAbout(filepath.Join(folder, pack.Manifest))
+	if err != nil {
+		return domain.App{}, err
+	}
+	if about.ID != id || about.Version != version {
+		return domain.App{}, fmt.Errorf("the package of %s holds %s %s", version, about.ID, about.Version)
+	}
+	icon, err := small(filepath.Join(folder, pack.Icon))
+	if err != nil {
+		return domain.App{}, err
+	}
+	app := domain.App{ID: id, Name: about.Name, Version: version, Icon: icon, Package: file}
+	for _, piece := range pieces {
+		app.Room += piece.Size
+	}
+	return app, nil
+}
+
+// fetch gives the path of a file that is what it is said to be.
+func (p publisher) fetch(ctx context.Context, f domain.File) (string, error) {
+	path, sum, err := p.downloads.Fetch(ctx, f, func(int64) {})
+	if err == nil && sum != f.SHA256 {
+		err = fmt.Errorf("%s hashes to %s, not to %s", f.URL, sum, f.SHA256)
+	}
+	return path, err
+}

@@ -19,14 +19,15 @@ func (s *Session) apps(ctx context.Context) screen {
 	if instead != nil {
 		return instead
 	}
-	s.reading()
-	selection, err := application.ListApps(ctx, s.link, catalogue.Apps)
+	selection, err := read(ctx, s, func(ctx context.Context, l *application.Link) (domain.Selection, error) {
+		return application.ListApps(ctx, l, catalogue.Apps)
+	})
 	if err != nil {
-		return s.trouble(err, s.opening)
+		return s.unread(err)
 	}
-	facts, err := application.ReadFacts(ctx, s.link)
+	facts, err := read(ctx, s, application.ReadFacts)
 	if err != nil {
-		return s.trouble(err, s.opening)
+		return s.unread(err)
 	}
 	return s.choose(selection, facts)
 }
@@ -159,15 +160,22 @@ func (s *Session) readied(facts application.Facts, back screen) screen {
 // (FR-101).
 func (s *Session) offline(again screen) screen {
 	return func(ctx context.Context) screen {
-		s.reading()
-		held, err := application.OnTablet(ctx, s.link)
+		held, err := read(ctx, s, application.OnTablet)
 		if err != nil {
-			return s.trouble(err, s.opening)
+			return s.unread(err)
 		}
-		facts, err := application.ReadFacts(ctx, s.link)
+		facts, err := read(ctx, s, application.ReadFacts)
 		if err != nil {
-			return s.trouble(err, s.opening)
+			return s.unread(err)
 		}
+		return s.held(held, facts, again)
+	}
+}
+
+// held is the list of what is on the tablet, for want of the published one.
+func (s *Session) held(held []domain.App, facts application.Facts, again screen) screen {
+	return func(ctx context.Context) screen {
+		here := func(context.Context) screen { return s.held(held, facts, again) }
 		scene := Scene{
 			Screen: screenApps, Title: "The list of apps could not be fetched",
 			Lead: "This computer needs the internet to add or update apps. " +
@@ -184,7 +192,7 @@ func (s *Session) offline(again screen) screen {
 			row := appRow(r)
 			row.State = []string{app.Version}
 			scene.List.Rows = append(scene.List.Rows, row)
-			ways = append(ways, way{*row.More, s.oneApp(r, s.offline(again))})
+			ways = append(ways, way{*row.More, s.oneApp(r, here)})
 		}
 		return s.follow(ctx, scene, nil, ways...)
 	}

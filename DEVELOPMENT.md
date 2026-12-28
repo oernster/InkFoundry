@@ -1,0 +1,120 @@
+# Development
+
+How to build InkFoundry from source, make the apps' packages, publish the list of
+apps and cut a release. Every command is PowerShell, run from the repository root.
+
+## Tools
+
+| Tool | Needed for | Get it |
+|---|---|---|
+| Go, at the version `go.mod` names or later | everything | [go.dev/dl](https://go.dev/dl/) |
+| Node.js with npm | the page | [nodejs.org](https://nodejs.org/) |
+| Wails CLI v2 | the program | `go install github.com/wailsapp/wails/v2/cmd/wails@v2.17.2` |
+| WebView2 runtime | running it | ships with Windows 11 |
+| Git for Windows | the tablet tests, which use its shell | [git-scm.com](https://git-scm.com/) |
+| `reMarkablePro-common` in the folder beside this one | the test that compares the autostart, skipped without it | [its repository](https://github.com/oernster/reMarkablePro-common) |
+| Python 3 with Pillow | making the icon again only | [python.org](https://www.python.org/downloads/) |
+
+staticcheck is not installed: `test.ps1` runs it through `go run`. The code imports no
+C, so no C compiler is needed.
+
+## Building
+
+```powershell
+./build.ps1
+```
+
+In order, it:
+
+1. Runs [`test.ps1`](TESTING.md), which also builds the page. A failure stops the
+   build; there is no switch to skip it.
+2. Reads `VERSION`, which must be `major.minor.patch`.
+3. Writes the icon and the properties of the program into `build/windows`.
+4. Runs `wails build` with the version passed in through `-ldflags`.
+5. Refuses a program larger than 30 MB.
+
+The result is `build/bin/InkFoundry.exe`, the one file that ships. `build/` is ignored
+by git.
+
+## Looking at a screen without a tablet
+
+The page can be shown with the scenes the tests keep:
+
+```powershell
+npm --prefix frontend run dev
+```
+
+Then open `/preview.html` at the address it prints: all the screens on one sheet, else
+one with `?scene=welcome&theme=light`.
+
+Everything the program does is written to `%LOCALAPPDATA%\InkFoundry\InkFoundry.log`.
+Read it first when something looks wrong. To see what InkFoundry reads from a real
+tablet, changing nothing there:
+
+```powershell
+go run ./cmd/tabletcheck -key <a private key that the tablet knows>
+```
+
+## Making an app's package
+
+A package is `<id>-<version>.tar.gz`: one folder named after the app with its program,
+`icon.png`, `external.manifest.json`, `LICENSE` plus `NOTICE.md` where the app has one.
+Build the app from the commit its release is tagged at, then:
+
+```powershell
+go run ./cmd/package -out build/packages ../<the app's repository>
+```
+
+It reads the version from the app's `VERSION`, refuses a build that says another or
+that is not made for the tablet, then opens the package again as InkFoundry would.
+Attach the file to the app's release on GitHub.
+
+## Publishing the list of apps
+
+Once the releases carry their packages:
+
+```powershell
+go run ./cmd/catalogue -sources ../paperdev.ink/inkfoundry/sources.json -out ../paperdev.ink/docs/inkfoundry/catalogue.json
+```
+
+It fetches the latest release of InkFoundry and of each app, downloads every package
+with the files of the preparation, checks each checksum, then writes the list from what
+it found. Nothing is taken from a local build. Commit the result in the paperdev.ink
+repository.
+
+A new version of tablet software, xovi or AppLoad goes into `sources.json` only after a
+trial on a tablet.
+
+## The icon
+
+`assets/app-icon.png` is the master. `tools/genicons.py` makes `assets/app-icon.ico`
+from it; the result is committed, so a clone builds without Python.
+
+## Versioning
+
+`VERSION` holds the only version string. The build carries it into the program and its
+properties. The site names versions only in its release history.
+
+## Cutting a release
+
+1. Set `VERSION` and add the release to `docs/whats-new.html`.
+2. Run `./build.ps1`.
+3. Commit, tag `v<version>` and push.
+4. Create a GitHub release for the tag and attach `build/bin/InkFoundry.exe`.
+5. Publish the list of apps again: it is how running copies hear of the new version.
+
+## The site
+
+`docs/` is the GitHub Pages site, published from the `main` branch. It is plain HTML
+and CSS with no build step. It shows no dates.
+
+## Standing rules
+
+- No statement of the domain, the application or the window's conversation without a test.
+- No source file over 400 lines; none between 381 and 399.
+- Nothing of one particular user in the program.
+- No file of someone else's without its checksum.
+- Every command sent to the tablet may be run twice.
+
+The reasons are in [ARCHITECTURE.md](ARCHITECTURE.md); the checks are in
+[TESTING.md](TESTING.md).

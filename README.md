@@ -1,2 +1,126 @@
-# InkFoundry
-Installer for eInk reMarkable Paper Pro apps in my ecosystem
+# <img width="128" height="128" alt="The InkFoundry icon" src="docs/inkfoundry-512.png" /> InkFoundry
+
+Your gateway to the PaperDev ecosystem.
+
+> **Commercial licences available.** InkFoundry is free and open source under
+> GPL-3.0. If those terms do not suit what you are building, such as a
+> closed-source product, a commercial licence can be bought from me
+> separately. It covers my own code; third-party libraries keep their own
+> licences. See
+> [commercial licensing](https://ernster.dev/commercial-licensing.html).
+
+---
+
+InkFoundry is a Windows program that puts the [PaperDev apps](https://paperdev.ink/)
+on a reMarkable Paper Pro. It guides you through the first connection by cable,
+asks for the tablet's password once, prepares the tablet, installs the apps you
+tick and updates them over Wi-Fi.
+
+Site: [ernster.dev/InkFoundry](https://ernster.dev/InkFoundry/)
+
+![The list of apps, each with a check box, its icon and its size](docs/inkfoundry-apps-dark.png)
+
+## Who it is for
+
+- Anyone with a reMarkable Paper Pro and a Windows computer who wants the apps
+  without building them or typing commands.
+- Anyone who already prepared a tablet by hand. What is there is accepted as it is.
+
+## Who it is not for
+
+- Owners of any other reMarkable tablet: it refuses to change one.
+- Anyone on macOS or Linux. Each app has scripts of its own for those.
+- Anyone who does not want developer mode: the apps need it and turning it on
+  **erases the tablet**. InkFoundry shows how to back up first.
+
+## What it does
+
+- **Guides.** From an untouched tablet to the first app, with a drawing of the
+  screen to look for at each step.
+- **Connects.** The password goes over the cable once and is never saved. The
+  computer then has a key of its own, encrypted for your Windows account.
+- **Finds.** It reads the tablet's Wi-Fi address and looks for it again when it
+  changes.
+- **Prepares.** It installs xovi and AppLoad, two community projects the apps run
+  in, after saying what will change.
+- **Installs.** Every file is checked against its published SHA-256. An app is
+  swapped into place whole or not at all.
+- **Updates, repairs and removes.** Notes are kept unless you ask twice.
+
+## What it does not do
+
+- **The preparation has not yet run on a real tablet that had neither xovi nor
+  AppLoad.** Each of its steps has been tried against a stand-in, with each made
+  to fail in turn.
+- It prepares software 3.29 only. On another version it changes nothing and says so.
+- It does not install InkBoard yet, which has to be told a place first.
+- The list of apps is protected by HTTPS and is not signed.
+- It is not signed for Windows, which may therefore warn before the first run.
+- It sends nothing about you. It contacts the list of apps, the places the files
+  are published and your tablet.
+
+## Run it
+
+Download `InkFoundry.exe` from the
+[latest release](https://github.com/oernster/InkFoundry/releases/latest) and run it.
+It is the whole program; nothing is installed on the computer. It needs Windows 10
+or 11 on x64 with the WebView2 runtime, which Windows 11 includes.
+
+It writes only to `%LOCALAPPDATA%\InkFoundry`: its key, the tablets it knows and
+`InkFoundry.log`. To be rid of it, press Tablet, then Forget, then delete the
+program and that folder.
+
+## Stack
+
+| Part | What |
+|---|---|
+| Language | Go, with no C compiler needed |
+| Window | Wails v2 with a React and TypeScript page |
+| The tablet | SSH, from Go's own `x/crypto` library |
+| Tests | Go's `testing`, Vitest, gofmt, go vet, staticcheck, eslint |
+| Build | PowerShell: `build.ps1` and `test.ps1` |
+
+## Build and test
+
+```powershell
+./build.ps1
+```
+
+That runs the whole gate, then writes `build/bin/InkFoundry.exe`. The gate alone is
+`./test.ps1`.
+
+## Documents
+
+- [REQUIREMENTS.md](REQUIREMENTS.md): every requirement with the test that verifies it.
+- [ARCHITECTURE.md](ARCHITECTURE.md): the layers and the decisions.
+- [TESTING.md](TESTING.md): the gate and what the suites prove.
+- [DEVELOPMENT.md](DEVELOPMENT.md): building, making packages and releasing.
+
+## Supporting the project
+
+InkFoundry and the apps are free and stay free. Nothing is withheld behind a
+donation.
+
+<a href="https://www.paypal.com/ncp/payment/M7XJUDDW6MMA8"><img src="docs/donate-large.png" alt="Donate to the PaperDev apps" width="120"></a>
+
+## Licence
+
+Distributed under the GNU General Public License v3.0; see [LICENSE](LICENSE).
+
+A commercial licence for my own code is also available, separately from the
+open-source licence: see
+[commercial licensing](https://ernster.dev/commercial-licensing.html).
+
+### Credits
+
+Installed on the tablet, from their authors' own releases:
+
+- **xovi** by asivery: LGPL-3.0.
+- **AppLoad** and the **xovi extensions** by asivery: GPL-3.0.
+
+The way of preparing the tablet follows **remagic** by Maxime (MIT).
+
+Built with **Wails** by Lea Anthony (MIT), Go's **crypto** and **sys** libraries
+(BSD-3-Clause) and **React** by Meta (MIT).
+
+InkFoundry is not made or endorsed by reMarkable.

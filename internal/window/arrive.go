@@ -98,10 +98,9 @@ func (s *Session) trouble(err error, again screen) screen {
 
 // route reads the connected tablet afresh and goes where it leads.
 func (s *Session) route(ctx context.Context) screen {
-	s.reading()
-	route, err := application.RouteOf(ctx, s.link)
+	route, err := read(ctx, s, application.RouteOf)
 	if err != nil {
-		return s.trouble(err, s.opening)
+		return s.unread(err)
 	}
 	return s.leadTo(route)
 }
@@ -114,11 +113,6 @@ func (s *Session) leadTo(route domain.Route) screen {
 		return s.repair
 	}
 	return s.prepare
-}
-
-// reading is shown while the tablet is asked something.
-func (s *Session) reading() {
-	s.working("One moment", "Reading the tablet")
 }
 
 // published fetches the catalogue once a visit. When it cannot, it gives the screen that says so

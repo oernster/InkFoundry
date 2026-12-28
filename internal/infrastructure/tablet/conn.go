@@ -125,21 +125,29 @@ func (c *conn) run(ctx context.Context, limit time.Duration, command string, inp
 	if err := ctx.Err(); err != nil {
 		return "", err
 	}
-	session, err := c.client.NewSession()
-	if err != nil {
-		return "", application.ErrLost
-	}
-	defer func() { _ = session.Close() }()
+	running, stop := context.WithCancel(ctx)
+	defer stop()
 	var out, complaint answer
-	session.Stdin, session.Stdout, session.Stderr = input, &out, &complaint
 	ended := make(chan error, 1)
-	go func() { ended <- session.Run(command) }()
+	// A tablet that sleeps does not even answer that a command may begin, so that is waited for
+	// here as well, where it can be called off.
+	go func() {
+		session, err := c.client.NewSession()
+		if err != nil {
+			ended <- application.ErrLost
+			return
+		}
+		context.AfterFunc(running, func() { _ = session.Close() })
+		session.Stdin, session.Stdout, session.Stderr = input, &out, &complaint
+		ended <- session.Run(command)
+	}()
 	var late <-chan time.Time
 	if limit > 0 {
 		timer := time.NewTimer(limit)
 		defer timer.Stop()
 		late = timer.C
 	}
+	var err error
 	select {
 	case err = <-ended:
 	case <-ctx.Done():

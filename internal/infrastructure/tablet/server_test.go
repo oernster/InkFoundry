@@ -118,15 +118,15 @@ func (s *server) accept(line net.Conn) {
 	}
 	go func() {
 		for r := range requests {
-			s.mu.Lock()
-			deaf := s.deaf
-			s.mu.Unlock()
-			if r.WantReply && !deaf {
+			if r.WantReply && !s.isDeaf() {
 				_ = r.Reply(false, nil)
 			}
 		}
 	}()
 	for asked := range channels {
+		if s.isDeaf() {
+			continue
+		}
 		channel, wants, err := asked.Accept()
 		if err != nil {
 			break
@@ -134,6 +134,13 @@ func (s *server) accept(line net.Conn) {
 		go s.session(channel, wants)
 	}
 	_ = wire.Wait()
+}
+
+// isDeaf tells whether it leaves whatever it is asked without an answer, as a tablet asleep does.
+func (s *server) isDeaf() bool {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.deaf
 }
 
 func (s *server) judge(how string, right bool) (*ssh.Permissions, error) {
