@@ -94,8 +94,8 @@ type Tick struct {
 // List is the list of apps.
 type List struct {
 	Rows []Row `json:"rows,omitempty"`
-	// Choosing is false when nothing can be installed, so the rows have no boxes.
-	Choosing bool `json:"choosing"`
+	// News is what a refresh brought, said beside the title.
+	News string `json:"news"`
 	// Prepared is what the row of the tablet's preparation says.
 	Prepared string `json:"prepared"`
 	// Ready is there when AppLoad needs starting (FR-050) or preparing.
@@ -113,8 +113,6 @@ type Row struct {
 	State []string `json:"state,omitempty"`
 	New   bool     `json:"new"`
 	On    bool     `json:"on"`
-	// Fixed is true of a box that cannot be ticked.
-	Fixed bool `json:"fixed"`
 	// More is there for an app on the tablet.
 	More *Action `json:"more,omitempty"`
 }

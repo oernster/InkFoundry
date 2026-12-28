@@ -5,7 +5,7 @@
   "screen": "apps",
   "title": "Choose your apps",
   "lead": "",
-  "note": "Tick an app to install it",
+  "note": "Tick an app to install or remove it",
   "actions": [
    {
     "key": "tablet",
@@ -30,8 +30,7 @@
       "7 MB"
      ],
      "new": false,
-     "on": false,
-     "fixed": false
+     "on": false
     },
     {
      "id": "inkboard",
@@ -42,8 +41,7 @@
       "6 MB"
      ],
      "new": false,
-     "on": false,
-     "fixed": false
+     "on": false
     },
     {
      "id": "curiovault",
@@ -54,8 +52,7 @@
       "11 MB"
      ],
      "new": false,
-     "on": false,
-     "fixed": false
+     "on": false
     },
     {
      "id": "inkcosmos",
@@ -66,8 +63,7 @@
       "123 MB"
      ],
      "new": false,
-     "on": false,
-     "fixed": false
+     "on": false
     },
     {
      "id": "inkgem",
@@ -78,8 +74,7 @@
       "40 MB"
      ],
      "new": false,
-     "on": false,
-     "fixed": false
+     "on": false
     },
     {
      "id": "wildfolio",
@@ -90,11 +85,10 @@
       "56 MB"
      ],
      "new": false,
-     "on": false,
-     "fixed": false
+     "on": false
     }
    ],
-   "choosing": true,
+   "news": "",
    "prepared": "Needed by every app. Running on this tablet."
   }
  },
@@ -134,8 +128,7 @@
       "7 MB"
      ],
      "new": false,
-     "on": false,
-     "fixed": false
+     "on": false
     },
     {
      "id": "inkboard",
@@ -146,8 +139,7 @@
       "6 MB"
      ],
      "new": false,
-     "on": true,
-     "fixed": false
+     "on": true
     },
     {
      "id": "curiovault",
@@ -158,8 +150,7 @@
       "11 MB"
      ],
      "new": false,
-     "on": false,
-     "fixed": false
+     "on": false
     },
     {
      "id": "inkcosmos",
@@ -170,8 +161,7 @@
       "123 MB"
      ],
      "new": false,
-     "on": false,
-     "fixed": false
+     "on": false
     },
     {
      "id": "inkgem",
@@ -182,8 +172,7 @@
       "40 MB"
      ],
      "new": false,
-     "on": true,
-     "fixed": false
+     "on": true
     },
     {
      "id": "wildfolio",
@@ -194,11 +183,10 @@
       "56 MB"
      ],
      "new": false,
-     "on": false,
-     "fixed": false
+     "on": false
     }
    ],
-   "choosing": true,
+   "news": "",
    "prepared": "Needed by every app. Running on this tablet."
   }
  },
@@ -221,9 +209,9 @@
     "kind": ""
    },
    {
-    "key": "removal",
-    "label": "Remove apps…",
-    "kind": ""
+    "key": "remove",
+    "label": "Remove 2 apps",
+    "kind": "danger"
    },
    {
     "key": "install",
@@ -244,8 +232,7 @@
       "up to date"
      ],
      "new": false,
-     "on": true,
-     "fixed": false,
+     "on": false,
      "more": {
       "key": "more inkquirer",
       "label": "More",
@@ -261,8 +248,7 @@
       "6 MB"
      ],
      "new": false,
-     "on": false,
-     "fixed": false
+     "on": false
     },
     {
      "id": "curiovault",
@@ -275,7 +261,6 @@
      ],
      "new": true,
      "on": true,
-     "fixed": false,
      "more": {
       "key": "more curiovault",
       "label": "More",
@@ -291,8 +276,7 @@
       "123 MB"
      ],
      "new": false,
-     "on": false,
-     "fixed": false
+     "on": false
     },
     {
      "id": "inkgem",
@@ -305,7 +289,6 @@
      ],
      "new": true,
      "on": true,
-     "fixed": false,
      "more": {
       "key": "more inkgem",
       "label": "More",
@@ -323,7 +306,6 @@
      ],
      "new": false,
      "on": false,
-     "fixed": true,
      "more": {
       "key": "more wildfolio",
       "label": "More",
@@ -331,7 +313,7 @@
      }
     }
    ],
-   "choosing": true,
+   "news": "",
    "prepared": "Needed by every app. Running on this tablet."
   }
  },
@@ -988,16 +970,11 @@
   "screen": "apps",
   "title": "The list of apps could not be fetched",
   "lead": "This computer needs the internet to add or update apps. You can still remove apps, start AppLoad and look after the tablet.",
-  "note": "",
+  "note": "Tick an app to remove it",
   "actions": [
    {
     "key": "tablet",
     "label": "Tablet",
-    "kind": ""
-   },
-   {
-    "key": "removal",
-    "label": "Remove apps…",
     "kind": ""
    },
    {
@@ -1019,7 +996,6 @@
      ],
      "new": false,
      "on": false,
-     "fixed": true,
      "more": {
       "key": "more inkgem",
       "label": "More",
@@ -1027,7 +1003,7 @@
      }
     }
    ],
-   "choosing": false,
+   "news": "",
    "prepared": "Needed by every app. Running on this tablet."
   }
  },
@@ -1503,8 +1479,8 @@
   "page": 0,
   "screen": "apps",
   "title": "Choose your apps",
-  "lead": "New on the list: InkGem, WildFolio.",
-  "note": "Tick an app to install it",
+  "lead": "",
+  "note": "Tick an app to install or remove it",
   "actions": [
    {
     "key": "tablet",
@@ -1529,8 +1505,7 @@
       "7 MB"
      ],
      "new": false,
-     "on": false,
-     "fixed": false
+     "on": false
     },
     {
      "id": "inkboard",
@@ -1541,8 +1516,7 @@
       "6 MB"
      ],
      "new": false,
-     "on": false,
-     "fixed": false
+     "on": false
     },
     {
      "id": "curiovault",
@@ -1553,8 +1527,7 @@
       "11 MB"
      ],
      "new": false,
-     "on": false,
-     "fixed": false
+     "on": false
     },
     {
      "id": "inkcosmos",
@@ -1565,8 +1538,7 @@
       "123 MB"
      ],
      "new": false,
-     "on": false,
-     "fixed": false
+     "on": false
     },
     {
      "id": "inkgem",
@@ -1577,8 +1549,7 @@
       "40 MB"
      ],
      "new": false,
-     "on": false,
-     "fixed": false
+     "on": false
     },
     {
      "id": "wildfolio",
@@ -1589,11 +1560,10 @@
       "56 MB"
      ],
      "new": false,
-     "on": false,
-     "fixed": false
+     "on": false
     }
    ],
-   "choosing": true,
+   "news": "New on the list: InkGem, WildFolio.",
    "prepared": "Needed by every app. Running on this tablet."
   }
  },
@@ -1697,13 +1667,18 @@
   "serial": 0,
   "page": 0,
   "screen": "apps",
-  "title": "Remove which apps?",
-  "lead": "Your notes stay unless you ask otherwise.",
+  "title": "Choose your apps",
+  "lead": "",
   "note": "2 apps ticked",
   "actions": [
    {
-    "key": "back",
-    "label": "Back",
+    "key": "tablet",
+    "label": "Tablet",
+    "kind": ""
+   },
+   {
+    "key": "refresh",
+    "label": "Refresh",
     "kind": ""
    },
    {
@@ -1716,16 +1691,54 @@
   "list": {
    "rows": [
     {
+     "id": "inkquirer",
+     "name": "The Inkquirer",
+     "line": "A newspaper",
+     "icon": "data:image/png;base64,iVBORw0=",
+     "state": [
+      "7 MB"
+     ],
+     "new": false,
+     "on": false
+    },
+    {
+     "id": "inkboard",
+     "name": "InkBoard",
+     "line": "A dashboard",
+     "icon": "data:image/png;base64,iVBORw0=",
+     "state": [
+      "6 MB"
+     ],
+     "new": false,
+     "on": false
+    },
+    {
      "id": "curiovault",
      "name": "CurioVault",
      "line": "An illustrated encyclopaedia",
      "icon": "data:image/png;base64,iVBORw0=",
      "state": [
-      "1.1.0"
+      "1.1.1",
+      "up to date"
      ],
      "new": false,
      "on": false,
-     "fixed": false
+     "more": {
+      "key": "more curiovault",
+      "label": "More",
+      "kind": ""
+     }
+    },
+    {
+     "id": "inkcosmos",
+     "name": "InkCosmos",
+     "line": "A tour of the universe",
+     "icon": "data:image/png;base64,iVBORw0=",
+     "state": [
+      "123 MB"
+     ],
+     "new": false,
+     "on": false
     },
     {
      "id": "inkgem",
@@ -1733,11 +1746,16 @@
      "line": "A cabinet of gemstones",
      "icon": "data:image/png;base64,iVBORw0=",
      "state": [
-      "1.3.1"
+      "1.3.1",
+      "up to date"
      ],
      "new": false,
      "on": true,
-     "fixed": false
+     "more": {
+      "key": "more inkgem",
+      "label": "More",
+      "kind": ""
+     }
     },
     {
      "id": "wildfolio",
@@ -1745,15 +1763,20 @@
      "line": "A nature field guide",
      "icon": "data:image/png;base64,iVBORw0=",
      "state": [
-      "9.0.0"
+      "9.0.0",
+      "newer than published"
      ],
      "new": false,
      "on": true,
-     "fixed": false
+     "more": {
+      "key": "more wildfolio",
+      "label": "More",
+      "kind": ""
+     }
     }
    ],
-   "choosing": true,
-   "prepared": ""
+   "news": "",
+   "prepared": "Needed by every app. Running on this tablet."
   }
  },
  "removenotes": {

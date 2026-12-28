@@ -42,19 +42,17 @@ type Row struct {
 // choice gives a new one.
 type Selection struct {
 	rows []Row
-	// leaving is true of a list of apps to remove, where one that is newer may go as well.
-	leaving bool
 }
 
 // Select lists the catalogue's apps against what the tablet holds, id to
-// version. The boxes start from the tablet: installed apps are ticked, all
-// others are clear (FR-062).
+// version. The boxes of apps with an update ready start ticked, all others
+// clear, so that nothing is aimed at an app that is as it should be (FR-062).
 func Select(apps []App, installed map[string]string) Selection {
 	rows := make([]Row, len(apps))
 	for i, a := range apps {
 		have, present := installed[a.ID]
 		state := StateOf(have, present, a.Version)
-		rows[i] = Row{App: a, Have: have, State: state, Ticked: state == UpToDate || state == UpdateReady}
+		rows[i] = Row{App: a, Have: have, State: state, Ticked: state == UpdateReady}
 	}
 	return Selection{rows: rows}
 }
@@ -62,8 +60,8 @@ func Select(apps []App, installed map[string]string) Selection {
 // Rows are the lines of the list.
 func (s Selection) Rows() []Row { return slices.Clone(s.rows) }
 
-// Tick sets or clears one app's box. Clearing an installed app leaves it out
-// of the update; it never removes it (FR-064).
+// Tick sets or clears one app's box. Clearing one leaves the app out of the
+// update; it never removes it (FR-064).
 func (s Selection) Tick(id string, on bool) Selection {
 	return s.with(func(r Row) bool {
 		if r.App.ID == id {
@@ -79,28 +77,20 @@ func (s Selection) All() Selection { return s.with(func(Row) bool { return true 
 // None clears every box.
 func (s Selection) None() Selection { return s.with(func(Row) bool { return false }) }
 
-// Leaving lists the apps on the tablet, all boxes clear, to tick those that shall go
-// (FR-087).
-func (s Selection) Leaving() Selection {
-	held := slices.DeleteFunc(s.Rows(), func(r Row) bool { return r.State == NotInstalled })
-	return Selection{rows: held, leaving: true}.None()
-}
-
-// with gives each row the box that ticked says. The box of an app that is newer
-// on the tablet stays clear, unless it is to be removed.
+// with gives each row the box that ticked says.
 func (s Selection) with(ticked func(Row) bool) Selection {
 	rows := s.Rows()
 	for i, r := range rows {
-		rows[i].Ticked = (s.leaving || r.State != NewerOnTablet) && ticked(r)
+		rows[i].Ticked = ticked(r)
 	}
-	return Selection{rows: rows, leaving: s.leaving}
+	return Selection{rows: rows}
 }
 
-// Ticked are the apps whose boxes are ticked.
-func (s Selection) Ticked() []App {
+// ToRemove are the ticked apps the tablet holds, whatever their version (FR-087).
+func (s Selection) ToRemove() []App {
 	var apps []App
 	for _, r := range s.rows {
-		if r.Ticked {
+		if r.Ticked && r.State != NotInstalled {
 			apps = append(apps, r.App)
 		}
 	}
@@ -108,11 +98,11 @@ func (s Selection) Ticked() []App {
 }
 
 // ToInstall are the ticked apps the tablet does not hold in their published
-// version.
+// version. One that is newer there is never put back (FR-081).
 func (s Selection) ToInstall() []App {
 	var apps []App
 	for _, r := range s.rows {
-		if r.Ticked && r.State != UpToDate {
+		if r.Ticked && (r.State == NotInstalled || r.State == UpdateReady) {
 			apps = append(apps, r.App)
 		}
 	}

@@ -70,7 +70,7 @@ export interface Tick {
 
 export interface List {
   rows?: Row[]
-  choosing: boolean
+  news: string
   prepared: string
   ready?: Action
 }
@@ -83,7 +83,6 @@ export interface Row {
   state?: string[]
   new: boolean
   on: boolean
-  fixed: boolean
   more?: Action
 }
 

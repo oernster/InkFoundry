@@ -17,18 +17,18 @@ export function Apps({ scene, calls }: ScreenProps) {
     <>
       <div className="listhead">
         <h1>{scene.title}</h1>
-        {list.choosing && (
+        <p className="lead small news" role="status">{list.news}</p>
+        {rows.length > 0 && (
           <>
-            <p className="lead small news" role="status">{scene.lead}</p>
             <button type="button" className="btn slim" onClick={() => calls.tick(EVERY, true)}>Select all</button>
             <button type="button" className="btn slim" onClick={() => calls.tick(EVERY, false)}>Select none</button>
           </>
         )}
       </div>
-      {!list.choosing && <p className="lead">{scene.lead}</p>}
+      {scene.lead && <p className="lead">{scene.lead}</p>}
       {list.prepared && <Preparation list={list} calls={calls} />}
       <div className="apps" style={half} {...along}>
-        {rows.map((row) => <App key={row.id} row={row} choosing={list.choosing} calls={calls} />)}
+        {rows.map((row) => <App key={row.id} row={row} calls={calls} />)}
       </div>
     </>
   )
@@ -48,36 +48,21 @@ function Preparation({ list, calls }: { list: List; calls: Calls }) {
   )
 }
 
-function App({ row, choosing, calls }: { row: Row; choosing: boolean; calls: Calls }) {
-  const about = (
-    <>
-      {row.icon && <img src={row.icon} alt="" />}
-      <span className="t">
-        <b>{row.name}</b>
-        <span>{row.line}</span>
-      </span>
-      <span className={`s ${row.new ? 'new' : ''}`}>
-        {row.state?.map((line) => <span key={line}>{line}</span>)}
-      </span>
-    </>
-  )
+function App({ row, calls }: { row: Row; calls: Calls }) {
   return (
-    <div className={`app ${row.fixed ? 'fixed' : ''}`}>
-      {choosing ? (
-        <label>
-          <input
-            type="checkbox"
-            aria-label={row.name}
-            checked={row.on}
-            disabled={row.fixed}
-            onChange={(e) => calls.tick(row.id, e.target.checked)}
-          />
-          <span className="check" />
-          {about}
-        </label>
-      ) : (
-        <div className="only">{about}</div>
-      )}
+    <div className="app">
+      <label>
+        <input type="checkbox" aria-label={row.name} checked={row.on} onChange={(e) => calls.tick(row.id, e.target.checked)} />
+        <span className="check" />
+        {row.icon && <img src={row.icon} alt="" />}
+        <span className="t">
+          <b>{row.name}</b>
+          <span>{row.line}</span>
+        </span>
+        <span className={`s ${row.new ? 'new' : ''}`}>
+          {row.state?.map((line) => <span key={line}>{line}</span>)}
+        </span>
+      </label>
       {row.more && <Press action={row.more} calls={calls} slim />}
     </div>
   )

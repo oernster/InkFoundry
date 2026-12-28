@@ -30,12 +30,16 @@ func ticked(s Selection) []string {
 	return ids
 }
 
-func chosen(s Selection) []string {
-	var ids []string
-	for _, a := range s.ToInstall() {
-		ids = append(ids, a.ID)
+func chosen(s Selection) []string { return ids(s.ToInstall()) }
+
+func going(s Selection) []string { return ids(s.ToRemove()) }
+
+func ids(apps []App) []string {
+	var all []string
+	for _, a := range apps {
+		all = append(all, a.ID)
 	}
-	return ids
+	return all
 }
 
 func expect(t *testing.T, what string, got []string, want ...string) {
@@ -48,7 +52,7 @@ func expect(t *testing.T, what string, got []string, want ...string) {
 func TestBoxesStartFromTheTablet(t *testing.T) {
 	t.Parallel()
 	s := sample()
-	expect(t, "ticked at first", ticked(s), "older", "same")
+	expect(t, "ticked at first", ticked(s), "older")
 	expect(t, "to install at first", chosen(s), "older")
 	if r := s.Rows()[1]; r.Have != "1.0.9" || r.State != UpdateReady {
 		t.Errorf("the row of an older app: %+v", r)
@@ -57,7 +61,7 @@ func TestBoxesStartFromTheTablet(t *testing.T) {
 
 func TestAllAndNone(t *testing.T) {
 	t.Parallel()
-	expect(t, "all", ticked(sample().All()), "fresh", "older", "same")
+	expect(t, "all", ticked(sample().All()), "fresh", "older", "same", "ahead")
 	expect(t, "to install of all", chosen(sample().All()), "fresh", "older")
 	expect(t, "none", ticked(sample().None()))
 }
@@ -80,28 +84,16 @@ func TestANewerAppIsLeft(t *testing.T) {
 	if r := s.Rows()[3]; r.State != NewerOnTablet || r.Ticked {
 		t.Errorf("the row of a newer app: %+v", r)
 	}
-	expect(t, "ticking it", chosen(s.None().Tick("ahead", true)))
+	expect(t, "installing it", chosen(s.None().Tick("ahead", true)))
 }
 
-// TestWhatMayGo is FR-087: every app on the tablet, whatever its version, all clear at first.
+// TestWhatMayGo is FR-087: every ticked app that is on the tablet, whatever its version.
 func TestWhatMayGo(t *testing.T) {
 	t.Parallel()
-	s := sample().Leaving()
-	for _, r := range s.Rows() {
-		if r.State == NotInstalled || r.Ticked {
-			t.Errorf("%s is %v with its box %v", r.App.ID, r.State, r.Ticked)
-		}
-	}
-	if len(s.Rows()) == 0 || len(s.Ticked()) != 0 {
-		t.Fatalf("%d may go, %d are ticked", len(s.Rows()), len(s.Ticked()))
-	}
-	if all := s.All(); len(all.Ticked()) != len(s.Rows()) {
-		t.Errorf("%d of %d can be ticked", len(all.Ticked()), len(s.Rows()))
-	}
-	first := s.Rows()[0].App.ID
-	if one := s.Tick(first, true).Ticked(); len(one) != 1 || one[0].ID != first {
-		t.Errorf("ticking %s gave %v", first, one)
-	}
+	expect(t, "to remove of all", going(sample().All()), "older", "same", "ahead")
+	expect(t, "to remove of none", going(sample().None()))
+	expect(t, "one that is newer", going(sample().None().Tick("ahead", true)), "ahead")
+	expect(t, "one that is not there", going(sample().None().Tick("fresh", true)))
 }
 
 func TestTheTotals(t *testing.T) {

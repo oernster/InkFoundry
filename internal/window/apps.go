@@ -3,7 +3,6 @@ package window
 import (
 	"context"
 	"fmt"
-	"slices"
 
 	"inkfoundry/internal/application"
 	"inkfoundry/internal/domain"
@@ -42,20 +41,18 @@ func (s *Session) choose(selection domain.Selection, facts application.Facts, ne
 	return func(ctx context.Context) screen {
 		// The boxes as they stand when it is come back to.
 		here := func(context.Context) screen { return s.choose(selection, facts, news) }
-		title, onTablet := chooseTitle(selection), selection.Leaving()
+		title := chooseTitle(selection)
 		ways := []way{{action("tablet", "Tablet"), s.tablet}, {action("refresh", "Refresh"), s.refresh}}
 		scene := func() Scene {
 			shown := Scene{
-				Screen: screenApps, Title: title, Lead: news, Note: totalsNote(selection),
+				Screen: screenApps, Title: title, Note: totalsNote(selection, "Tick an app to install or remove it"),
 				Actions: []Action{ways[0].Action, ways[1].Action},
 			}
-			if len(onTablet.Rows()) > 0 {
-				shown.Actions = append(shown.Actions, removeApps())
-			}
+			shown.Actions = append(shown.Actions, removeTicked(selection)...)
 			if len(selection.ToInstall()) > 0 {
 				shown.Actions = append(shown.Actions, goAhead("install", "Install"))
 			}
-			shown.List = &List{Choosing: true}
+			shown.List = &List{News: news}
 			for _, r := range selection.Rows() {
 				shown.List.Rows = append(shown.List.Rows, appRow(r))
 			}
@@ -67,10 +64,10 @@ func (s *Session) choose(selection domain.Selection, facts application.Facts, ne
 				ways = append(ways, way{*more, s.oneApp(r, here)})
 			}
 		}
-		// Which apps are installed is read when the button is pressed, not when the page was made.
+		// Which apps are meant is read when the button is pressed, not when the page was made.
 		install := func(ctx context.Context) screen { return s.install(selection.ToInstall(), application.Settings{}) }
 		ways = append(ways, way{action("install", ""), install}, way{action("ready", ""), s.readied(facts, s.apps)},
-			way{removeApps(), s.leaving(onTablet, here)})
+			s.removal(&selection, here))
 		return s.follow(ctx, scene(), func(name string, on bool) Scene {
 			selection = ticking(selection, name, on)
 			return scene()
@@ -78,8 +75,20 @@ func (s *Session) choose(selection domain.Selection, facts application.Facts, ne
 	}
 }
 
-// removeApps is the button to the list of what may go, there when the tablet holds an app.
-func removeApps() Action { return action("removal", "Remove apps…") }
+// removeTicked is the button that removes the ticked apps the tablet holds, if there are any
+// (FR-087).
+func removeTicked(selection domain.Selection) []Action {
+	going := selection.ToRemove()
+	if len(going) == 0 {
+		return nil
+	}
+	return []Action{risky("remove", "Remove "+named(going))}
+}
+
+// removal is where that button leads. The boxes are read when it is pressed.
+func (s *Session) removal(selection *domain.Selection, here screen) way {
+	return way{action("remove", ""), func(context.Context) screen { return s.remove(selection.ToRemove(), here, here) }}
+}
 
 // ticking is a selection after a box was pressed, which may be the one for all.
 func ticking(selection domain.Selection, name string, on bool) domain.Selection {
@@ -108,11 +117,14 @@ func chooseTitle(selection domain.Selection) string {
 	return fmt.Sprintf("%d updates are ready", ready)
 }
 
-// totalsNote says what the ticked apps take (FR-065).
-func totalsNote(selection domain.Selection) string {
+// totalsNote says what the ticked apps take (FR-065), with idle for when no box is ticked.
+func totalsNote(selection domain.Selection, idle string) string {
 	chosen := selection.ToInstall()
 	if len(chosen) == 0 {
-		return "Tick an app to install it"
+		if going := selection.ToRemove(); len(going) > 0 {
+			return count(len(going), "app") + " ticked"
+		}
+		return idle
 	}
 	download, room := domain.Totals(chosen)
 	return fmt.Sprintf("%s: %s to download, %s on the tablet", count(len(chosen), "app"), application.Size(download), application.Size(room))
@@ -137,7 +149,7 @@ func appRow(r domain.Row) Row {
 	case domain.UpdateReady:
 		row.State, row.New = []string{r.Have + " → " + r.App.Version, size}, true
 	case domain.NewerOnTablet:
-		row.State, row.Fixed = []string{r.Have, "newer than published"}, true
+		row.State = []string{r.Have, "newer than published"}
 	}
 	more := action("more "+r.App.ID, "More")
 	row.More = &more
@@ -188,39 +200,52 @@ func (s *Session) offline(again screen) screen {
 		if err != nil {
 			return s.unread(err)
 		}
-		return s.held(held, facts, again)
+		versions := map[string]string{}
+		for _, app := range held {
+			versions[app.ID] = app.Version
+		}
+		return s.held(domain.Select(held, versions), facts, again)
 	}
 }
 
 // held is the list of what is on the tablet, for want of the published one.
-func (s *Session) held(held []domain.App, facts application.Facts, again screen) screen {
+func (s *Session) held(selection domain.Selection, facts application.Facts, again screen) screen {
 	return func(ctx context.Context) screen {
-		here := func(context.Context) screen { return s.held(held, facts, again) }
-		scene := Scene{
-			Screen: screenApps, Title: "The list of apps could not be fetched",
-			Lead: "This computer needs the internet to add or update apps. " +
-				"You can still remove apps, start AppLoad and look after the tablet.",
-			List: &List{},
+		// The boxes as they stand when it is come back to.
+		here := func(context.Context) screen { return s.held(selection, facts, again) }
+		ways := []way{
+			{action("tablet", "Tablet"), s.tablet}, {goAhead("again", "Try again"), again},
+			{action("ready", ""), s.readied(facts, s.apps)}, s.removal(&selection, here),
 		}
-		s.preparedRow(scene.List, facts)
-		ways := []way{{action("tablet", "Tablet"), s.tablet}, {goAhead("again", "Try again"), again}}
-		scene.Actions = []Action{ways[0].Action, ways[1].Action}
-		ways = append(ways, way{action("ready", ""), s.readied(facts, s.apps)})
-		versions := map[string]string{}
-		for _, app := range held {
-			versions[app.ID] = app.Version
+		scene := func() Scene {
+			shown := Scene{
+				Screen: screenApps, Title: "The list of apps could not be fetched",
+				Lead: "This computer needs the internet to add or update apps. " +
+					"You can still remove apps, start AppLoad and look after the tablet.",
+				Actions: []Action{ways[0].Action}, List: &List{},
+			}
+			shown.Actions = append(append(shown.Actions, removeTicked(selection)...), ways[1].Action)
+			s.preparedRow(shown.List, facts)
+			for _, r := range selection.Rows() {
+				row := appRow(r)
+				row.State = []string{r.Have}
+				shown.List.Rows = append(shown.List.Rows, row)
+			}
+			if len(shown.List.Rows) > 0 {
+				shown.Note = totalsNote(selection, "Tick an app to remove it")
+			}
+			return shown
+		}
+		for _, r := range selection.Rows() {
+			more := *appRow(r).More
 			// Without the catalogue nothing can be put back, so it stands as one that is newer.
-			r := domain.Row{App: app, Have: app.Version, State: domain.NewerOnTablet}
-			row := appRow(r)
-			row.State = []string{app.Version}
-			scene.List.Rows = append(scene.List.Rows, row)
-			ways = append(ways, way{*row.More, s.oneApp(r, here)})
+			r.State = domain.NewerOnTablet
+			ways = append(ways, way{more, s.oneApp(r, here)})
 		}
-		if len(held) > 0 {
-			ways = append(ways, way{removeApps(), s.leaving(domain.Select(held, versions).Leaving(), here)})
-			scene.Actions = slices.Insert(scene.Actions, 1, removeApps())
-		}
-		return s.follow(ctx, scene, nil, ways...)
+		return s.follow(ctx, scene(), func(name string, on bool) Scene {
+			selection = ticking(selection, name, on)
+			return scene()
+		}, ways...)
 	}
 }
 

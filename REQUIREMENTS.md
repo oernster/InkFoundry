@@ -358,8 +358,8 @@ preparation" as its first row, ticked and greyed, with the words "Needed by
 every app".
 Verified by: `frontend/src/screens/Apps.test.tsx`
 
-**FR-062 Boxes start from what is true.** When the Apps screen opens, the boxes
-of installed apps shall be ticked; all others shall be clear.
+**FR-062 What is ticked at first.** When the Apps screen opens, the boxes of apps
+with an update ready shall be ticked; all others shall be clear.
 Verified by: `internal/domain/selection_test.go::TestBoxesStartFromTheTablet`
 
 **FR-063 Select all and none.** The Apps screen shall offer "Select all" and
@@ -367,7 +367,7 @@ Verified by: `internal/domain/selection_test.go::TestBoxesStartFromTheTablet`
 Verified by: `internal/domain/selection_test.go::TestAllAndNone`
 
 **FR-064 Clearing a box is not removal.** When the user clears the box of an
-installed app, the selection shall leave that app out of the update. It shall
+installed app, the selection shall leave that app out of what is done. It shall
 not remove it.
 Verified by: `internal/domain/selection_test.go::TestClearingLeavesTheApp`
 
@@ -426,7 +426,8 @@ compare each installed version with the catalogue and mark those that are older.
 Verified by: `internal/domain/versions_test.go::TestWhatIsOlder`
 
 **FR-081 A newer app on the tablet.** If an installed app is newer than the
-catalogue's, then the Apps screen shall say so and leave its box clear.
+catalogue's, then the Apps screen shall say so and the install service shall not
+put an older one in its place.
 Verified by: `internal/domain/selection_test.go::TestANewerAppIsLeft`
 
 **FR-082 Repair an app.** When the user chooses Repair for an installed app, the
@@ -452,10 +453,10 @@ Verified by: `internal/application/remove_test.go::TestPuttingTheTabletBack`; by
 window shall say so and offer its download page.
 Verified by: `internal/domain/catalogue_test.go::TestANewerInkFoundry`
 
-**FR-087 Remove several apps.** When at least one app is on the tablet, the window
-shall offer a list of those apps alone, each box clear at first; it shall remove
-the ticked ones after a question that names them. Notes follow FR-083 and FR-084.
-Verified by: `internal/window/remove_test.go::TestRemovingSeveral`
+**FR-087 Remove what is ticked.** While an app that is on the tablet is ticked, the
+Apps screen shall offer to remove the ticked apps the tablet holds. It shall remove
+them after a question that names them. Notes follow FR-083 and FR-084.
+Verified by: `internal/window/remove_test.go::TestRemovingWhatIsTicked`
 
 **FR-088 One removal does not stop the rest.** If an app is skipped because it is
 open or fails to be removed, then the install service shall go on to the next and

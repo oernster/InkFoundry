@@ -29,7 +29,7 @@ func TestRefreshing(t *testing.T) {
 	v.says("New on the list: " + all[len(all)-2].Name + ", " + all[len(all)-1].Name + ".")
 	v.press("Refresh").see("One moment").see("Choose your apps").says("There are no new apps")
 	v.press("Tablet").see("Your tablet").press("Back to the apps").see("Choose your apps")
-	same(t, "what is said once the list is come back to", v.now.Lead, "")
+	same(t, "what is said once the list is come back to", v.now.List.News, "")
 }
 
 func TestARefreshThatFails(t *testing.T) {

@@ -8,37 +8,7 @@ import (
 	"inkfoundry/internal/domain"
 )
 
-// This file takes apps off the tablet, one from its own screen or several from a list of their own.
-
-// leaving lists the apps on the tablet with clear boxes, to tick those that shall go (FR-087).
-func (s *Session) leaving(selection domain.Selection, back screen) screen {
-	return func(ctx context.Context) screen {
-		// The boxes as they stand when it is come back to.
-		here := func(context.Context) screen { return s.leaving(selection, back) }
-		scene := func() Scene {
-			chosen := selection.Ticked()
-			shown := Scene{
-				Screen: screenApps, Title: "Remove which apps?", Lead: "Your notes stay unless you ask otherwise.",
-				Note: "Tick an app to remove it", Actions: []Action{action("back", "Back")}, List: &List{Choosing: true},
-			}
-			if len(chosen) > 0 {
-				shown.Note = count(len(chosen), "app") + " ticked"
-				shown.Actions = append(shown.Actions, risky("remove", "Remove "+named(chosen)))
-			}
-			for _, r := range selection.Rows() {
-				shown.List.Rows = append(shown.List.Rows, Row{
-					ID: r.App.ID, Name: r.App.Name, Line: r.App.Line, Icon: r.App.Icon, On: r.Ticked, State: []string{r.Have},
-				})
-			}
-			return shown
-		}
-		remove := func(context.Context) screen { return s.remove(selection.Ticked(), here, here) }
-		return s.follow(ctx, scene(), func(name string, on bool) Scene {
-			selection = ticking(selection, name, on)
-			return scene()
-		}, way{action("back", ""), back}, way{action("remove", ""), remove})
-	}
-}
+// This file takes apps off the tablet: those that are ticked in the list, else one from its own screen.
 
 // remove asks before apps go (FR-083). Cancel leads to cancelled, a second thought about the notes
 // to back.

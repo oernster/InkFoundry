@@ -26,11 +26,11 @@ test('all and none are one press each', async () => {
   expect(program.asked).toEqual(['tick 1 [] true', 'tick 1 [] false'])
 })
 
-test('an app newer than published cannot be ticked', async () => {
-  await opened('appsreturn')
-  const fixed = scenes.appsreturn.list!.rows!.find((row) => row.fixed)!
-  expect(box(fixed.name).disabled).toBe(true)
+test('an app newer than published says so and can be ticked', async () => {
+  const program = await opened('appsreturn')
   expect(screen.getByText('newer than published')).toBeTruthy()
+  box('WildFolio').click()
+  expect(program.asked).toEqual(['tick 1 [wildfolio] true'])
 })
 
 test('More opens the app and ticks nothing', async () => {
@@ -40,20 +40,20 @@ test('More opens the app and ticks nothing', async () => {
   expect(program.asked).toEqual(['choose 1 more inkgem []'])
 })
 
-test('with no list to choose from there are no boxes, yet an app can be opened', async () => {
-  await opened('offline')
-  expect(screen.getAllByRole('checkbox')).toHaveLength(1)
-  expect(screen.queryByRole('button', { name: 'Select all' })).toBeNull()
-  expect(button('More')).toBeTruthy()
+test('without the internet the apps on the tablet can still be ticked and opened', async () => {
+  const program = await opened('offline')
+  expect(screen.getAllByRole('checkbox')).toHaveLength(1 + scenes.offline.list!.rows!.length)
+  expect(screen.getByText(scenes.offline.lead)).toBeTruthy()
+  press('Select all')
+  press('More')
+  expect(program.asked).toEqual(['tick 1 [] true', 'choose 1 more inkgem []'])
 })
 
-test('the list of what may go has boxes, all of them at once too, with no preparation', async () => {
+test('what is ticked is removed from the same list', async () => {
   const program = await opened('removelist')
-  expect(screen.getAllByRole('checkbox')).toHaveLength(scenes.removelist.list!.rows!.length)
-  expect(box('WildFolio').disabled).toBe(false)
-  press('Select all')
+  expect(box('InkGem').checked && box('WildFolio').checked).toBe(true)
   press('Remove 2 apps')
-  expect(program.asked).toEqual(['tick 1 [] true', 'choose 1 remove []'])
+  expect(program.asked).toEqual(['choose 1 remove []'])
 })
 
 test('a place is looked up with what was typed and one of several is chosen', async () => {
@@ -71,6 +71,6 @@ test('the facts about the tablet have their buttons', async () => {
 
 test('what a refresh brought is said beside the title', async () => {
   await opened('refreshed')
-  expect(screen.getByRole('status').textContent).toBe(scenes.refreshed.lead)
+  expect(screen.getByRole('status').textContent).toBe(scenes.refreshed.list!.news)
   expect(button('Refresh')).toBeTruthy()
 })
