@@ -218,13 +218,12 @@ func (d *Downloads) Fetch(ctx context.Context, f domain.File, progress func(int6
 	return f.URL, f.SHA256, nil
 }
 
-// Unpack reads the id and the version out of the address, ".../id/version".
-func (d *Downloads) Unpack(path string) ([]application.Piece, error) {
+// Unpack reads the version out of the address, ".../id/version".
+func (d *Downloads) Unpack(path, id string) ([]application.Piece, error) {
 	if err := d.Fail["Unpack "+path]; err != nil {
 		return nil, err
 	}
-	words := strings.Split(path, "/")
-	id, version := words[len(words)-2], words[len(words)-1]
+	version := path[strings.LastIndex(path, "/")+1:]
 	var pieces []application.Piece
 	for name, sum := range Files(id, version) {
 		pieces = append(pieces, application.Piece{Name: name, Path: path + "/" + name, Size: 1, SHA256: sum})

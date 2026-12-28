@@ -62,6 +62,8 @@ func TestTheTitleOfAnInstall(t *testing.T) {
 		}
 		v := w.install(t, w.link(t), &user{}, threeApps()...)
 		same(t, "the title", v.Title, want)
+		// An AppLoad that was open lists a new app only after its Reload button.
+		same(t, want+": Reload is told", strings.Contains(v.Lead, "press Reload"), spoiled < len(threeApps()))
 	}
 	same(t, "a full tablet needs no log", noRoom(t).ShowLog, false)
 }

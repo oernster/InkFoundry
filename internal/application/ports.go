@@ -176,9 +176,9 @@ type Downloads interface {
 	// Fetch gives the file's path with the SHA-256 of what arrived. It stops at
 	// the size the file states.
 	Fetch(ctx context.Context, f domain.File, progress func(got int64)) (path, sum string, err error)
-	// Unpack opens an app's package, refusing one that holds anything but the
-	// app's own files.
-	Unpack(path string) ([]Piece, error)
+	// Unpack opens the package of the app with that id, refusing one that holds
+	// anything but the app's own files.
+	Unpack(path, id string) ([]Piece, error)
 	// Clear deletes everything fetched.
 	Clear() error
 }

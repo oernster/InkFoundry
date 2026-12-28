@@ -138,7 +138,7 @@ func (i Installer) fetch(ctx context.Context, l *Link, j *job, settings Settings
 // put copies an app beside the one in place, checks it there and swaps them
 // (FR-070). It answers true when the user chose to stop.
 func (i Installer) put(ctx context.Context, l *Link, j *job, settings []byte, had string, w Window) (stop bool) {
-	pieces, err := i.Downloads.Unpack(j.fetched)
+	pieces, err := i.Downloads.Unpack(j.fetched, j.app.ID)
 	if err != nil {
 		j.fail(err)
 		return false

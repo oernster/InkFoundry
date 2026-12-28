@@ -579,10 +579,16 @@ community projects, not reMarkable's.
 
 | No. | Question | Owner | Due |
 |---|---|---|---|
-| Q1 | How long does each app take to copy over the cable and over Wi-Fi? | Claude, with the tablet connected | before the progress screen is built |
-| Q2 | Does AppLoad list a new app at once or only after its Reload button? | Claude, with the tablet connected | before the verdict's wording is settled |
-| Q3 | Does swapping an app's folder behave as FR-070 needs? | Claude, with the tablet connected | before FR-070 is built |
 | Q4 | What does a freshly reset tablet do on its first preparation? It cannot be tried on Oliver's tablet without erasing it. | Oliver | before InkFoundry is offered to others |
+
+Answered on a Paper Pro with software 3.29.1.0 and AppLoad 0.6.0, 2026-12-28:
+
+- **Q1 Copying:** 64 MB went at about 24 MB/s over the cable and 4 MB/s over
+  Wi-Fi, three times each. The 14 apps are 11 to 128 MB.
+- **Q2 AppLoad's list:** an AppLoad that is open shows a new app only after its
+  Reload button, so the verdict of an install says so (FR-111).
+- **Q3 The swap:** it took 0.14 seconds. A copy cut off halfway left the
+  installed app as it was; a swap whose connection was cut was carried through.
 
 ## 8. What this asks of the other repositories
 
@@ -600,6 +606,7 @@ community projects, not reMarkable's.
 3. The domain and application layers, proved against a stand-in tablet: done
    2026-12-28.
 4. SSH, downloads and the key store, then the questions of section 7 on the real
-   tablet.
+   tablet: done 2026-12-28. The preparation itself has not yet run
+   on a tablet.
 5. The window.
 6. Packages for the 14 apps, the catalogue, the site and the first release.

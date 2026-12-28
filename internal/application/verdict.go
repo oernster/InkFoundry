@@ -48,6 +48,9 @@ func installedWords(had, now string) string {
 	return fmt.Sprintf("updated from %s to %s", had, now)
 }
 
+// reload is for an AppLoad that was open during the install: it lists a new app only then.
+const reload = " If an app is missing from AppLoad's list, press Reload there."
+
 func installedVerdict(results []Result) Verdict {
 	missed := 0
 	for _, r := range results {
@@ -59,7 +62,7 @@ func installedVerdict(results []Result) Verdict {
 	switch {
 	case missed == 0:
 		v.Title = "Your apps are on the tablet"
-		v.Lead = "Open AppLoad from the menu at the top left of My files, then tap an app."
+		v.Lead = "Open AppLoad from the menu at the top left of My files, then tap an app." + reload
 	case missed == len(results):
 		v.Title = "Nothing was installed"
 		v.Lead = "Every app that was on the tablet before is still there."
@@ -69,7 +72,7 @@ func installedVerdict(results []Result) Verdict {
 			were = "was"
 		}
 		v.Title = fmt.Sprintf("%d of %d apps %s not installed", missed, len(results), were)
-		v.Lead = "The rest are ready to use. An app that was there before still works."
+		v.Lead = "The rest are ready to use. An app that was there before still works." + reload
 	}
 	return v
 }

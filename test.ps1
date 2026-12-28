@@ -17,7 +17,7 @@ function Step($name, [scriptblock]$body) {
 }
 
 Write-Host '== gofmt'
-$unformatted = gofmt -l internal tests
+$unformatted = gofmt -l cmd internal tests
 if ($LASTEXITCODE -ne 0 -or $unformatted) { Write-Host "FAIL: not gofmt-clean: $unformatted"; exit 1 }
 
 Step 'go vet' { go vet ./... }
