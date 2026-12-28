@@ -4,7 +4,8 @@
 //
 //	go run ./cmd/catalogue -sources <sources.json> -out <catalogue.json>
 //
-// The sources name the repositories, the order of the apps and what no package says of itself.
+// The sources name the repositories and what no package says of itself. The apps are listed in the
+// order of the alphabet, whatever order the sources have.
 // A token in GITHUB_TOKEN is shown to GitHub alone, which answers more questions an hour with one.
 package main
 
@@ -17,6 +18,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"sort"
 	"strings"
 	"time"
 
@@ -144,6 +146,8 @@ func (p publisher) publish(ctx context.Context, text []byte) ([]byte, error) {
 		}
 		c.Sets = append(c.Sets, set)
 	}
+	// By id, so that "The Inkquirer" stands under I.
+	sort.Slice(s.Apps, func(i, j int) bool { return s.Apps[i].ID < s.Apps[j].ID })
 	for _, one := range s.Apps {
 		app, err := p.app(ctx, one.ID, one.Repository)
 		if errors.Is(err, errNotYet) {

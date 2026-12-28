@@ -74,13 +74,17 @@ func picture(t *testing.T, wide, high int) []byte {
 
 func packed(t *testing.T, manifest string, icon []byte) []byte {
 	t.Helper()
+	var app struct{ ID string }
+	if err := json.Unmarshal([]byte(manifest), &app); err != nil {
+		t.Fatal(err)
+	}
 	folder := t.TempDir()
-	for name, body := range map[string][]byte{"sample": []byte("a program"), pack.Icon: icon, pack.Manifest: []byte(manifest), "LICENSE": []byte("the licence")} {
+	for name, body := range map[string][]byte{app.ID: []byte("a program"), pack.Icon: icon, pack.Manifest: []byte(manifest), "LICENSE": []byte("the licence")} {
 		if err := os.WriteFile(filepath.Join(folder, name), body, 0o600); err != nil {
 			t.Fatal(err)
 		}
 	}
-	path, _, err := pack.Make("sample", "1.2.3", folder, folder, t.TempDir())
+	path, _, err := pack.Make(app.ID, "1.2.3", folder, folder, t.TempDir())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -118,6 +122,23 @@ func newPublisher(t *testing.T, g github) publisher {
 func publish(t *testing.T, g github, sources string) ([]byte, error) {
 	t.Helper()
 	return newPublisher(t, g).publish(context.Background(), []byte(sources))
+}
+
+// TestListedByTheAlphabet is FR-104: the order of the sources does not show.
+func TestListedByTheAlphabet(t *testing.T) {
+	t.Parallel()
+	g, sources := published(t)
+	g.release(t, "owner/Another", "v1.2.3", map[string][]byte{"another-1.2.3.tar.gz": packed(t,
+		`{"id": "another", "name": "The Another", "version": "1.2.3"}`, picture(t, side, side))})
+	list, err := publish(t, g, strings.Replace(sources, `"needsPlace": true}`,
+		`"needsPlace": true}, {"id": "another", "repository": "owner/Another", "line": "Another."}`, 1))
+	if err != nil {
+		t.Fatal(err)
+	}
+	c, err := catalogue.Read(list)
+	if err != nil || len(c.Apps) != 2 || c.Apps[0].ID != "another" || c.Apps[1].ID != "sample" {
+		t.Fatalf("listed %v, %v", c.Apps, err)
+	}
 }
 
 // TestWrittenFromWhatIsPublished is FR-104.

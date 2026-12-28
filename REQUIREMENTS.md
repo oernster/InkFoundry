@@ -505,8 +505,9 @@ Verified by: `cmd/package/main_test.go::TestWhatAPackageHolds`
 
 **FR-104 Writing the catalogue.** When packages are published, the catalogue
 command shall write the catalogue from the published files, never from the local
-builds.
-Verified by: `cmd/catalogue/main_test.go::TestWrittenFromWhatIsPublished`
+builds, with the apps in the order of the alphabet.
+Verified by: `cmd/catalogue/main_test.go::TestWrittenFromWhatIsPublished`,
+`cmd/catalogue/main_test.go::TestListedByTheAlphabet`
 
 **FR-105 Looking for new apps.** When the user presses "Refresh" on the Apps
 screen, the window shall fetch the catalogue again, read the tablet again and
