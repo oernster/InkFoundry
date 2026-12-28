@@ -33,6 +33,12 @@ test('an app newer than published says so and can be ticked', async () => {
   expect(program.asked).toEqual(['tick 1 [wildfolio] true'])
 })
 
+test('each row has the colour of how its app stands', async () => {
+  await opened('appsreturn')
+  const row = (name: string) => box(name).closest('.app')!.className
+  expect([row('InkBoard'), row('The Inkquirer'), row('InkGem')]).toEqual(['app absent', 'app installed', 'app update'])
+})
+
 test('More opens the app and ticks nothing', async () => {
   const program = await opened('appsreturn')
   const row = box('InkGem').closest<HTMLElement>('.app')!

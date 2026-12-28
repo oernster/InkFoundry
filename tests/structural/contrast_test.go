@@ -14,10 +14,10 @@ const leastContrast = 4.5
 
 // writtenOn is each colour that text has, with the colours it stands on.
 var writtenOn = map[string][]string{
-	"text":      {"surface", "panel", "raised", "danger-soft"},
-	"muted":     {"surface", "panel", "raised"},
-	"accent":    {"surface", "panel"},
-	"secondary": {"secondary-soft"},
+	"text":      {"surface", "panel", "raised", "danger-soft", "accent-soft", "installed"},
+	"muted":     {"surface", "panel", "raised", "accent-soft", "installed"},
+	"accent":    {"surface", "panel", "accent-soft"},
+	"secondary": {"secondary-soft", "installed"},
 	"danger":    {"surface", "danger-soft", "panel"},
 	"ink":       {"sheet", "pick"},
 	"soft":      {"sheet"},

@@ -81,7 +81,7 @@ export interface Row {
   line: string
   icon: string
   state?: string[]
-  new: boolean
+  standing: string
   on: boolean
   more?: Action
 }

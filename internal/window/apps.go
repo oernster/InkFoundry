@@ -140,16 +140,16 @@ func count(n int, thing string) string {
 // appRow words one app. Its size is the room it takes on the tablet, the same on every row; the
 // foot says what is downloaded. The published list cannot tell the size of a newer version (FR-060).
 func appRow(r domain.Row) Row {
-	row := Row{ID: r.App.ID, Name: r.App.Name, Line: r.App.Line, Icon: r.App.Icon, On: r.Ticked}
+	row := Row{ID: r.App.ID, Name: r.App.Name, Line: r.App.Line, Icon: r.App.Icon, On: r.Ticked, Standing: standsInstalled}
 	size := application.Size(r.App.Room)
 	switch r.State {
 	case domain.NotInstalled:
-		row.State = []string{size}
+		row.State, row.Standing = []string{size, "not installed"}, standsAbsent
 		return row
 	case domain.UpToDate:
 		row.State = []string{r.Have + " · " + size, "up to date"}
 	case domain.UpdateReady:
-		row.State, row.New = []string{r.Have + " → " + r.App.Version, size}, true
+		row.State, row.Standing = []string{r.Have + " → " + r.App.Version, size + " · update"}, standsUpdate
 	case domain.NewerOnTablet:
 		row.State = []string{r.Have, "newer than published"}
 	}

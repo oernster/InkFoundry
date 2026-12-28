@@ -351,7 +351,8 @@ Verified by: `internal/application/prepare_test.go::TestStartingAppLoad`
 **FR-060 A check box for each app.** The Apps screen shall show each app of the
 catalogue with a check box, its icon, name, one line about it, the room it takes on
 the tablet and its state: not installed, up to date or update ready. An app newer
-than the catalogue's has no size, since the catalogue does not know it.
+than the catalogue's has no size, since the catalogue does not know it. Each of the
+three states shall have a colour of its own beside its words, never in their place.
 Verified by: `internal/window/later_test.go::TestALaterVisit`,
 `frontend/src/screens/Apps.test.tsx`
 

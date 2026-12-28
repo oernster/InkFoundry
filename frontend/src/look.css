@@ -78,7 +78,12 @@ input:checked + .check::after { transform: rotate(45deg) scale(1); }
 .app .t span { display: block; color: var(--muted); font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .app .s { font-size: 15px; color: var(--muted); text-align: right; line-height: 1.25; white-space: nowrap; }
 .app .s span { display: block; }
-.app .s.new { color: var(--accent); font-weight: 600; }
+/* Teal is on the tablet, brass has an update waiting, plain is not installed. */
+.app.installed { background: var(--installed); }
+.app.installed .s { color: var(--secondary); }
+.app.update { background: var(--accent-soft); }
+.app.update .s { color: var(--accent); font-weight: 600; }
+.app .btn { background: var(--panel); }
 
 /* progress */
 .track { height: 9px; background: var(--raised); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; margin: 14px 0 9px; }

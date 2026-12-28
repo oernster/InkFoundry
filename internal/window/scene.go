@@ -108,14 +108,21 @@ type Row struct {
 	Name string `json:"name"`
 	Line string `json:"line"`
 	Icon string `json:"icon"`
-	// State is what stands at the right; New is true when there is something to install over
-	// what the tablet holds.
-	State []string `json:"state,omitempty"`
-	New   bool     `json:"new"`
-	On    bool     `json:"on"`
+	// State is what stands at the right. Standing gives the row its colour, which never says
+	// anything that State does not say in words.
+	State    []string `json:"state,omitempty"`
+	Standing string   `json:"standing"`
+	On       bool     `json:"on"`
 	// More is there for an app on the tablet.
 	More *Action `json:"more,omitempty"`
 }
+
+// How an app stands on the tablet, as the page colours it.
+const (
+	standsAbsent    = "absent"
+	standsInstalled = "installed"
+	standsUpdate    = "update"
+)
 
 // Progress is work under way.
 type Progress struct {

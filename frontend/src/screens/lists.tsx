@@ -50,7 +50,7 @@ function Preparation({ list, calls }: { list: List; calls: Calls }) {
 
 function App({ row, calls }: { row: Row; calls: Calls }) {
   return (
-    <div className="app">
+    <div className={`app ${row.standing}`}>
       <label>
         <input type="checkbox" aria-label={row.name} checked={row.on} onChange={(e) => calls.tick(row.id, e.target.checked)} />
         <span className="check" />
@@ -59,7 +59,7 @@ function App({ row, calls }: { row: Row; calls: Calls }) {
           <b>{row.name}</b>
           <span>{row.line}</span>
         </span>
-        <span className={`s ${row.new ? 'new' : ''}`}>
+        <span className="s">
           {row.state?.map((line) => <span key={line}>{line}</span>)}
         </span>
       </label>
