@@ -4,6 +4,8 @@ import (
 	"context"
 	"errors"
 	"time"
+
+	"inkfoundry/internal/domain"
 )
 
 const (
@@ -32,6 +34,9 @@ type Link struct {
 
 // Address is where the tablet answered.
 func (l *Link) Address() string { return l.at }
+
+// OnCable tells whether it was reached over the cable.
+func (l *Link) OnCable() bool { return l.at == domain.CableAddress }
 
 // Close ends the connection.
 func (l *Link) Close() {

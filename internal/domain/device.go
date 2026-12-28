@@ -37,13 +37,22 @@ func ReadAddress(printed string) (string, bool) {
 // network of thousands is never swept (FR-034).
 const widest = 24
 
+func nearby(own netip.Prefix) netip.Prefix {
+	return netip.PrefixFrom(own.Addr(), max(own.Bits(), widest)).Masked()
+}
+
+// HoldsCable tells whether own is this computer's address on the tablet's cable.
+func HoldsCable(own netip.Prefix) bool {
+	return nearby(own).Contains(netip.MustParseAddr(CableAddress))
+}
+
 // Neighbours are the addresses that share a local network with own, itself
 // left out: at most 254, however large the network is.
 func Neighbours(own netip.Prefix) []netip.Addr {
 	if !own.Addr().Is4() || own.Addr().IsLoopback() || own.Addr().IsLinkLocalUnicast() {
 		return nil
 	}
-	near := netip.PrefixFrom(own.Addr(), max(own.Bits(), widest)).Masked()
+	near := nearby(own)
 	var found []netip.Addr
 	// The first address names the network and the last one reaches everybody.
 	for a := near.Addr().Next(); near.Contains(a.Next()); a = a.Next() {

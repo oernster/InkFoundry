@@ -1,0 +1,18 @@
+/* Every colour InkFoundry uses, sampled from its icon. No other file holds one. */
+:root {
+    color-scheme: light;
+    --surface: #f7f4ec; --panel: #ffffff; --raised: #ebe5d6; --border: #d6ccb6;
+    --text: #1d1a12; --muted: #625c4c; --accent: #85550e; --accent-soft: #f3e5c6;
+    --secondary: #0b5c55; --secondary-soft: #d0e9e5; --ring: #047857;
+    --danger: #b01038; --danger-soft: #ffe4e6; --glow: rgba(133, 85, 14, 0.12);
+    /* the tablet as it is drawn: it looks the same in light and dark */
+    --case: #8d9391; --bezel: #59605e; --sheet: #fffdf7; --ink: #1d1a12; --faint: #cfc8b6; --soft: #625c4c;
+    --pick: #f3d48a; --pickedge: #85550e; --seal: #0b5c55; --sealmark: #ffffff;
+}
+:root[data-theme='dark'] {
+    color-scheme: dark;
+    --surface: #0a1211; --panel: #11201e; --raised: #1b2f2c; --border: #2b4642;
+    --text: #ece7da; --muted: #a6a899; --accent: #e0a644; --accent-soft: #382a10;
+    --secondary: #8be3d6; --secondary-soft: #11433e; --ring: #34d399;
+    --danger: #fb8496; --danger-soft: #3a1720; --glow: rgba(224, 166, 68, 0.14);
+}

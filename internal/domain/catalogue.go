@@ -25,6 +25,8 @@ type App struct {
 	Name    string
 	Line    string
 	Version string
+	// Icon is a small PNG held in the catalogue itself, as a data address, so that showing
+	// the list asks no server for anything; empty for an app that brings none.
 	Icon    string
 	Package File
 	// Room is what it takes on the tablet, in bytes.
@@ -57,8 +59,9 @@ type Catalogue struct {
 }
 
 var (
-	idForm  = regexp.MustCompile(`^[a-z][a-z0-9-]{0,39}$`)
-	sumForm = regexp.MustCompile(`^[0-9a-f]{64}$`)
+	idForm   = regexp.MustCompile(`^[a-z][a-z0-9-]{0,39}$`)
+	sumForm  = regexp.MustCompile(`^[0-9a-f]{64}$`)
+	iconForm = regexp.MustCompile(`^data:image/png;base64,[A-Za-z0-9+/]+=*$`)
 )
 
 // IsID tells whether a word may name an app's folder on the tablet.
@@ -119,6 +122,9 @@ func (a App) check() error {
 	}
 	if a.Name == "" {
 		return fmt.Errorf("%s has no name", a.ID)
+	}
+	if a.Icon != "" && !iconForm.MatchString(a.Icon) {
+		return fmt.Errorf("%s has an icon that is not a PNG held in the catalogue", a.ID)
 	}
 	if a.Room <= 0 {
 		return fmt.Errorf("%s states no size on the tablet", a.ID)

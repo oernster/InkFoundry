@@ -128,9 +128,18 @@ func TestTheStandInIsOnlyForTests(t *testing.T) {
 	}
 }
 
+// written are the files a person writes and reads as code.
+func written(p string) bool {
+	switch filepath.Ext(p) {
+	case ".go", ".ts", ".tsx", ".css":
+		return true
+	}
+	return false
+}
+
 func TestModuleSize(t *testing.T) {
 	t.Parallel()
-	for _, f := range files(t, ".", func(p string) bool { return filepath.Ext(p) == ".go" }) {
+	for _, f := range files(t, ".", written) {
 		switch n := strings.Count(contents(t, f), "\n"); {
 		case n > maxLines:
 			t.Errorf("%s has %d lines; the cap is %d", f, n, maxLines)
@@ -141,11 +150,11 @@ func TestModuleSize(t *testing.T) {
 }
 
 // TestNoUserSpecificData keeps its author's identifiers out of the program: InkFoundry is written
-// for everyone who installs it.
+// for everyone who installs it. about.go alone names its author.
 func TestNoUserSpecificData(t *testing.T) {
 	t.Parallel()
-	author := []string{"oern" + "ster", "code" + "crafter", "users/" + "oliver", `users\` + "oliver"}
-	for _, f := range files(t, "internal", func(p string) bool { return filepath.Ext(p) == ".go" }) {
+	author := []string{"oern" + "ster", "ern" + "ster", "code" + "crafter", "users/" + "oliver", `users\` + "oliver"}
+	for _, f := range files(t, ".", func(p string) bool { return written(p) && filepath.Base(p) != "about.go" }) {
 		low := strings.ToLower(contents(t, f))
 		for _, word := range author {
 			if strings.Contains(low, word) {
@@ -159,7 +168,7 @@ func TestNoUserSpecificData(t *testing.T) {
 // test it names there exists.
 func TestTheRequirementsTests(t *testing.T) {
 	t.Parallel()
-	named := regexp.MustCompile("`(internal/(?:domain|application)/\\w+_test\\.go)::(\\w+)`").
+	named := regexp.MustCompile("`(internal/(?:domain|application|infrastructure/(?:tablet|keystore|steplog))/\\w+_test\\.go)::(\\w+)`").
 		FindAllStringSubmatch(contents(t, filepath.Join(root, "REQUIREMENTS.md")), -1)
 	if len(named) == 0 {
 		t.Fatal("REQUIREMENTS.md names no tests")
@@ -168,6 +177,11 @@ func TestTheRequirementsTests(t *testing.T) {
 		text, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(n[1])))
 		if err != nil || !strings.Contains(string(text), "func "+n[2]+"(") {
 			t.Errorf("REQUIREMENTS.md names %s in %s, which is not there", n[2], n[1])
+		}
+	}
+	for _, n := range regexp.MustCompile("`(frontend/[\\w/]+\\.test\\.tsx)`").FindAllStringSubmatch(contents(t, filepath.Join(root, "REQUIREMENTS.md")), -1) {
+		if _, err := os.Stat(filepath.Join(root, filepath.FromSlash(n[1]))); err != nil {
+			t.Errorf("REQUIREMENTS.md names %s, which is not there", n[1])
 		}
 	}
 }

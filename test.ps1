@@ -1,4 +1,5 @@
-# The InkFoundry gate: formatting, vet, staticcheck, the whole suite and the coverage floor.
+# The InkFoundry gate: the page (lint, types, tests, build), then the program (formatting, vet,
+# staticcheck, the whole suite and the coverage floor). The page is first: the program carries it.
 #
 #   ./test.ps1
 #
@@ -8,7 +9,7 @@ $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 Set-Location $root
 
 # Held at 100%: the layers a machine can exercise with no tablet, network, disk or clock.
-$floored = @('./internal/domain', './internal/application')
+$floored = @('./internal/domain', './internal/application', './internal/window')
 
 function Step($name, [scriptblock]$body) {
     Write-Host "== $name"
@@ -16,11 +17,23 @@ function Step($name, [scriptblock]$body) {
     if ($LASTEXITCODE -ne 0) { Write-Host "FAIL: $name"; exit 1 }
 }
 
+Push-Location frontend
+try {
+    if (-not (Test-Path node_modules)) { Step 'npm install' { npm install } }
+    Step 'page tests' { npm test }
+    # The build script runs eslint and the type checker before it bundles.
+    Step 'page build' { npm run build }
+} finally {
+    Pop-Location
+}
+
 Write-Host '== gofmt'
-$unformatted = gofmt -l cmd internal tests
+$unformatted = gofmt -l (Get-Item *.go).Name cmd internal tests
 if ($LASTEXITCODE -ne 0 -or $unformatted) { Write-Host "FAIL: not gofmt-clean: $unformatted"; exit 1 }
 
 Step 'go vet' { go vet ./... }
+# Without these tags Wails is only a stand-in, so what ships would not be compiled here at all.
+Step 'go vet of what ships' { go vet -tags 'desktop,production' . }
 Step 'staticcheck' { go run honnef.co/go/tools/cmd/staticcheck@latest ./... }
 Step 'tests' { go test -count=1 ./... }
 

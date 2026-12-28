@@ -608,5 +608,6 @@ Answered on a Paper Pro with software 3.29.1.0 and AppLoad 0.6.0, 2026-12-28:
 4. SSH, downloads and the key store, then the questions of section 7 on the real
    tablet: done 2026-12-28. The preparation itself has not yet run
    on a tablet.
-5. The window.
-6. Packages for the 14 apps, the catalogue, the site and the first release.
+5. The window: done 2026-12-28. Two things in it wait for others: the list of apps
+   for step 6 to publish it; the place lookup for the shared module that will hold it.
+6. Packages for the 16 apps, the catalogue, the site and the first release.

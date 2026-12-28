@@ -98,7 +98,7 @@ func (i Installer) install(ctx context.Context, l *Link, apps []domain.App, sett
 }
 
 func (j *job) fail(err error) {
-	j.result, j.ended = Result{Name: j.app.Name, Words: words(err)}, true
+	j.result, j.ended = Result{Name: j.app.Name, Words: Words(err)}, true
 }
 
 // room refuses a choice the tablet has no space for, before anything changes (FR-066).

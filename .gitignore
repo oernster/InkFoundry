@@ -26,6 +26,24 @@ profile.cov
 go.work
 go.work.sum
 
+# The page: what npm fetched, what the build makes, what Wails writes
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+frontend/package-lock.json
+frontend/package.json.md5
+frontend/wailsjs/
+/package-lock.json
+# The program and the files build.ps1 writes for it
+build/
+
+# Python
+__pycache__/
+
+# Notes that belong to one computer
+.claude/
+NOTES.md
+
 # env file
 .env
 

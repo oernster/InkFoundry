@@ -80,6 +80,10 @@ func (f Finder) search(ctx context.Context, identity string) (string, error) {
 		defer close(addresses)
 		for _, network := range own {
 			for _, a := range domain.Neighbours(network) {
+				// Begin has asked the cable; its address is never a Wi-Fi one.
+				if a.String() == domain.CableAddress {
+					continue
+				}
 				select {
 				case addresses <- a.String():
 				case <-looking.Done():

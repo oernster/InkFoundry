@@ -63,12 +63,20 @@ type NoRoom struct{ Needed, Free int64 }
 func (e NoRoom) Short() int64 { return e.Needed - e.Free }
 
 func (e NoRoom) Error() string {
-	return fmt.Sprintf("%s are needed and %s are free, so %s are missing", megabytes(e.Needed), megabytes(e.Free), megabytes(e.Short()))
+	return fmt.Sprintf("%s are needed and %s are free, so %s are missing", Size(e.Needed), Size(e.Free), Size(e.Short()))
 }
 
-const bytesInMB = 1_000_000
+const (
+	bytesInMB = 1_000_000
+	bytesInGB = 1_000 * bytesInMB
+	// manyGB is the size from which whole gigabytes tell enough.
+	manyGB = 10 * bytesInGB
+)
 
-// megabytes words a size, rounded up so that a shortage never reads as nought.
-func megabytes(size int64) string {
+// Size words a number of bytes, rounded up so that a shortage never reads as nought.
+func Size(size int64) string {
+	if size >= manyGB {
+		return fmt.Sprintf("%d GB", size/bytesInGB)
+	}
 	return fmt.Sprintf("%d MB", (size+bytesInMB-1)/bytesInMB)
 }

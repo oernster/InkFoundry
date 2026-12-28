@@ -1,0 +1,354 @@
+package window
+
+import (
+	"context"
+	"fmt"
+	"runtime/debug"
+	"sync"
+
+	"inkfoundry/internal/application"
+	"inkfoundry/internal/domain"
+)
+
+// Parts is everything a session works with.
+type Parts struct {
+	Finder    application.Finder
+	Preparer  application.Preparer
+	Installer application.Installer
+	Catalogue application.CatalogueSource
+	Places    application.Places
+	Log       application.Log
+	// LogFile is where the log is; empty when none is written.
+	LogFile string
+	// Version is the InkFoundry that is running.
+	Version string
+	// Fault is what already went wrong before the window opened; nil when nothing did.
+	Fault error
+	// Idle waits as long as a tablet may be held awake with nobody doing anything.
+	Idle func(ctx context.Context) error
+	// Show hands a scene to the page, Open opens an address in the browser and Quit ends the
+	// program.
+	Show func(Scene)
+	Open func(address string) error
+	Quit func()
+}
+
+// queue is how many ticks may wait to be read. More only make the page wait.
+const queue = 64
+
+// Session is one visit. Run holds the conversation on one goroutine, which alone uses the tablet;
+// the page's calls only hand it what was pressed.
+type Session struct {
+	Parts
+	link *application.Link
+	// catalogue is the published one, once it has been fetched.
+	catalogue *domain.Catalogue
+	// toldNewer is true once a newer InkFoundry was offered; once a visit is enough.
+	toldNewer bool
+
+	choices chan choice
+
+	mu    sync.Mutex
+	scene Scene
+	// live is true while the scene shown takes a button; now holds what a button does at once,
+	// while work goes on.
+	live bool
+	now  map[string]func()
+	// touched counts what the user did.
+	touched int
+}
+
+// choice is what the user did on a page.
+type choice struct {
+	page int
+	key  string
+	// text is what was typed; name and on are of a box that was ticked.
+	text string
+	name string
+	on   bool
+}
+
+// ticked is the key of a choice that is a box, not a button.
+const ticked = "ticked"
+
+// NewSession is a visit that has not begun.
+func NewSession(p Parts) *Session {
+	return &Session{Parts: p, choices: make(chan choice, queue), scene: Scene{Screen: screenOpening, Actions: []Action{}}}
+}
+
+// screen shows itself, waits for its end and gives the one that follows; nil ends the program.
+type screen func(ctx context.Context) screen
+
+// Run holds the conversation until it ends or ctx does. A fault in InkFoundry itself is said on a
+// screen of its own, from where the visit can begin again.
+func (s *Session) Run(ctx context.Context) {
+	defer s.drop()
+	next := screen(s.opening)
+	if s.Fault != nil {
+		next = s.cannotStart
+	}
+	for next != nil && ctx.Err() == nil {
+		next = s.guarded(ctx, next)
+	}
+	if ctx.Err() == nil {
+		s.Quit()
+	}
+}
+
+func (s *Session) guarded(ctx context.Context, run screen) (next screen) {
+	defer func() {
+		if fault := recover(); fault != nil {
+			s.Log.Line(fmt.Sprintf("a fault in InkFoundry: %v\n%s", fault, debug.Stack()))
+			next = s.broken
+		}
+	}()
+	return run(ctx)
+}
+
+// cannotStart carries a failure from before the window into it: nobody would see it elsewhere.
+func (s *Session) cannotStart(ctx context.Context) screen {
+	return s.ended(ctx, application.Problem(s.Fault), s.quit())
+}
+
+func (s *Session) broken(ctx context.Context) screen {
+	s.drop()
+	return s.ended(ctx, application.Verdict{
+		Title: "Something went wrong inside InkFoundry", ShowLog: true,
+		Lead: "It is a fault of InkFoundry, not of the tablet. You can begin again.",
+	}, s.quit(), way{goAhead("again", "Begin again"), s.opening})
+}
+
+// drop ends the connection, which lets the tablet sleep.
+func (s *Session) drop() {
+	if s.link != nil {
+		s.link.Close()
+		s.link = nil
+	}
+}
+
+// Scene is what the page should be showing.
+func (s *Session) Scene() Scene {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.scene
+}
+
+// Choose is a button pressed on a page. One of a page that has gone is passed over, as is a second
+// press.
+func (s *Session) Choose(page int, key, text string) {
+	s.mu.Lock()
+	if page != s.scene.Page {
+		s.mu.Unlock()
+		return
+	}
+	s.touched++
+	if do := s.now[key]; do != nil {
+		delete(s.now, key)
+		s.mu.Unlock()
+		do()
+		return
+	}
+	if !s.live {
+		s.mu.Unlock()
+		return
+	}
+	s.live = false
+	s.mu.Unlock()
+	s.choices <- choice{page: page, key: key, text: text}
+}
+
+// Tick is a box ticked or cleared on a page.
+func (s *Session) Tick(page int, name string, on bool) {
+	s.mu.Lock()
+	taken := s.live && page == s.scene.Page
+	s.touched++
+	s.mu.Unlock()
+	if taken {
+		s.choices <- choice{page: page, key: ticked, name: name, on: on}
+	}
+}
+
+// MayClose tells whether the window may close now. When it may not, the page says why (FR-113).
+func (s *Session) MayClose() bool {
+	if s.Preparer.Work.MayClose() {
+		return true
+	}
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.scene.Wait = true
+	s.hand()
+	return false
+}
+
+// hand gives the scene to the page; s.mu is held, so scenes leave in the order they were made.
+func (s *Session) hand() {
+	s.scene.Serial++
+	s.Show(s.scene)
+}
+
+// turnTo shows a new page.
+func (s *Session) turnTo(scene Scene, now map[string]func()) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	scene.Page, scene.Serial = s.scene.Page+1, s.scene.Serial
+	s.set(scene, now)
+}
+
+// set puts a scene in place of the one shown; s.mu is held.
+func (s *Session) set(scene Scene, now map[string]func()) {
+	if scene.Actions == nil {
+		scene.Actions = []Action{}
+	}
+	s.scene, s.now = scene, now
+	s.live = now == nil
+	s.hand()
+}
+
+// work turns to the progress of something under way. A button there acts at once, by now.
+func (s *Session) work(scene Scene, now map[string]func()) {
+	scene.Screen = screenProgress
+	if now == nil {
+		now = map[string]func(){}
+	}
+	s.turnTo(scene, now)
+}
+
+// working is work that offers nothing and has no stages to show.
+func (s *Session) working(title, status string) {
+	s.work(Scene{Title: title, Progress: &Progress{Status: status}}, nil)
+}
+
+// amend changes what the page shows without turning it.
+func (s *Session) amend(change func(*Scene)) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	change(&s.scene)
+	s.hand()
+}
+
+// ask turns to a page and waits for a button. Boxes go to tick, which gives the page as it is with
+// that box changed; a page without boxes passes nil.
+func (s *Session) ask(ctx context.Context, scene Scene, tick func(name string, on bool) Scene) (key, text string) {
+	s.turnTo(scene, nil)
+	resting := s.rest(ctx)
+	defer resting.stop()
+	for {
+		select {
+		case <-ctx.Done():
+			return "", ""
+		case <-resting.over:
+			return rested, ""
+		case c := <-s.choices:
+			switch {
+			case c.page != s.Scene().Page:
+			case c.key != ticked:
+				return c.key, c.text
+			case tick != nil:
+				again := tick(c.name, c.on)
+				s.mu.Lock()
+				again.Page, again.Serial = s.scene.Page, s.scene.Serial
+				live := s.live
+				s.set(again, nil)
+				// A button pressed meanwhile is on its way: no second one is taken.
+				s.live = live
+				s.mu.Unlock()
+			}
+		}
+	}
+}
+
+// way is a button with the screen it leads to.
+type way struct {
+	Action
+	to screen
+}
+
+// offer turns to a page whose buttons each lead somewhere.
+func (s *Session) offer(ctx context.Context, scene Scene, ways ...way) screen {
+	for _, w := range ways {
+		scene.Actions = append(scene.Actions, w.Action)
+	}
+	return s.follow(ctx, scene, nil, ways...)
+}
+
+// follow is offer for a page whose buttons stand elsewhere than at its foot.
+func (s *Session) follow(ctx context.Context, scene Scene, tick func(string, bool) Scene, ways ...way) screen {
+	key, _ := s.ask(ctx, scene, tick)
+	for _, w := range ways {
+		if w.Key == key {
+			return w.to
+		}
+	}
+	return s.left(key)
+}
+
+// left is where a page leads that no button ended: nobody was there or the program is closing.
+func (s *Session) left(key string) screen {
+	switch key {
+	case rested:
+		return s.asleep
+	case "":
+		return nil
+	}
+	panic("no way leads on from " + key)
+}
+
+// ended is the screen every operation ends in (FR-111).
+func (s *Session) ended(ctx context.Context, v application.Verdict, ways ...way) screen {
+	shown := &Verdict{Good: v.Good}
+	for _, r := range v.Results {
+		shown.Results = append(shown.Results, Result{Name: r.Name, Words: r.Words, OK: r.OK})
+	}
+	if v.ShowLog {
+		shown.Log = s.LogFile
+	}
+	s.Log.Line("told the user: " + v.Title)
+	return s.offer(ctx, Scene{Screen: screenVerdict, Title: v.Title, Lead: v.Lead, Verdict: shown}, ways...)
+}
+
+// quit is the way out of the program.
+func (s *Session) quit() way { return way{action("close", "Close"), nil} }
+
+// rested is the key of a page nobody touched for long.
+const rested = "rested"
+
+type resting struct {
+	over chan struct{}
+	stop context.CancelFunc
+}
+
+// rest watches that somebody is there while a tablet is held awake: an open connection keeps it
+// from sleeping, which costs its battery.
+func (s *Session) rest(ctx context.Context) resting {
+	ctx, stop := context.WithCancel(ctx)
+	r := resting{over: make(chan struct{}), stop: stop}
+	if s.link == nil {
+		return r
+	}
+	before := s.touches()
+	go func() {
+		for s.Idle(ctx) == nil {
+			now := s.touches()
+			if now == before {
+				close(r.over)
+				return
+			}
+			before = now
+		}
+	}()
+	return r
+}
+
+func (s *Session) touches() int {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.touched
+}
+
+func (s *Session) asleep(ctx context.Context) screen {
+	s.drop()
+	return s.offer(ctx, Scene{
+		Screen: screenPlain, Title: "The tablet may sleep now",
+		Lead: "Nothing happened here for a while, so InkFoundry closed the connection to spare the tablet's battery.",
+	}, s.quit(), way{goAhead("on", "Go on"), s.opening})
+}

@@ -1,0 +1,95 @@
+package main
+
+import (
+	"context"
+	"errors"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+	"time"
+
+	"inkfoundry/internal/window"
+)
+
+// These tests put the real parts together and open no window: only what the page is shown is caught.
+
+const patience = 5 * time.Second
+
+type quiet struct{}
+
+func (quiet) Line(string) {}
+
+// shown starts a visit as the program does and gives each screen as it comes.
+func shown(t *testing.T, fault error) (*App, string, <-chan window.Scene) {
+	t.Helper()
+	home := t.TempDir()
+	app := newApp(home, filepath.Join(home, "InkFoundry.log"), fault, quiet{})
+	scenes := make(chan window.Scene, 100)
+	app.session.Show = func(s window.Scene) { scenes <- s }
+	ctx, stop := context.WithCancel(t.Context())
+	done := make(chan struct{})
+	go func() { defer close(done); app.session.Run(ctx) }()
+	t.Cleanup(func() {
+		stop()
+		select {
+		case <-done:
+		case <-time.After(patience):
+			t.Error("the visit did not end when it was told to")
+		}
+	})
+	return app, home, scenes
+}
+
+func await(t *testing.T, scenes <-chan window.Scene, title string) window.Scene {
+	t.Helper()
+	late := time.After(patience)
+	last := "nothing"
+	for {
+		select {
+		case s := <-scenes:
+			if s.Title == title {
+				return s
+			}
+			last = s.Title
+		case <-late:
+			t.Fatalf("%q never came; last was %q", title, last)
+		}
+	}
+}
+
+func TestAFirstStartIsAWelcome(t *testing.T) {
+	t.Parallel()
+	app, home, scenes := shown(t, nil)
+	await(t, scenes, "Welcome")
+	if app.beforeClose(t.Context()) {
+		t.Error("the window may not close on its first screen")
+	}
+	if left, err := os.ReadDir(home); err != nil || len(left) > 0 {
+		t.Errorf("a first look left %v behind (%v)", left, err)
+	}
+}
+
+func TestAFaultAtTheStartIsShown(t *testing.T) {
+	t.Parallel()
+	_, _, scenes := shown(t, errors.New("windows names no folder"))
+	if s := await(t, scenes, "That did not work"); s.Lead != "Windows names no folder." {
+		t.Errorf("it says %q", s.Lead)
+	}
+}
+
+func TestOnlyWebPagesAreOpened(t *testing.T) {
+	t.Parallel()
+	for _, address := range []string{"", "file:///C:/Windows/notepad.exe", "http://example.com", "https://", "calc.exe", "javascript:alert(1)"} {
+		if (&App{}).browse(address) == nil {
+			t.Errorf("%q was opened", address)
+		}
+	}
+}
+
+func TestTheLicenceIsCarried(t *testing.T) {
+	t.Parallel()
+	if a := about(); !strings.Contains(a.Licence, "GNU GENERAL PUBLIC LICENSE") || a.Version == "" {
+		t.Error("About has no licence or no version")
+	}
+}

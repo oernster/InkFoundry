@@ -15,7 +15,7 @@ func wholeCatalogue() Catalogue {
 		InkFoundry: Release{Version: "1.1.0", Page: "https://example.com/inkfoundry"},
 		Sets:       []PrepSet{{Software: []string{"3.29"}, Xovi: file("xovi"), AppLoad: file("appload")}},
 		Apps: []App{
-			{ID: "inkgem", Name: "InkGem", Version: "1.3.1", Package: file("inkgem"), Room: 51},
+			{ID: "inkgem", Name: "InkGem", Version: "1.3.1", Icon: "data:image/png;base64,iVBORw0=", Package: file("inkgem"), Room: 51},
 			{ID: "inkboard", Name: "InkBoard", Version: "1.1.2", Package: file("inkboard"), Room: 11},
 		},
 	}
@@ -45,6 +45,7 @@ func TestACatalogueThatIsNotWhole(t *testing.T) {
 		"an app with no name":       func(c *Catalogue) { c.Apps[0].Name = "" },
 		"an app with no version":    func(c *Catalogue) { c.Apps[0].Version = "" },
 		"an app of no size":         func(c *Catalogue) { c.Apps[0].Room = 0 },
+		"an icon from elsewhere":    func(c *Catalogue) { c.Apps[0].Icon = "https://example.com/i.png" },
 		"a package of no size":      func(c *Catalogue) { c.Apps[0].Package.Size = 0 },
 		"a package with no address": func(c *Catalogue) { c.Apps[0].Package.URL = "https://" },
 		"an address that is none":   func(c *Catalogue) { c.Apps[0].Package.URL = "https://a b\x7f" },

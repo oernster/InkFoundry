@@ -47,6 +47,6 @@ func (p Preparer) PutBack(ctx context.Context, l *Link) Verdict {
 	if err == nil {
 		err = p.update(l, func(k *Known) { k.PreparedFor = "" })
 	}
-	p.Log.Line("putting the tablet back: " + words(err))
+	p.Log.Line("putting the tablet back: " + Words(err))
 	return putBackAllVerdict(err)
 }

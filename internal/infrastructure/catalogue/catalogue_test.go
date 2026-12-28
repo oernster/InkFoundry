@@ -16,7 +16,7 @@ func sample() domain.Catalogue {
 		Format:     domain.CatalogueFormat,
 		InkFoundry: domain.Release{Version: "1.0.0", Page: "https://example.com/inkfoundry"},
 		Sets:       []domain.PrepSet{{Software: []string{"3.29"}, Xovi: file("xovi"), AppLoad: file("appload")}},
-		Apps: []domain.App{{ID: "sample", Name: "Sample", Line: "A sample.", Version: "1.2.3", Icon: "https://example.com/i.png",
+		Apps: []domain.App{{ID: "sample", Name: "Sample", Line: "A sample.", Version: "1.2.3", Icon: "data:image/png;base64,iVBORw0=",
 			Package: file("sample"), Room: 12, NeedsPlace: true}},
 	}
 }

@@ -4,3 +4,5 @@
 *.service text eol=lf
 # gofmt rejects CRLF, so Go source stays LF whatever core.autocrlf says (the gate runs gofmt -l).
 *.go text eol=lf
+# A test compares this file with what the program shows, byte for byte.
+frontend/src/testing/scenes.json text eol=lf

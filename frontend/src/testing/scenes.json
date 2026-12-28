@@ -1,0 +1,2113 @@
+{
+ "apps": {
+  "serial": 0,
+  "page": 0,
+  "screen": "apps",
+  "title": "Choose your apps",
+  "lead": "",
+  "note": "Tick an app to install it",
+  "actions": [
+   {
+    "key": "tablet",
+    "label": "Tablet",
+    "kind": ""
+   }
+  ],
+  "wait": false,
+  "list": {
+   "rows": [
+    {
+     "id": "inkquirer",
+     "name": "The Inkquirer",
+     "line": "A newspaper",
+     "icon": "data:image/png;base64,iVBORw0=",
+     "state": [
+      "7 MB"
+     ],
+     "new": false,
+     "on": false,
+     "fixed": false
+    },
+    {
+     "id": "inkboard",
+     "name": "InkBoard",
+     "line": "A dashboard",
+     "icon": "data:image/png;base64,iVBORw0=",
+     "state": [
+      "6 MB"
+     ],
+     "new": false,
+     "on": false,
+     "fixed": false
+    },
+    {
+     "id": "curiovault",
+     "name": "CurioVault",
+     "line": "An illustrated encyclopaedia",
+     "icon": "data:image/png;base64,iVBORw0=",
+     "state": [
+      "11 MB"
+     ],
+     "new": false,
+     "on": false,
+     "fixed": false
+    },
+    {
+     "id": "inkcosmos",
+     "name": "InkCosmos",
+     "line": "A tour of the universe",
+     "icon": "data:image/png;base64,iVBORw0=",
+     "state": [
+      "123 MB"
+     ],
+     "new": false,
+     "on": false,
+     "fixed": false
+    },
+    {
+     "id": "inkgem",
+     "name": "InkGem",
+     "line": "A cabinet of gemstones",
+     "icon": "data:image/png;base64,iVBORw0=",
+     "state": [
+      "40 MB"
+     ],
+     "new": false,
+     "on": false,
+     "fixed": false
+    },
+    {
+     "id": "wildfolio",
+     "name": "WildFolio",
+     "line": "A nature field guide",
+     "icon": "data:image/png;base64,iVBORw0=",
+     "state": [
+      "56 MB"
+     ],
+     "new": false,
+     "on": false,
+     "fixed": false
+    }
+   ],
+   "choosing": true,
+   "prepared": "Needed by every app. Running on this tablet."
+  }
+ },
+ "appschosen": {
+  "serial": 0,
+  "page": 0,
+  "screen": "apps",
+  "title": "Choose your apps",
+  "lead": "",
+  "note": "2 apps: 46 MB to download, 62 MB on the tablet",
+  "actions": [
+   {
+    "key": "tablet",
+    "label": "Tablet",
+    "kind": ""
+   },
+   {
+    "key": "install",
+    "label": "Install",
+    "kind": "primary"
+   }
+  ],
+  "wait": false,
+  "list": {
+   "rows": [
+    {
+     "id": "inkquirer",
+     "name": "The Inkquirer",
+     "line": "A newspaper",
+     "icon": "data:image/png;base64,iVBORw0=",
+     "state": [
+      "7 MB"
+     ],
+     "new": false,
+     "on": false,
+     "fixed": false
+    },
+    {
+     "id": "inkboard",
+     "name": "InkBoard",
+     "line": "A dashboard",
+     "icon": "data:image/png;base64,iVBORw0=",
+     "state": [
+      "6 MB"
+     ],
+     "new": false,
+     "on": true,
+     "fixed": false
+    },
+    {
+     "id": "curiovault",
+     "name": "CurioVault",
+     "line": "An illustrated encyclopaedia",
+     "icon": "data:image/png;base64,iVBORw0=",
+     "state": [
+      "11 MB"
+     ],
+     "new": false,
+     "on": false,
+     "fixed": false
+    },
+    {
+     "id": "inkcosmos",
+     "name": "InkCosmos",
+     "line": "A tour of the universe",
+     "icon": "data:image/png;base64,iVBORw0=",
+     "state": [
+      "123 MB"
+     ],
+     "new": false,
+     "on": false,
+     "fixed": false
+    },
+    {
+     "id": "inkgem",
+     "name": "InkGem",
+     "line": "A cabinet of gemstones",
+     "icon": "data:image/png;base64,iVBORw0=",
+     "state": [
+      "40 MB"
+     ],
+     "new": false,
+     "on": true,
+     "fixed": false
+    },
+    {
+     "id": "wildfolio",
+     "name": "WildFolio",
+     "line": "A nature field guide",
+     "icon": "data:image/png;base64,iVBORw0=",
+     "state": [
+      "56 MB"
+     ],
+     "new": false,
+     "on": false,
+     "fixed": false
+    }
+   ],
+   "choosing": true,
+   "prepared": "Needed by every app. Running on this tablet."
+  }
+ },
+ "appsreturn": {
+  "serial": 0,
+  "page": 0,
+  "screen": "apps",
+  "title": "2 updates are ready",
+  "lead": "",
+  "note": "2 apps: 51 MB to download, 68 MB on the tablet",
+  "actions": [
+   {
+    "key": "tablet",
+    "label": "Tablet",
+    "kind": ""
+   },
+   {
+    "key": "install",
+    "label": "Install",
+    "kind": "primary"
+   }
+  ],
+  "wait": false,
+  "list": {
+   "rows": [
+    {
+     "id": "inkquirer",
+     "name": "The Inkquirer",
+     "line": "A newspaper",
+     "icon": "data:image/png;base64,iVBORw0=",
+     "state": [
+      "1.1.2",
+      "up to date"
+     ],
+     "new": false,
+     "on": true,
+     "fixed": false,
+     "more": {
+      "key": "more inkquirer",
+      "label": "More",
+      "kind": ""
+     }
+    },
+    {
+     "id": "inkboard",
+     "name": "InkBoard",
+     "line": "A dashboard",
+     "icon": "data:image/png;base64,iVBORw0=",
+     "state": [
+      "6 MB"
+     ],
+     "new": false,
+     "on": false,
+     "fixed": false
+    },
+    {
+     "id": "curiovault",
+     "name": "CurioVault",
+     "line": "An illustrated encyclopaedia",
+     "icon": "data:image/png;base64,iVBORw0=",
+     "state": [
+      "1.1.0 → 1.1.1",
+      "11 MB"
+     ],
+     "new": true,
+     "on": true,
+     "fixed": false,
+     "more": {
+      "key": "more curiovault",
+      "label": "More",
+      "kind": ""
+     }
+    },
+    {
+     "id": "inkcosmos",
+     "name": "InkCosmos",
+     "line": "A tour of the universe",
+     "icon": "data:image/png;base64,iVBORw0=",
+     "state": [
+      "123 MB"
+     ],
+     "new": false,
+     "on": false,
+     "fixed": false
+    },
+    {
+     "id": "inkgem",
+     "name": "InkGem",
+     "line": "A cabinet of gemstones",
+     "icon": "data:image/png;base64,iVBORw0=",
+     "state": [
+      "1.3.0 → 1.3.1",
+      "40 MB"
+     ],
+     "new": true,
+     "on": true,
+     "fixed": false,
+     "more": {
+      "key": "more inkgem",
+      "label": "More",
+      "kind": ""
+     }
+    },
+    {
+     "id": "wildfolio",
+     "name": "WildFolio",
+     "line": "A nature field guide",
+     "icon": "data:image/png;base64,iVBORw0=",
+     "state": [
+      "9.0.0",
+      "newer than published"
+     ],
+     "new": false,
+     "on": false,
+     "fixed": true,
+     "more": {
+      "key": "more wildfolio",
+      "label": "More",
+      "kind": ""
+     }
+    }
+   ],
+   "choosing": true,
+   "prepared": "Needed by every app. Running on this tablet."
+  }
+ },
+ "asleep": {
+  "serial": 0,
+  "page": 0,
+  "screen": "plain",
+  "title": "The tablet may sleep now",
+  "lead": "Nothing happened here for a while, so InkFoundry closed the connection to spare the tablet's battery.",
+  "note": "",
+  "actions": [
+   {
+    "key": "close",
+    "label": "Close",
+    "kind": ""
+   },
+   {
+    "key": "on",
+    "label": "Go on",
+    "kind": "primary"
+   }
+  ],
+  "wait": false
+ },
+ "broken": {
+  "serial": 0,
+  "page": 0,
+  "screen": "verdict",
+  "title": "Something went wrong inside InkFoundry",
+  "lead": "It is a fault of InkFoundry, not of the tablet. You can begin again.",
+  "note": "",
+  "actions": [
+   {
+    "key": "close",
+    "label": "Close",
+    "kind": ""
+   },
+   {
+    "key": "again",
+    "label": "Begin again",
+    "kind": "primary"
+   }
+  ],
+  "wait": false,
+  "verdict": {
+   "good": false,
+   "log": "C:\\Logs\\InkFoundry.log"
+  }
+ },
+ "connect": {
+  "serial": 0,
+  "page": 0,
+  "screen": "plain",
+  "title": "Connect the tablet",
+  "lead": "Plug it into this computer with its USB-C cable, then wake it.",
+  "note": "The cable is needed only for this first visit. After it, Wi-Fi is enough.",
+  "actions": [
+   {
+    "key": "back",
+    "label": "Back",
+    "kind": ""
+   }
+  ],
+  "wait": false,
+  "drawing": "cable",
+  "boxes": [
+   {
+    "title": "",
+    "words": "Looking for the tablet on the cable…",
+    "big": false,
+    "warn": false
+   }
+  ]
+ },
+ "connected": {
+  "serial": 0,
+  "page": 0,
+  "screen": "plain",
+  "title": "Connected",
+  "lead": "This computer now has its own key to the tablet.",
+  "note": "",
+  "actions": [
+   {
+    "key": "stay",
+    "label": "Stay on the cable",
+    "kind": ""
+   },
+   {
+    "key": "wifi",
+    "label": "Turn on Wi-Fi access",
+    "kind": "primary"
+   }
+  ],
+  "wait": false,
+  "boxes": [
+   {
+    "title": "The tablet's address on your Wi-Fi is",
+    "words": "InkFoundry remembers it. If it changes, InkFoundry finds the tablet again.",
+    "lines": [
+     "192.168.1.50"
+    ],
+    "big": true,
+    "warn": false
+   },
+   {
+    "title": "Turn on access over Wi-Fi?",
+    "words": "You can then add and update apps without the cable. Only a computer with a key or the password can get in.",
+    "big": false,
+    "warn": false
+   }
+  ]
+ },
+ "finding": {
+  "serial": 0,
+  "page": 0,
+  "screen": "progress",
+  "title": "Finding your tablet",
+  "lead": "",
+  "note": "",
+  "actions": [
+   {
+    "key": "cable",
+    "label": "Use the cable",
+    "kind": ""
+   }
+  ],
+  "wait": false,
+  "progress": {
+   "percent": 0,
+   "status": "It was not at 192.168.1.50, so InkFoundry is looking for it on your network"
+  }
+ },
+ "forget": {
+  "serial": 0,
+  "page": 0,
+  "screen": "plain",
+  "title": "Forget this computer?",
+  "lead": "Its key is taken off the tablet and this computer no longer knows the tablet. The apps stay on the tablet and go on working. To come back, you need the cable and the password.",
+  "note": "",
+  "actions": [
+   {
+    "key": "cancel",
+    "label": "Cancel",
+    "kind": ""
+   },
+   {
+    "key": "forget",
+    "label": "Forget this computer",
+    "kind": "danger"
+   }
+  ],
+  "wait": false
+ },
+ "forgethere": {
+  "serial": 0,
+  "page": 0,
+  "screen": "plain",
+  "title": "The tablet could not be reached",
+  "lead": "So it still holds this computer's key. You can try again or forget the tablet on this computer alone.",
+  "note": "",
+  "actions": [
+   {
+    "key": "forget",
+    "label": "Forget it here",
+    "kind": "danger"
+   },
+   {
+    "key": "again",
+    "label": "Look again",
+    "kind": "primary"
+   }
+  ],
+  "wait": false
+ },
+ "forgotten": {
+  "serial": 0,
+  "page": 0,
+  "screen": "verdict",
+  "title": "This computer has forgotten the tablet",
+  "lead": "To come back, connect the cable and type the password again.",
+  "note": "",
+  "actions": [
+   {
+    "key": "close",
+    "label": "Close",
+    "kind": ""
+   },
+   {
+    "key": "again",
+    "label": "Begin again",
+    "kind": "primary"
+   }
+  ],
+  "wait": false,
+  "verdict": {
+   "good": true,
+   "log": ""
+  }
+ },
+ "gonequiet": {
+  "serial": 0,
+  "page": 0,
+  "screen": "verdict",
+  "title": "The tablet has gone quiet",
+  "lead": "The connection was lost. Wake it with its power button. If it is on the cable, check both ends.",
+  "note": "",
+  "actions": [
+   {
+    "key": "close",
+    "label": "Close",
+    "kind": ""
+   },
+   {
+    "key": "again",
+    "label": "Try again",
+    "kind": "primary"
+   }
+  ],
+  "wait": false,
+  "verdict": {
+   "good": false,
+   "log": "C:\\Logs\\InkFoundry.log"
+  }
+ },
+ "guide1": {
+  "serial": 0,
+  "page": 0,
+  "screen": "guide",
+  "title": "Sync your documents",
+  "lead": "Your documents are only safe if they are somewhere else as well.",
+  "note": "",
+  "actions": [
+   {
+    "key": "back",
+    "label": "Back",
+    "kind": ""
+   },
+   {
+    "key": "next",
+    "label": "Next",
+    "kind": "primary"
+   }
+  ],
+  "wait": false,
+  "guide": {
+   "step": 1,
+   "of": 8
+  },
+  "steps": [
+   "Charge the tablet to at least 30%.",
+   "Connect it to Wi-Fi.",
+   "Open every older document you want to keep. Without a Connect subscription, only those opened in the last 50 days sync.",
+   "Tap *Menu*, *Settings*, *Cloud*, then *Check sync*."
+  ],
+  "drawing": "sync"
+ },
+ "guide2": {
+  "serial": 0,
+  "page": 0,
+  "screen": "guide",
+  "title": "Check they arrived",
+  "lead": "Look with your own eyes before going on.",
+  "note": "Next appears once the box is ticked",
+  "actions": [
+   {
+    "key": "back",
+    "label": "Back",
+    "kind": ""
+   }
+  ],
+  "wait": false,
+  "guide": {
+   "step": 2,
+   "of": 8
+  },
+  "steps": [
+   "Open the reMarkable app on this computer or your phone. The web app at app.remarkable.com does as well.",
+   "Check that every document and folder is there.",
+   "No account? Turn on the *USB web interface* in Settings, General, Storage. Then open http://10.11.99.1 and download each document."
+  ],
+  "drawing": "documents",
+  "tick": {
+   "name": "agree",
+   "label": "I have backed up; I know this erases the tablet",
+   "on": false,
+   "warning": "Turning on developer mode erases everything on the tablet."
+  }
+ },
+ "guide3": {
+  "serial": 0,
+  "page": 0,
+  "screen": "guide",
+  "title": "Open Settings",
+  "lead": "Everything from here is done on the tablet.",
+  "note": "",
+  "actions": [
+   {
+    "key": "back",
+    "label": "Back",
+    "kind": ""
+   },
+   {
+    "key": "next",
+    "label": "Next",
+    "kind": "primary"
+   }
+  ],
+  "wait": false,
+  "guide": {
+   "step": 3,
+   "of": 8
+  },
+  "steps": [
+   "Tap *Menu* at the top left.",
+   "Tap *Settings*.",
+   "Tap *General*."
+  ],
+  "drawing": "settings"
+ },
+ "guide4": {
+  "serial": 0,
+  "page": 0,
+  "screen": "guide",
+  "title": "Find the software page",
+  "lead": "It is where the tablet shows its software version.",
+  "note": "",
+  "actions": [
+   {
+    "key": "back",
+    "label": "Back",
+    "kind": ""
+   },
+   {
+    "key": "next",
+    "label": "Next",
+    "kind": "primary"
+   }
+  ],
+  "wait": false,
+  "guide": {
+   "step": 4,
+   "of": 8
+  },
+  "steps": [
+   "Tap *Paper Tablet*.",
+   "Tap *Software*.",
+   "Tap *Advanced*."
+  ],
+  "drawing": "software"
+ },
+ "guide5": {
+  "serial": 0,
+  "page": 0,
+  "screen": "guide",
+  "title": "Open Developer Mode",
+  "lead": "You are one step away from the part that erases the tablet.",
+  "note": "",
+  "actions": [
+   {
+    "key": "back",
+    "label": "Back",
+    "kind": ""
+   },
+   {
+    "key": "next",
+    "label": "Next",
+    "kind": "primary"
+   }
+  ],
+  "wait": false,
+  "guide": {
+   "step": 5,
+   "of": 8
+  },
+  "steps": [
+   "Tap *Developer Mode*.",
+   "Read what the tablet tells you. It says the same as we did: everything on it will be erased."
+  ],
+  "drawing": "advanced"
+ },
+ "guide6": {
+  "serial": 0,
+  "page": 0,
+  "screen": "guide",
+  "title": "Turn it on",
+  "lead": "This is the step that cannot be taken back.",
+  "note": "",
+  "actions": [
+   {
+    "key": "back",
+    "label": "Back",
+    "kind": ""
+   },
+   {
+    "key": "next",
+    "label": "Next",
+    "kind": "primary"
+   }
+  ],
+  "wait": false,
+  "guide": {
+   "step": 6,
+   "of": 8
+  },
+  "steps": [
+   "Tap *Enable*.",
+   "Follow the tablet: it asks you to confirm with the power button.",
+   "The tablet erases itself and restarts. Leave it alone until it has finished."
+  ],
+  "drawing": "enable"
+ },
+ "guide7": {
+  "serial": 0,
+  "page": 0,
+  "screen": "guide",
+  "title": "Set the tablet up again",
+  "lead": "It now behaves like a new one.",
+  "note": "",
+  "actions": [
+   {
+    "key": "back",
+    "label": "Back",
+    "kind": ""
+   },
+   {
+    "key": "next",
+    "label": "Next",
+    "kind": "primary"
+   }
+  ],
+  "wait": false,
+  "guide": {
+   "step": 7,
+   "of": 8
+  },
+  "steps": [
+   "Choose the language and join your Wi-Fi.",
+   "Pair it with the same reMarkable account to get your documents back.",
+   "From now on it shows a notice each time it starts. That is normal; it cannot be removed."
+  ],
+  "drawing": "welcome"
+ },
+ "guide8": {
+  "serial": 0,
+  "page": 0,
+  "screen": "guide",
+  "title": "Plug in the cable",
+  "lead": "Use the cable that came with the tablet.",
+  "note": "",
+  "actions": [
+   {
+    "key": "back",
+    "label": "Back",
+    "kind": ""
+   },
+   {
+    "key": "next",
+    "label": "Connect",
+    "kind": "primary"
+   }
+  ],
+  "wait": false,
+  "guide": {
+   "step": 8,
+   "of": 8
+  },
+  "steps": [
+   "Connect the tablet to this computer.",
+   "Wake it and leave it on its home page."
+  ],
+  "drawing": "cable"
+ },
+ "installing": {
+  "serial": 0,
+  "page": 0,
+  "screen": "progress",
+  "title": "Installing 2 apps",
+  "lead": "",
+  "note": "",
+  "actions": [
+   {
+    "key": "stop",
+    "label": "Stop",
+    "kind": ""
+   }
+  ],
+  "wait": false,
+  "progress": {
+   "percent": 68,
+   "status": "InkGem: copying to the tablet, 1 MB of 1 MB",
+   "stages": [
+    {
+     "words": "InkBoard 1.1.2",
+     "state": "done"
+    },
+    {
+     "words": "InkGem 1.3.1",
+     "state": "now"
+    }
+   ]
+  }
+ },
+ "keylost": {
+  "serial": 0,
+  "page": 0,
+  "screen": "plain",
+  "title": "The tablet no longer knows this computer",
+  "lead": "It does not accept this computer's key any more. Connect it with the cable and type its password once more.",
+  "note": "",
+  "actions": [
+   {
+    "key": "close",
+    "label": "Close",
+    "kind": ""
+   },
+   {
+    "key": "cable",
+    "label": "Use the cable",
+    "kind": "primary"
+   }
+  ],
+  "wait": false
+ },
+ "newer": {
+  "serial": 0,
+  "page": 0,
+  "screen": "plain",
+  "title": "A newer InkFoundry is ready",
+  "lead": "Download it and run it in place of this one. It keeps your tablet and its key.",
+  "note": "",
+  "actions": [
+   {
+    "key": "later",
+    "label": "Not now",
+    "kind": ""
+   },
+   {
+    "key": "download",
+    "label": "Open the download page",
+    "kind": "primary"
+   }
+  ],
+  "wait": false,
+  "change": {
+   "from": "1.0.0",
+   "to": "1.1.0"
+  }
+ },
+ "noanswer": {
+  "serial": 0,
+  "page": 0,
+  "screen": "plain",
+  "title": "No tablet has answered yet",
+  "lead": "InkFoundry is still looking. Meanwhile, check these:",
+  "note": "The cable is needed only for this first visit. After it, Wi-Fi is enough.",
+  "actions": [
+   {
+    "key": "back",
+    "label": "Back",
+    "kind": ""
+   }
+  ],
+  "wait": false,
+  "boxes": [
+   {
+    "title": "",
+    "words": "",
+    "lines": [
+     "The cable is in at both ends. A cable made only for charging will not do.",
+     "The tablet is awake: press its power button once. Type its passcode if it asks for one.",
+     "It is plugged into the computer itself. A hub can stand in the way, so try another port.",
+     "Developer mode is on. Go back and choose \"It is new or I am not sure\" to see how."
+    ],
+    "big": false,
+    "warn": false
+   }
+  ]
+ },
+ "noroom": {
+  "serial": 0,
+  "page": 0,
+  "screen": "verdict",
+  "title": "There is not enough room on the tablet",
+  "lead": "284 MB are needed and 100 MB are free, so 184 MB are missing. Choose fewer apps or make room on the tablet.",
+  "note": "",
+  "actions": [
+   {
+    "key": "close",
+    "label": "Close",
+    "kind": ""
+   },
+   {
+    "key": "apps",
+    "label": "Back to the apps",
+    "kind": "primary"
+   }
+  ],
+  "wait": false,
+  "verdict": {
+   "good": false,
+   "log": ""
+  }
+ },
+ "notfound": {
+  "serial": 0,
+  "page": 0,
+  "screen": "plain",
+  "title": "The tablet did not answer",
+  "lead": "It sleeps soon after the last touch. Press its power button once, check it is on the same Wi-Fi as this computer, then look again.",
+  "note": "",
+  "actions": [
+   {
+    "key": "forget",
+    "label": "Forget it",
+    "kind": ""
+   },
+   {
+    "key": "cable",
+    "label": "Use the cable",
+    "kind": ""
+   },
+   {
+    "key": "again",
+    "label": "Look again",
+    "kind": "primary"
+   }
+  ],
+  "wait": false
+ },
+ "nowifi": {
+  "serial": 0,
+  "page": 0,
+  "screen": "plain",
+  "title": "The tablet is not on Wi-Fi",
+  "lead": "You can go on with the cable. To use Wi-Fi later, open *Settings*, *Wi-Fi* on the tablet and join your network.",
+  "note": "",
+  "actions": [
+   {
+    "key": "again",
+    "label": "Look again",
+    "kind": ""
+   },
+   {
+    "key": "on",
+    "label": "Go on with the cable",
+    "kind": "primary"
+   }
+  ],
+  "wait": false
+ },
+ "offline": {
+  "serial": 0,
+  "page": 0,
+  "screen": "apps",
+  "title": "The list of apps could not be fetched",
+  "lead": "This computer needs the internet to add or update apps. You can still remove apps, start AppLoad and look after the tablet.",
+  "note": "",
+  "actions": [
+   {
+    "key": "tablet",
+    "label": "Tablet",
+    "kind": ""
+   },
+   {
+    "key": "again",
+    "label": "Try again",
+    "kind": "primary"
+   }
+  ],
+  "wait": false,
+  "list": {
+   "rows": [
+    {
+     "id": "inkgem",
+     "name": "inkgem",
+     "line": "",
+     "icon": "",
+     "state": [
+      "1.3.1"
+     ],
+     "new": false,
+     "on": false,
+     "fixed": true,
+     "more": {
+      "key": "more inkgem",
+      "label": "More",
+      "kind": ""
+     }
+    }
+   ],
+   "choosing": false,
+   "prepared": "Needed by every app. Running on this tablet."
+  }
+ },
+ "oneapp": {
+  "serial": 0,
+  "page": 0,
+  "screen": "plain",
+  "title": "InkGem 1.3.0",
+  "lead": "A cabinet of gemstones. Version 1.3.1 is ready.",
+  "note": "",
+  "actions": [
+   {
+    "key": "back",
+    "label": "Back",
+    "kind": ""
+   },
+   {
+    "key": "remove",
+    "label": "Remove",
+    "kind": "danger"
+   },
+   {
+    "key": "repair",
+    "label": "Repair",
+    "kind": "primary"
+   }
+  ],
+  "wait": false,
+  "boxes": [
+   {
+    "title": "",
+    "words": "",
+    "lines": [
+     "*Repair* installs the app again and leaves your notes alone.",
+     "*Remove* takes the app off the tablet. It asks first."
+    ],
+    "big": false,
+    "warn": false
+   }
+  ],
+  "icon": "data:image/png;base64,iVBORw0="
+ },
+ "openapp": {
+  "serial": 0,
+  "page": 0,
+  "screen": "guide",
+  "title": "InkGem is open on the tablet",
+  "lead": "An open app cannot be replaced or removed. Close it on the tablet, so nothing you are writing is lost:",
+  "note": "",
+  "actions": [
+   {
+    "key": "stop",
+    "label": "Stop",
+    "kind": ""
+   },
+   {
+    "key": "skip",
+    "label": "Skip InkGem",
+    "kind": ""
+   },
+   {
+    "key": "closed",
+    "label": "I have closed it",
+    "kind": "primary"
+   }
+  ],
+  "wait": false,
+  "steps": [
+   "Tap the three bars at the bottom right.",
+   "Tap *Close InkGem*."
+  ],
+  "drawing": "openapp"
+ },
+ "password": {
+  "serial": 0,
+  "page": 0,
+  "screen": "password",
+  "title": "Type the tablet's password",
+  "lead": "You need it only this once.",
+  "note": "The password is never saved",
+  "actions": [
+   {
+    "key": "back",
+    "label": "Back",
+    "kind": ""
+   }
+  ],
+  "wait": false,
+  "steps": [
+   "On the tablet, open *Settings*, then *General*, *Help*, *About*.",
+   "Tap *Copyrights and Licenses*.",
+   "Find the password under *General Information*. Capitals matter."
+  ],
+  "drawing": "password",
+  "field": {
+   "label": "Password",
+   "value": "",
+   "secret": true,
+   "send": {
+    "key": "send",
+    "label": "Connect",
+    "kind": "primary"
+   },
+   "hint": "InkFoundry then gives this computer a key of its own, so the tablet will not ask again.",
+   "problem": ""
+  }
+ },
+ "place": {
+  "serial": 0,
+  "page": 0,
+  "screen": "place",
+  "title": "Where is InkBoard for?",
+  "lead": "InkBoard shows the weather and warnings for one place.",
+  "note": "The place is sent to a place lookup and stored on the tablet only",
+  "actions": [
+   {
+    "key": "skip",
+    "label": "Skip InkBoard",
+    "kind": ""
+   }
+  ],
+  "wait": false,
+  "field": {
+   "label": "Town or postcode",
+   "value": "",
+   "secret": false,
+   "send": {
+    "key": "look",
+    "label": "Look up",
+    "kind": ""
+   },
+   "hint": "A town; a postcode with its country, such as SW1A 1AA, UK.",
+   "problem": ""
+  }
+ },
+ "placefound": {
+  "serial": 0,
+  "page": 0,
+  "screen": "place",
+  "title": "Where is InkBoard for?",
+  "lead": "InkBoard shows the weather and warnings for one place.",
+  "note": "The place is sent to a place lookup and stored on the tablet only",
+  "actions": [
+   {
+    "key": "skip",
+    "label": "Skip InkBoard",
+    "kind": ""
+   },
+   {
+    "key": "use",
+    "label": "Use this place",
+    "kind": "primary"
+   }
+  ],
+  "wait": false,
+  "field": {
+   "label": "Town or postcode",
+   "value": "Springfield",
+   "secret": false,
+   "send": {
+    "key": "look",
+    "label": "Look up",
+    "kind": ""
+   },
+   "hint": "A town; a postcode with its country, such as SW1A 1AA, UK.",
+   "problem": ""
+  },
+  "options": [
+   {
+    "name": "0",
+    "label": "Springfield, Missouri, United States",
+    "on": false,
+    "warning": ""
+   },
+   {
+    "name": "1",
+    "label": "Springfield, Illinois, United States",
+    "on": true,
+    "warning": ""
+   }
+  ]
+ },
+ "placenotfound": {
+  "serial": 0,
+  "page": 0,
+  "screen": "place",
+  "title": "Where is InkBoard for?",
+  "lead": "InkBoard shows the weather and warnings for one place.",
+  "note": "The place is sent to a place lookup and stored on the tablet only",
+  "actions": [
+   {
+    "key": "skip",
+    "label": "Skip InkBoard",
+    "kind": ""
+   }
+  ],
+  "wait": false,
+  "field": {
+   "label": "Town or postcode",
+   "value": "Nowhere",
+   "secret": false,
+   "send": {
+    "key": "look",
+    "label": "Look up",
+    "kind": ""
+   },
+   "hint": "A town; a postcode with its country, such as SW1A 1AA, UK.",
+   "problem": "No place of that name was found. Check the spelling or try the nearest town."
+  }
+ },
+ "prepare": {
+  "serial": 0,
+  "page": 0,
+  "screen": "plain",
+  "title": "Prepare the tablet",
+  "lead": "The apps run inside AppLoad, a community project that is not made by reMarkable. This is done once.",
+  "note": "",
+  "actions": [
+   {
+    "key": "later",
+    "label": "Not now",
+    "kind": ""
+   },
+   {
+    "key": "prepare",
+    "label": "Prepare the tablet",
+    "kind": "primary"
+   }
+  ],
+  "wait": false,
+  "boxes": [
+   {
+    "title": "What changes",
+    "words": "",
+    "lines": [
+     "xovi and AppLoad are installed beside your documents.",
+     "The tablet's screen restarts a few times.",
+     "A small service starts AppLoad after each restart."
+    ],
+    "big": false,
+    "warn": false
+   },
+   {
+    "title": "What does not",
+    "words": "",
+    "lines": [
+     "Your documents and your reMarkable account.",
+     "If a step fails, InkFoundry puts the normal reMarkable screen back."
+    ],
+    "big": false,
+    "warn": false
+   }
+  ]
+ },
+ "prepared": {
+  "serial": 0,
+  "page": 0,
+  "screen": "verdict",
+  "title": "The tablet is ready",
+  "lead": "AppLoad is in the menu at the top left of My files. Now choose your apps.",
+  "note": "",
+  "actions": [
+   {
+    "key": "apps",
+    "label": "Choose apps",
+    "kind": "primary"
+   }
+  ],
+  "wait": false,
+  "verdict": {
+   "good": true,
+   "results": [
+    {
+     "name": "Download xovi and AppLoad, then check them",
+     "words": "",
+     "ok": true
+    },
+    {
+     "name": "Install xovi",
+     "words": "",
+     "ok": true
+    },
+    {
+     "name": "Install AppLoad",
+     "words": "",
+     "ok": true
+    },
+    {
+     "name": "Read the tablet's screens for AppLoad",
+     "words": "",
+     "ok": true
+    },
+    {
+     "name": "Start AppLoad and watch that it stays up",
+     "words": "",
+     "ok": true
+    },
+    {
+     "name": "Start it after every restart",
+     "words": "",
+     "ok": true
+    }
+   ],
+   "log": ""
+  }
+ },
+ "preparefailed": {
+  "serial": 0,
+  "page": 0,
+  "screen": "verdict",
+  "title": "The tablet could not be prepared",
+  "lead": "The normal reMarkable screen is back and running.",
+  "note": "",
+  "actions": [
+   {
+    "key": "close",
+    "label": "Close",
+    "kind": ""
+   },
+   {
+    "key": "again",
+    "label": "Try again",
+    "kind": "primary"
+   }
+  ],
+  "wait": false,
+  "verdict": {
+   "good": false,
+   "results": [
+    {
+     "name": "Download xovi and AppLoad, then check them",
+     "words": "",
+     "ok": true
+    },
+    {
+     "name": "Install xovi",
+     "words": "",
+     "ok": true
+    },
+    {
+     "name": "Install AppLoad",
+     "words": "",
+     "ok": true
+    },
+    {
+     "name": "Read the tablet's screens for AppLoad",
+     "words": "the tablet reports that it failed",
+     "ok": false
+    },
+    {
+     "name": "Put the normal screen back",
+     "words": "",
+     "ok": true
+    }
+   ],
+   "log": "C:\\Logs\\InkFoundry.log"
+  }
+ },
+ "preparing": {
+  "serial": 0,
+  "page": 0,
+  "screen": "progress",
+  "title": "Preparing the tablet",
+  "lead": "",
+  "note": "Leave the tablet alone and the cable in",
+  "actions": [],
+  "wait": false,
+  "progress": {
+   "percent": 18,
+   "status": "Read the tablet's screens for AppLoad. This step takes one to two minutes.",
+   "stages": [
+    {
+     "words": "Download xovi and AppLoad, then check them",
+     "state": "done"
+    },
+    {
+     "words": "Install xovi",
+     "state": "done"
+    },
+    {
+     "words": "Install AppLoad",
+     "state": "done"
+    },
+    {
+     "words": "Read the tablet's screens for AppLoad",
+     "state": "now"
+    },
+    {
+     "words": "Start AppLoad and watch that it stays up",
+     "state": ""
+    },
+    {
+     "words": "Start it after every restart",
+     "state": ""
+    }
+   ]
+  }
+ },
+ "putback": {
+  "serial": 0,
+  "page": 0,
+  "screen": "plain",
+  "title": "Remove everything InkFoundry installed?",
+  "lead": "The normal reMarkable screen stays; your documents are not touched.",
+  "note": "",
+  "actions": [
+   {
+    "key": "cancel",
+    "label": "Cancel",
+    "kind": ""
+   },
+   {
+    "key": "putback",
+    "label": "Remove everything",
+    "kind": "danger"
+   }
+  ],
+  "wait": false,
+  "boxes": [
+   {
+    "title": "",
+    "words": "",
+    "lines": [
+     "*Goes:* 1 app, AppLoad, xovi and the service that starts them.",
+     "*Stays:* the notes you made in the apps, developer mode and access over Wi-Fi."
+    ],
+    "big": false,
+    "warn": false
+   }
+  ]
+ },
+ "putbackdone": {
+  "serial": 0,
+  "page": 0,
+  "screen": "verdict",
+  "title": "The tablet is as it was",
+  "lead": "The notes you made in the apps are still there. So are developer mode and access over Wi-Fi.",
+  "note": "",
+  "actions": [
+   {
+    "key": "tablet",
+    "label": "Tablet",
+    "kind": ""
+   },
+   {
+    "key": "close",
+    "label": "Close",
+    "kind": "primary"
+   }
+  ],
+  "wait": false,
+  "verdict": {
+   "good": true,
+   "log": ""
+  }
+ },
+ "puttingback": {
+  "serial": 0,
+  "page": 0,
+  "screen": "progress",
+  "title": "Putting the tablet back",
+  "lead": "",
+  "note": "Leave the tablet alone",
+  "actions": [],
+  "wait": false,
+  "progress": {
+   "percent": 0,
+   "status": "Removing the apps, AppLoad and xovi. The tablet's screen restarts."
+  }
+ },
+ "remove": {
+  "serial": 0,
+  "page": 0,
+  "screen": "plain",
+  "title": "Remove InkGem?",
+  "lead": "The app goes. Your notes and settings stay on the tablet, so they are there if you install it again.",
+  "note": "",
+  "actions": [
+   {
+    "key": "cancel",
+    "label": "Cancel",
+    "kind": ""
+   },
+   {
+    "key": "remove",
+    "label": "Remove InkGem",
+    "kind": "danger"
+   }
+  ],
+  "wait": false,
+  "tick": {
+   "name": "notes",
+   "label": "Delete my notes and settings for InkGem as well",
+   "on": false,
+   "warning": ""
+  }
+ },
+ "removed": {
+  "serial": 0,
+  "page": 0,
+  "screen": "verdict",
+  "title": "InkGem was removed",
+  "lead": "Your notes and settings are still on the tablet.",
+  "note": "",
+  "actions": [
+   {
+    "key": "close",
+    "label": "Close",
+    "kind": ""
+   },
+   {
+    "key": "apps",
+    "label": "Back to the apps",
+    "kind": "primary"
+   }
+  ],
+  "wait": false,
+  "verdict": {
+   "good": true,
+   "log": ""
+  }
+ },
+ "removenotes": {
+  "serial": 0,
+  "page": 0,
+  "screen": "plain",
+  "title": "Delete your InkGem notes?",
+  "lead": "",
+  "note": "",
+  "actions": [
+   {
+    "key": "cancel",
+    "label": "Cancel",
+    "kind": ""
+   },
+   {
+    "key": "delete",
+    "label": "Delete them",
+    "kind": "danger"
+   },
+   {
+    "key": "keep",
+    "label": "Keep my notes",
+    "kind": "primary"
+   }
+  ],
+  "wait": false,
+  "boxes": [
+   {
+    "title": "",
+    "words": "This deletes your handwritten notes, your bookmarks, your settings and everything else you have kept in InkGem. *It cannot be undone.*",
+    "big": false,
+    "warn": true
+   }
+  ]
+ },
+ "repair": {
+  "serial": 0,
+  "page": 0,
+  "screen": "plain",
+  "title": "The tablet's software has been updated",
+  "lead": "AppLoad has to be prepared again for it. Your apps and notes are still there.",
+  "note": "",
+  "actions": [
+   {
+    "key": "later",
+    "label": "Not now",
+    "kind": ""
+   },
+   {
+    "key": "prepare",
+    "label": "Prepare it again",
+    "kind": "primary"
+   }
+  ],
+  "wait": false,
+  "boxes": [
+   {
+    "title": "What changes",
+    "words": "",
+    "lines": [
+     "xovi and AppLoad are installed beside your documents.",
+     "The tablet's screen restarts a few times.",
+     "A small service starts AppLoad after each restart."
+    ],
+    "big": false,
+    "warn": false
+   },
+   {
+    "title": "What does not",
+    "words": "",
+    "lines": [
+     "Your documents and your reMarkable account.",
+     "If a step fails, InkFoundry puts the normal reMarkable screen back."
+    ],
+    "big": false,
+    "warn": false
+   }
+  ],
+  "change": {
+   "from": "3.29.1.0",
+   "to": "3.29.2.0"
+  }
+ },
+ "reset": {
+  "serial": 0,
+  "page": 0,
+  "screen": "password",
+  "title": "This is a new or reset tablet",
+  "lead": "It is not one this computer knows. Type its password to connect it.",
+  "note": "The password is never saved",
+  "actions": [
+   {
+    "key": "back",
+    "label": "Back",
+    "kind": ""
+   }
+  ],
+  "wait": false,
+  "steps": [
+   "On the tablet, open *Settings*, then *General*, *Help*, *About*.",
+   "Tap *Copyrights and Licenses*.",
+   "Find the password under *General Information*. Capitals matter."
+  ],
+  "drawing": "password",
+  "field": {
+   "label": "Password",
+   "value": "",
+   "secret": true,
+   "send": {
+    "key": "send",
+    "label": "Connect",
+    "kind": "primary"
+   },
+   "hint": "InkFoundry then gives this computer a key of its own, so the tablet will not ask again.",
+   "problem": ""
+  }
+ },
+ "started": {
+  "serial": 0,
+  "page": 0,
+  "screen": "verdict",
+  "title": "AppLoad is running",
+  "lead": "It is in the menu at the top left of My files.",
+  "note": "",
+  "actions": [
+   {
+    "key": "close",
+    "label": "Close",
+    "kind": ""
+   },
+   {
+    "key": "on",
+    "label": "Go on",
+    "kind": "primary"
+   }
+  ],
+  "wait": false,
+  "verdict": {
+   "good": true,
+   "log": ""
+  }
+ },
+ "stranger": {
+  "serial": 0,
+  "page": 0,
+  "screen": "verdict",
+  "title": "This may not be your tablet",
+  "lead": "The device at 192.168.1.50 does not have your tablet's identity. InkFoundry sent it nothing. If you have reset the tablet, connect it with the cable.",
+  "note": "",
+  "actions": [
+   {
+    "key": "close",
+    "label": "Close",
+    "kind": ""
+   },
+   {
+    "key": "again",
+    "label": "Look again",
+    "kind": "primary"
+   },
+   {
+    "key": "cable",
+    "label": "Use the cable",
+    "kind": "primary"
+   }
+  ],
+  "wait": false,
+  "verdict": {
+   "good": false,
+   "log": ""
+  }
+ },
+ "tablet": {
+  "serial": 0,
+  "page": 0,
+  "screen": "tablet",
+  "title": "Your tablet",
+  "lead": "",
+  "note": "",
+  "actions": [
+   {
+    "key": "apps",
+    "label": "Back to the apps",
+    "kind": "primary"
+   }
+  ],
+  "wait": false,
+  "boxes": [
+   {
+    "title": "Forget this computer",
+    "words": "Takes this computer's key off the tablet. The apps stay.",
+    "action": {
+     "key": "forget",
+     "label": "Forget…",
+     "kind": "danger"
+    },
+    "big": false,
+    "warn": false
+   },
+   {
+    "title": "Put the tablet back",
+    "words": "Removes the apps, AppLoad and xovi. Notes stay.",
+    "action": {
+     "key": "putback",
+     "label": "Put back…",
+     "kind": "danger"
+    },
+    "big": false,
+    "warn": false
+   }
+  ],
+  "facts": [
+   {
+    "name": "Address",
+    "value": "192.168.1.50, over Wi-Fi"
+   },
+   {
+    "name": "Software",
+    "value": "3.29.1.0"
+   },
+   {
+    "name": "Free room",
+    "value": "45 GB"
+   },
+   {
+    "name": "AppLoad",
+    "value": "Running on this tablet"
+   },
+   {
+    "name": "Wi-Fi access",
+    "value": "On"
+   }
+  ]
+ },
+ "tabletnew": {
+  "serial": 0,
+  "page": 0,
+  "screen": "tablet",
+  "title": "Your tablet",
+  "lead": "",
+  "note": "",
+  "actions": [
+   {
+    "key": "apps",
+    "label": "Back to the apps",
+    "kind": "primary"
+   }
+  ],
+  "wait": false,
+  "boxes": [
+   {
+    "title": "Forget this computer",
+    "words": "Takes this computer's key off the tablet. The apps stay.",
+    "action": {
+     "key": "forget",
+     "label": "Forget…",
+     "kind": "danger"
+    },
+    "big": false,
+    "warn": false
+   }
+  ],
+  "facts": [
+   {
+    "name": "Address",
+    "value": "10.11.99.1, on the cable"
+   },
+   {
+    "name": "Software",
+    "value": "3.29.1.0"
+   },
+   {
+    "name": "Free room",
+    "value": "45 GB"
+   },
+   {
+    "name": "AppLoad",
+    "value": "Not on this tablet yet",
+    "action": {
+     "key": "ready",
+     "label": "Prepare…",
+     "kind": ""
+    }
+   },
+   {
+    "name": "Wi-Fi access",
+    "value": "Not used by this computer yet",
+    "action": {
+     "key": "wifi",
+     "label": "Turn on…",
+     "kind": ""
+    }
+   }
+  ]
+ },
+ "undoing": {
+  "serial": 0,
+  "page": 0,
+  "screen": "progress",
+  "title": "Preparing the tablet",
+  "lead": "",
+  "note": "Leave the tablet alone",
+  "actions": [],
+  "wait": false,
+  "progress": {
+   "percent": 18,
+   "status": "A step failed, so InkFoundry is putting the normal screen back.",
+   "stages": [
+    {
+     "words": "Download xovi and AppLoad, then check them",
+     "state": "done"
+    },
+    {
+     "words": "Install xovi",
+     "state": "done"
+    },
+    {
+     "words": "Install AppLoad",
+     "state": "done"
+    },
+    {
+     "words": "Read the tablet's screens for AppLoad",
+     "state": "bad"
+    },
+    {
+     "words": "Put the normal screen back",
+     "state": "now"
+    }
+   ]
+  }
+ },
+ "untested": {
+  "serial": 0,
+  "page": 0,
+  "screen": "verdict",
+  "title": "This tablet's software is not covered yet",
+  "lead": "The tablet runs 3.30.0.1. InkFoundry has been tested with 3.29 only, so it changed nothing. Support for other versions arrives here by itself: open InkFoundry again later.",
+  "note": "",
+  "actions": [
+   {
+    "key": "tablet",
+    "label": "Tablet",
+    "kind": ""
+   },
+   {
+    "key": "close",
+    "label": "Close",
+    "kind": ""
+   }
+  ],
+  "wait": false,
+  "verdict": {
+   "good": false,
+   "log": ""
+  }
+ },
+ "verdict": {
+  "serial": 0,
+  "page": 0,
+  "screen": "verdict",
+  "title": "Your apps are on the tablet",
+  "lead": "Open AppLoad from the menu at the top left of My files, then tap an app. If an app is missing from AppLoad's list, press Reload there.",
+  "note": "",
+  "actions": [
+   {
+    "key": "close",
+    "label": "Close",
+    "kind": ""
+   },
+   {
+    "key": "apps",
+    "label": "Back to the apps",
+    "kind": "primary"
+   }
+  ],
+  "wait": false,
+  "verdict": {
+   "good": true,
+   "results": [
+    {
+     "name": "InkBoard",
+     "words": "1.1.2 installed",
+     "ok": true
+    },
+    {
+     "name": "InkGem",
+     "words": "1.3.1 installed",
+     "ok": true
+    }
+   ],
+   "log": ""
+  }
+ },
+ "verdictpart": {
+  "serial": 0,
+  "page": 0,
+  "screen": "verdict",
+  "title": "1 of 2 apps was not installed",
+  "lead": "The rest are ready to use. An app that was there before still works. If an app is missing from AppLoad's list, press Reload there.",
+  "note": "",
+  "actions": [
+   {
+    "key": "close",
+    "label": "Close",
+    "kind": ""
+   },
+   {
+    "key": "apps",
+    "label": "Back to the apps",
+    "kind": ""
+   },
+   {
+    "key": "rest",
+    "label": "Try the rest again",
+    "kind": "primary"
+   }
+  ],
+  "wait": false,
+  "verdict": {
+   "good": false,
+   "results": [
+    {
+     "name": "CurioVault",
+     "words": "updated from 1.1.0 to 1.1.1",
+     "ok": true
+    },
+    {
+     "name": "InkGem",
+     "words": "it is open on the tablet",
+     "ok": false
+    }
+   ],
+   "log": "C:\\Logs\\InkFoundry.log"
+  }
+ },
+ "welcome": {
+  "serial": 0,
+  "page": 0,
+  "screen": "welcome",
+  "title": "Welcome",
+  "lead": "InkFoundry puts the PaperDev apps on your reMarkable Paper Pro. The tablet has to be in developer mode first. Is it?",
+  "note": "",
+  "actions": [
+   {
+    "key": "close",
+    "label": "Close",
+    "kind": ""
+   }
+  ],
+  "wait": false,
+  "choices": [
+   {
+    "title": "Developer mode is on",
+    "words": "Connect the tablet and go on.",
+    "action": {
+     "key": "on",
+     "label": "Developer mode is on",
+     "kind": "primary"
+    },
+    "big": false,
+    "warn": false
+   },
+   {
+    "title": "It is new or I am not sure",
+    "words": "We will go through it together, starting with keeping your documents safe.",
+    "action": {
+     "key": "unsure",
+     "label": "It is new or I am not sure",
+     "kind": "primary"
+    },
+    "big": false,
+    "warn": false
+   }
+  ]
+ },
+ "wifisilent": {
+  "serial": 0,
+  "page": 0,
+  "screen": "verdict",
+  "title": "The tablet did not answer over Wi-Fi",
+  "lead": "Access may be on, yet this computer did not reach the tablet there. Check that both are on the same network. You can go on with the cable meanwhile.",
+  "note": "",
+  "actions": [
+   {
+    "key": "again",
+    "label": "Try again",
+    "kind": ""
+   },
+   {
+    "key": "on",
+    "label": "Go on with the cable",
+    "kind": "primary"
+   }
+  ],
+  "wait": false,
+  "verdict": {
+   "good": false,
+   "log": ""
+  }
+ },
+ "wifiworks": {
+  "serial": 0,
+  "page": 0,
+  "screen": "plain",
+  "title": "Wi-Fi works",
+  "lead": "The tablet answered there. From the next visit on, the cable is not needed.",
+  "note": "",
+  "actions": [
+   {
+    "key": "on",
+    "label": "Go on",
+    "kind": "primary"
+   }
+  ],
+  "wait": false,
+  "boxes": [
+   {
+    "title": "It is at",
+    "words": "",
+    "lines": [
+     "192.168.1.50"
+    ],
+    "big": true,
+    "warn": false
+   }
+  ]
+ },
+ "wrongdevice": {
+  "serial": 0,
+  "page": 0,
+  "screen": "verdict",
+  "title": "This is not a reMarkable Paper Pro",
+  "lead": "The device on the cable calls itself \"reMarkable 2.0\". InkFoundry works only with the Paper Pro. Nothing on it was changed.",
+  "note": "",
+  "actions": [
+   {
+    "key": "close",
+    "label": "Close",
+    "kind": ""
+   },
+   {
+    "key": "again",
+    "label": "Look again",
+    "kind": "primary"
+   }
+  ],
+  "wait": false,
+  "verdict": {
+   "good": false,
+   "log": ""
+  }
+ },
+ "wrongpassword": {
+  "serial": 0,
+  "page": 0,
+  "screen": "password",
+  "title": "Type the tablet's password",
+  "lead": "You need it only this once.",
+  "note": "The password is never saved",
+  "actions": [
+   {
+    "key": "back",
+    "label": "Back",
+    "kind": ""
+   }
+  ],
+  "wait": false,
+  "steps": [
+   "On the tablet, open *Settings*, then *General*, *Help*, *About*.",
+   "Tap *Copyrights and Licenses*.",
+   "Find the password under *General Information*. Capitals matter."
+  ],
+  "drawing": "password",
+  "field": {
+   "label": "Password",
+   "value": "",
+   "secret": true,
+   "send": {
+    "key": "send",
+    "label": "Connect",
+    "kind": "primary"
+   },
+   "hint": "InkFoundry then gives this computer a key of its own, so the tablet will not ask again.",
+   "problem": "The tablet did not accept that password. Check capitals and look-alikes such as O and 0, then try again."
+  }
+ }
+}

@@ -68,3 +68,12 @@ func TestTheNeighbours(t *testing.T) {
 		t.Errorf("the neighbours run from %s to %s", first, last)
 	}
 }
+
+func TestTheCablesNetwork(t *testing.T) {
+	t.Parallel()
+	for own, want := range map[string]bool{"10.11.99.2/27": true, "192.168.1.7/24": false, "10.0.0.5/8": false} {
+		if got := HoldsCable(netip.MustParsePrefix(own)); got != want {
+			t.Errorf("%s: got %v, want %v", own, got, want)
+		}
+	}
+}

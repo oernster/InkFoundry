@@ -5,6 +5,8 @@ import (
 	"errors"
 	"fmt"
 	"strings"
+	"unicode"
+	"unicode/utf8"
 )
 
 // Verdict is how an operation ended, in the user's words (FR-111). Every operation
@@ -26,8 +28,8 @@ type Result struct {
 	Words string
 }
 
-// words says an error to the user; an empty one for none.
-func words(err error) string {
+// Words says an error to the user.
+func Words(err error) string {
 	switch {
 	case err == nil:
 		return "done"
@@ -78,7 +80,7 @@ func installedVerdict(results []Result) Verdict {
 }
 
 func nothingDoneVerdict(err error) Verdict {
-	v := Verdict{Title: "Nothing was changed", Lead: sentence(words(err)), ShowLog: true}
+	v := Verdict{Title: "Nothing was changed", Lead: sentence(Words(err)), ShowLog: true}
 	if short := (NoRoom{}); errors.As(err, &short) {
 		v.Title = "There is not enough room on the tablet"
 		v.Lead += " Choose fewer apps or make room on the tablet."
@@ -87,7 +89,28 @@ func nothingDoneVerdict(err error) Verdict {
 	return v
 }
 
-func sentence(words string) string { return words + "." }
+// sentence makes one of an error's words, which start small.
+func sentence(words string) string {
+	first, size := utf8.DecodeRuneInString(words)
+	return string(unicode.ToUpper(first)) + words[size:] + "."
+}
+
+// Problem says what stopped a visit where no work was under way.
+func Problem(err error) Verdict {
+	v := Verdict{Title: "That did not work", Lead: sentence(Words(err)), ShowLog: true}
+	untested := Untested{}
+	switch {
+	case errors.As(err, &untested):
+		v.Title, v.ShowLog = "This tablet's software is not covered yet", false
+		v.Lead = fmt.Sprintf("The tablet runs %s. InkFoundry has been tested with %s only, so it changed nothing. "+
+			"Support for other versions arrives here by itself: open InkFoundry again later.",
+			untested.Software, strings.Join(untested.Covered, ", "))
+	case errors.Is(err, ErrLost), errors.Is(err, ErrNoAnswer):
+		v.Title = "The tablet has gone quiet"
+		v.Lead += " Wake it with its power button. If it is on the cable, check both ends."
+	}
+	return v
+}
 
 // stageResults words the stages that were done, then the one that was not.
 func stageResults(done []Stage, failed Stage, err error) []Result {
@@ -96,7 +119,7 @@ func stageResults(done []Stage, failed Stage, err error) []Result {
 		results = append(results, Result{Name: string(s), OK: true})
 	}
 	if err != nil {
-		results = append(results, Result{Name: string(failed), Words: words(err)})
+		results = append(results, Result{Name: string(failed), Words: Words(err)})
 	}
 	return results
 }
@@ -109,7 +132,7 @@ func preparedVerdict(done []Stage, after error) Verdict {
 		Lead: "AppLoad is in the menu at the top left of My files. Now choose your apps.",
 	}
 	if after != nil {
-		v.Lead += " One thing on this computer did not work: " + sentence(words(after))
+		v.Lead += " One thing on this computer did not work: " + Words(after) + "."
 		v.ShowLog = true
 	}
 	return v
@@ -130,7 +153,7 @@ func putBackVerdict(done []Stage, failed Stage, err, back error) Verdict {
 		return v
 	}
 	v.Lead = "InkFoundry could not see that the normal screen is back. Restart the tablet, then connect the cable and try again."
-	v.Results = append(v.Results, Result{Name: string(StageStock), Words: words(back)})
+	v.Results = append(v.Results, Result{Name: string(StageStock), Words: Words(back)})
 	return v
 }
 
@@ -146,7 +169,7 @@ func startedVerdict() Verdict {
 
 func removedVerdict(name string, notes bool, err error) Verdict {
 	if err != nil {
-		return Verdict{Title: name + " was not removed", Lead: sentence(words(err)), ShowLog: true}
+		return Verdict{Title: name + " was not removed", Lead: sentence(Words(err)), ShowLog: true}
 	}
 	v := Verdict{Good: true, Title: name + " was removed", Lead: "Your notes and settings are still on the tablet."}
 	if notes {
@@ -157,7 +180,7 @@ func removedVerdict(name string, notes bool, err error) Verdict {
 
 func putBackAllVerdict(err error) Verdict {
 	if err != nil {
-		return Verdict{Title: "The tablet was not put back completely", Lead: sentence(words(err)) + " You can try again.", ShowLog: true}
+		return Verdict{Title: "The tablet was not put back completely", Lead: sentence(Words(err)) + " You can try again.", ShowLog: true}
 	}
 	return Verdict{
 		Good: true, Title: "The tablet is as it was",
