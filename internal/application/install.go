@@ -62,11 +62,9 @@ func (i Installer) Install(ctx context.Context, l *Link, apps []domain.App, sett
 }
 
 func (i Installer) install(ctx context.Context, l *Link, apps []domain.App, settings Settings, w Window) Verdict {
-	if err := room(ctx, l, apps); err != nil {
-		return nothingDoneVerdict(err)
-	}
-	have, err := ask(ctx, l, func(t Tablet) (map[string]string, error) { return t.Installed(ctx) })
-	if err != nil {
+	have, err := survey(ctx, l, apps)
+	// A Stop as early as this ends as a later one does: below, each app is told as stopped.
+	if err != nil && ctx.Err() == nil {
 		return nothingDoneVerdict(err)
 	}
 	jobs := make([]*job, len(apps))
@@ -99,6 +97,14 @@ func (i Installer) install(ctx context.Context, l *Link, apps []domain.App, sett
 
 func (j *job) fail(err error) {
 	j.result, j.ended = Result{Name: j.app.Name, Words: Words(err)}, true
+}
+
+// survey checks that the apps fit, then reads which versions the tablet has.
+func survey(ctx context.Context, l *Link, apps []domain.App) (map[string]string, error) {
+	if err := room(ctx, l, apps); err != nil {
+		return nil, err
+	}
+	return ask(ctx, l, func(t Tablet) (map[string]string, error) { return t.Installed(ctx) })
 }
 
 // room refuses a choice the tablet has no space for, before anything changes (FR-066).

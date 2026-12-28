@@ -220,6 +220,22 @@ func TestStoppingDuringTheSwap(t *testing.T) {
 	same(t, "the title", v.Title, "2 of 3 apps were not installed")
 }
 
+// TestStopWhileTheTabletIsRead presses Stop before the first download: it ends as a later Stop does.
+func TestStopWhileTheTabletIsRead(t *testing.T) {
+	t.Parallel()
+	for _, method := range []string{"FreeRoom", "Installed"} {
+		w := newWorld()
+		l := w.link(t)
+		ctx, stop := context.WithCancel(t.Context())
+		w.tablet.Before[method] = func() error { stop(); return ctx.Err() }
+		v := w.installer.Install(ctx, l, threeApps(), nil, &user{})
+		same(t, "the title, stopped at "+method, v.Title, "Nothing was installed")
+		same(t, "every app is named", len(v.Results), 3)
+		same(t, "files fetched", len(w.downloads.Fetched), 0)
+		same(t, "changes to the tablet beyond the key", len(w.tablet.Journal()), 1)
+	}
+}
+
 func TestRepair(t *testing.T) {
 	t.Parallel()
 	w := newWorld()
