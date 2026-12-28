@@ -31,6 +31,8 @@ var (
 	ErrNotUp = errors.New("AppLoad did not stay up")
 	// ErrStillOpen is an app the user chose not to close.
 	ErrStillOpen = errors.New("it is open on the tablet")
+	// errNotRemoved is an app that was still to go when the user chose to stop.
+	errNotRemoved = errors.New("stopped before it was removed")
 	// ErrAskAgain is a deletion of notes that was agreed to only once (FR-084).
 	ErrAskAgain = errors.New("deleting the notes needs a second yes")
 	// ErrNotAgreed is a guide step that needs the user's agreement (FR-004).

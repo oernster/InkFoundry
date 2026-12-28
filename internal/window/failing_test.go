@@ -150,7 +150,7 @@ func TestWhatCannotHappen(t *testing.T) {
 	if s.guide(4, false)(t.Context()) == nil {
 		t.Error("the guide past the warning led nowhere")
 	}
-	if s.removing(domain.App{}, application.Removal{Notes: true})(t.Context()) == nil {
+	if s.removing([]domain.App{{}}, application.Removal{Notes: true})(t.Context()) == nil {
 		t.Error("a deletion agreed to once led nowhere")
 	}
 	next := s.guarded(t.Context(), func(context.Context) screen { return s.left("nonsense") })

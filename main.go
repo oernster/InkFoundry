@@ -95,7 +95,7 @@ func newApp(home, logFile string, fault error, log application.Log) *App {
 		Preparer:  application.Preparer{Connector: connector, Downloads: downloads, Work: &application.Work{}, Run: rand.Text},
 		Installer: application.Installer{Downloads: downloads, Log: log},
 		Catalogue: web.Catalogue{Client: client, Address: catalogueAddress},
-		Places:    noPlaces{}, Log: log, LogFile: logFile, Version: version, Fault: fault,
+		Places:    web.NewPlaces(client), Log: log, LogFile: logFile, Version: version, Fault: fault,
 		Idle: func(ctx context.Context) error { return machine.Clock{}.Sleep(ctx, idleTime) },
 		Slow: func(ctx context.Context) error { return machine.Clock{}.Sleep(ctx, slowTime) },
 		Show: app.show, Open: app.browse, Quit: app.quit,

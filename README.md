@@ -45,7 +45,9 @@ Site: [ernster.dev/InkFoundry](https://ernster.dev/InkFoundry/)
   in, after saying what will change.
 - **Installs.** Every file is checked against its published SHA-256. An app is
   swapped into place whole or not at all.
-- **Updates, repairs and removes.** Notes are kept unless you ask twice.
+- **Updates and repairs** each app.
+- **Removes** one app or several at once. Notes are kept unless you ask twice.
+- **Asks where InkBoard is for**, by town or postcode, then writes its settings.
 - **Finds new apps.** Refresh reads the published list again and names what was added.
 
 ## What it does not do
@@ -54,11 +56,11 @@ Site: [ernster.dev/InkFoundry](https://ernster.dev/InkFoundry/)
   AppLoad.** Each of its steps has been tried against a stand-in, with each made
   to fail in turn.
 - It prepares software 3.29 only. On another version it changes nothing and says so.
-- It does not install InkBoard yet, which has to be told a place first.
 - The list of apps is protected by HTTPS and is not signed.
 - It is not signed for Windows, which may therefore warn before the first run.
-- It sends nothing about you. It contacts the list of apps, the places the files
-  are published and your tablet.
+- It sends no name, no account and no usage figures. It contacts the list of apps,
+  the places the files are published and your tablet. For InkBoard it also sends
+  the place you type to a lookup.
 
 ## Run it
 
@@ -118,6 +120,9 @@ Installed on the tablet, from their authors' own releases:
 
 - **xovi** by asivery: LGPL-3.0.
 - **AppLoad** and the **xovi extensions** by asivery: GPL-3.0.
+
+A place for InkBoard is looked up at **Open-Meteo**, **postcodes.io** and
+**Zippopotam.us**.
 
 The way of preparing the tablet follows **remagic** by Maxime (MIT).
 

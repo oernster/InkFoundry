@@ -20,10 +20,12 @@ func TestAPlaceIsWritten(t *testing.T) {
 	w := newWorld()
 	l := w.link(t)
 	same(t, "apps waiting for a place", w.waiting(t, l), 1)
-	places := standin.Places{"Springfield": {{Label: "Springfield, Missouri", Settings: []byte("the place")}}}
+	places := standin.Places{"Springfield": {standin.Place("Springfield, Missouri", "the place", nil)}}
 	found, err := application.FindPlace(t.Context(), places, "Springfield")
 	fails(t, "looking it up", err, nil)
-	v := w.installer.Install(t.Context(), l, []domain.App{board()}, application.Settings{"inkboard": found[0].Settings}, &user{})
+	settings, err := found[0].Settings(t.Context())
+	fails(t, "making its settings", err, nil)
+	v := w.installer.Install(t.Context(), l, []domain.App{board()}, application.Settings{"inkboard": settings}, &user{})
 	same(t, "it worked", v.Good, true)
 	same(t, "the settings", w.tablet.Settings["inkboard"], "the place")
 	same(t, "apps waiting now", w.waiting(t, l), 0)

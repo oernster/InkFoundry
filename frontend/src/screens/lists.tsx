@@ -26,7 +26,7 @@ export function Apps({ scene, calls }: ScreenProps) {
         )}
       </div>
       {!list.choosing && <p className="lead">{scene.lead}</p>}
-      <Preparation list={list} calls={calls} />
+      {list.prepared && <Preparation list={list} calls={calls} />}
       <div className="apps" style={half} {...along}>
         {rows.map((row) => <App key={row.id} row={row} choosing={list.choosing} calls={calls} />)}
       </div>

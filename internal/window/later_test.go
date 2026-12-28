@@ -22,7 +22,7 @@ func TestALaterVisit(t *testing.T) {
 	same(t, "an installed app is ticked", v.row("inkgem").On, true)
 	same(t, "one that is not is clear", v.row("inkboard").On, false)
 	same(t, "one that is newer cannot be ticked", v.row("wildfolio").Fixed, true)
-	v.tick(EveryApp, false).offers("Tablet", "Refresh")
+	v.tick(EveryApp, false).offers("Tablet", "Refresh", "Remove apps…")
 	v.tick(EveryApp, true)
 	same(t, "the newer one stays clear", v.row("wildfolio").On, false)
 	v.tick(EveryApp, false).tick("curiovault", true).more("inkgem").see("InkGem 1.3.0").keep("oneapp").offers("Back", "Remove", "Repair").press("Back")
@@ -213,7 +213,7 @@ func TestWithoutTheInternet(t *testing.T) {
 	v := returning(t)
 	v.session.Catalogue = standin.Catalogue{Err: errBroken}
 	v.tablet.Give("inkgem", "1.3.1")
-	v.begin().see("The list of apps could not be fetched").keep("offline").offers("Tablet", "Try again").more("inkgem").see("inkgem 1.3.1").offers("Back", "Remove")
+	v.begin().see("The list of apps could not be fetched").keep("offline").offers("Tablet", "Remove apps…", "Try again").more("inkgem").see("inkgem 1.3.1").offers("Back", "Remove")
 	v.press("Back").see("The list of apps could not be fetched").more("inkgem").see("inkgem 1.3.1").press("Remove").see("Remove inkgem?").press("Remove inkgem").see("inkgem was removed")
 	v.press("Back to the apps").see("The list of apps could not be fetched").press("Tablet").see("Your tablet").press("Back to the apps").see("The list of apps could not be fetched")
 	same(t, "what is left", len(installed(v)), 0)

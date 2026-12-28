@@ -452,6 +452,16 @@ Verified by: `internal/application/remove_test.go::TestPuttingTheTabletBack`; by
 window shall say so and offer its download page.
 Verified by: `internal/domain/catalogue_test.go::TestANewerInkFoundry`
 
+**FR-087 Remove several apps.** When at least one app is on the tablet, the window
+shall offer a list of those apps alone, each box clear at first; it shall remove
+the ticked ones after a question that names them. Notes follow FR-083 and FR-084.
+Verified by: `internal/window/remove_test.go::TestRemovingSeveral`
+
+**FR-088 One removal does not stop the rest.** If an app is skipped because it is
+open or fails to be removed, then the install service shall go on to the next and
+name both in the verdict. When the user chooses Stop, it shall remove no other.
+Verified by: `internal/application/remove_test.go::TestSeveralGo`
+
 ### 3.8 InkBoard's place
 
 **FR-090 Ask for the place.** When InkBoard is selected and the tablet holds no
@@ -461,8 +471,9 @@ Verified by: `internal/application/place_test.go::TestAPlaceIsWritten`
 
 **FR-091 Several places or none.** If the lookup finds several places, then the
 window shall list them for the user to pick; if it finds none, it shall say so
-and let the user try again.
-Verified by: `internal/application/place_test.go::TestSeveralAndNone`
+and let the user try again. A fault shall be said without the address asked.
+Verified by: `internal/application/place_test.go::TestSeveralAndNone`,
+`internal/infrastructure/web/places_test.go::TestWhatALookupSays`
 
 **FR-092 Without a place.** If the user skips the place, then the install service
 shall leave InkBoard out and name it in the verdict as waiting for one.
@@ -641,10 +652,7 @@ Answered on a Paper Pro with software 3.29.1.0 and AppLoad 0.6.0, 2026-12-28:
 4. SSH, downloads and the key store, then the questions of section 7 on the real
    tablet: done 2026-12-28. The preparation itself has not yet run
    on a tablet.
-5. The window: done 2026-12-28. Two things in it wait for others: the list of apps
-   for step 6 to publish it; the place lookup for the shared module that will hold it.
+5. The window: done 2026-12-28.
 6. Packages for the 16 apps, the catalogue, the site and the first release. Made on
-   2026-12-28: the packages of the 14 released apps, built from their release tags, plus
-   the commands, the documents and the site. InkCacao and InkFudge follow their own
-   first releases. InkBoard is packaged and stays off the list until its place can be
-   looked up (FR-090).
+   2026-12-28: the packages of all 16 apps, built from their release tags, plus the
+   commands, the documents and the site.

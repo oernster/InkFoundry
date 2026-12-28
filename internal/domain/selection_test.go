@@ -83,6 +83,27 @@ func TestANewerAppIsLeft(t *testing.T) {
 	expect(t, "ticking it", chosen(s.None().Tick("ahead", true)))
 }
 
+// TestWhatMayGo is FR-087: every app on the tablet, whatever its version, all clear at first.
+func TestWhatMayGo(t *testing.T) {
+	t.Parallel()
+	s := sample().Leaving()
+	for _, r := range s.Rows() {
+		if r.State == NotInstalled || r.Ticked {
+			t.Errorf("%s is %v with its box %v", r.App.ID, r.State, r.Ticked)
+		}
+	}
+	if len(s.Rows()) == 0 || len(s.Ticked()) != 0 {
+		t.Fatalf("%d may go, %d are ticked", len(s.Rows()), len(s.Ticked()))
+	}
+	if all := s.All(); len(all.Ticked()) != len(s.Rows()) {
+		t.Errorf("%d of %d can be ticked", len(all.Ticked()), len(s.Rows()))
+	}
+	first := s.Rows()[0].App.ID
+	if one := s.Tick(first, true).Ticked(); len(one) != 1 || one[0].ID != first {
+		t.Errorf("ticking %s gave %v", first, one)
+	}
+}
+
 func TestTheTotals(t *testing.T) {
 	t.Parallel()
 	download, room := Totals(sample().All().ToInstall())

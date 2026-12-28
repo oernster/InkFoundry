@@ -188,10 +188,10 @@ type CatalogueSource interface {
 	Fetch(ctx context.Context) (domain.Catalogue, error)
 }
 
-// Place is one answer of a place lookup, with the settings that go with it.
+// Place is one answer of a place lookup. Settings makes the settings for it, which may ask further.
 type Place struct {
 	Label    string
-	Settings []byte
+	Settings func(ctx context.Context) ([]byte, error)
 }
 
 // Places looks up a town or a postcode.

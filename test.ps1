@@ -17,6 +17,9 @@ function Step($name, [scriptblock]$body) {
     if ($LASTEXITCODE -ne 0) { Write-Host "FAIL: $name"; exit 1 }
 }
 
+# The shared module that looks places up is fetched beside this repository when it is missing.
+& (Join-Path $root 'common.ps1') | Out-Null
+
 Push-Location frontend
 try {
     if (-not (Test-Path node_modules)) { Step 'npm install' { npm install } }

@@ -33,7 +33,7 @@ func TestWithoutTheInternet(t *testing.T) {
 	apps, err := application.OnTablet(t.Context(), l)
 	fails(t, "listing the tablet's apps", err, nil)
 	same(t, "apps listed", fmt.Sprint(len(apps), apps[0].Name, apps[1].Version), "2curiovault1.3.1")
-	v, err := w.installer.Remove(t.Context(), l, apps[1], application.Removal{}, &user{})
+	v, err := w.installer.Remove(t.Context(), l, []domain.App{apps[1]}, application.Removal{}, &user{})
 	fails(t, "removing", err, nil)
 	same(t, "removed", v.Good, true)
 	fails(t, "forgetting", w.connect.Forget(t.Context(), l), nil)

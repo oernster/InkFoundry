@@ -53,14 +53,27 @@ func installedWords(had, now string) string {
 // reload is for an AppLoad that was open during the install: it lists a new app only then.
 const reload = " If an app is missing from AppLoad's list, press Reload there."
 
-func installedVerdict(results []Result) Verdict {
-	missed := 0
+// counted starts the verdict on several apps with how many of them did not work.
+func counted(results []Result) (v Verdict, missed int) {
 	for _, r := range results {
 		if !r.OK {
 			missed++
 		}
 	}
-	v := Verdict{Results: results, Good: missed == 0, ShowLog: missed > 0}
+	return Verdict{Results: results, Good: missed == 0, ShowLog: missed > 0}, missed
+}
+
+// partly is the title of work that was done to some of the apps only.
+func partly(missed, all int, done string) string {
+	were := "were"
+	if missed == 1 {
+		were = "was"
+	}
+	return fmt.Sprintf("%d of %d apps %s not %s", missed, all, were, done)
+}
+
+func installedVerdict(results []Result) Verdict {
+	v, missed := counted(results)
 	switch {
 	case missed == 0:
 		v.Title = "Your apps are on the tablet"
@@ -69,11 +82,7 @@ func installedVerdict(results []Result) Verdict {
 		v.Title = "Nothing was installed"
 		v.Lead = "Every app that was on the tablet before is still there."
 	default:
-		were := "were"
-		if missed == 1 {
-			were = "was"
-		}
-		v.Title = fmt.Sprintf("%d of %d apps %s not installed", missed, len(results), were)
+		v.Title = partly(missed, len(results), "installed")
 		v.Lead = "The rest are ready to use. An app that was there before still works." + reload
 	}
 	return v
@@ -167,13 +176,30 @@ func startedVerdict() Verdict {
 	return Verdict{Good: true, Title: "AppLoad is running", Lead: "It is in the menu at the top left of My files."}
 }
 
-func removedVerdict(name string, notes bool, err error) Verdict {
-	if err != nil {
-		return Verdict{Title: name + " was not removed", Lead: sentence(Words(err)), ShowLog: true}
+func removedWords(err error) string {
+	if err == nil {
+		return "removed"
 	}
-	v := Verdict{Good: true, Title: name + " was removed", Lead: "Your notes and settings are still on the tablet."}
+	return Words(err)
+}
+
+func removedVerdict(results []Result, notes bool) Verdict {
+	v, missed := counted(results)
+	v.Lead = "Your notes and settings are still on the tablet."
 	if notes {
-		v.Lead = "Your notes and settings for it were deleted as well."
+		v.Lead = "Your notes and settings for what was removed were deleted as well."
+	}
+	switch {
+	case len(results) == 1 && missed == 1:
+		v.Title, v.Lead = results[0].Name+" was not removed", sentence(results[0].Words)
+	case len(results) == 1:
+		v.Title = results[0].Name + " was removed"
+	case missed == 0:
+		v.Title = fmt.Sprintf("%d apps were removed", len(results))
+	case missed == len(results):
+		v.Title, v.Lead = "Nothing was removed", "All the apps are still on the tablet."
+	default:
+		v.Title = partly(missed, len(results), "removed")
 	}
 	return v
 }

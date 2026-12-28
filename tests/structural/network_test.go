@@ -15,13 +15,13 @@ import (
 // reachers are the folders that may open a connection, each with what it is for.
 var reachers = map[string]string{
 	"internal/infrastructure/tablet":  "the tablet, over SSH",
-	"internal/infrastructure/web":     "the catalogue and the downloads, over HTTPS",
+	"internal/infrastructure/web":     "the catalogue, the downloads and the place lookup, over HTTPS",
 	"internal/infrastructure/machine": "this computer's own addresses, read and never dialled",
 }
 
 // roots are the packages that open connections; names are those below them that only read a form.
 var (
-	roots = []string{"net", "crypto/tls", "golang.org/x/crypto/ssh", "golang.org/x/net"}
+	roots = []string{"net", "crypto/tls", "golang.org/x/crypto/ssh", "golang.org/x/net", "remarkablepro-common/infrastructure"}
 	names = map[string]bool{"net/url": true, "net/netip": true}
 	// keysOnly may use the SSH library for the form of a key.
 	keysOnly = "internal/infrastructure/keystore"

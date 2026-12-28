@@ -22,7 +22,7 @@ func TestEveryEnding(t *testing.T) {
 			return w.install(t, l, &user{}, threeApps()...)
 		},
 		"removing": func(w *world, l *application.Link) application.Verdict {
-			v, err := w.installer.Remove(t.Context(), l, threeApps()[0], application.Removal{}, &user{})
+			v, err := w.installer.Remove(t.Context(), l, []domain.App{threeApps()[0]}, application.Removal{}, &user{})
 			fails(t, "removing", err, nil)
 			return v
 		},

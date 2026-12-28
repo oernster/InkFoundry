@@ -33,6 +33,7 @@ func about() About {
 		Credits: []Credit{
 			{"Installed on your tablet", []string{"xovi by asivery, LGPL-3.0", "AppLoad and the xovi extensions by asivery, GPL-3.0"}},
 			{"With thanks to", []string{"remagic by Maxime, MIT, whose way of preparing the tablet InkFoundry follows"}},
+			{"Places looked up by", []string{"Open-Meteo, postcodes.io and Zippopotam.us"}},
 			{"Built with", []string{"Wails by Lea Anthony, MIT", "Go's crypto and sys libraries, BSD-3-Clause", "React by Meta, MIT"}},
 		},
 		Disclaimer: "Not made or endorsed by reMarkable.",

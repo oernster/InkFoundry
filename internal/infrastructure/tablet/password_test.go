@@ -163,7 +163,7 @@ func TestAWholeVisit(t *testing.T) {
 	if !verdict.Good || w.read(inPlace+"/"+app) != app {
 		t.Fatalf("the install ended in %+v\n%s", verdict, w.log.all())
 	}
-	verdict, err = i.Remove(t.Context(), link, one, application.Removal{}, nobody{t})
+	verdict, err = i.Remove(t.Context(), link, []domain.App{one}, application.Removal{}, nobody{t})
 	if err != nil || !verdict.Good || w.has(inPlace) {
 		t.Errorf("the removal ended in %+v, %v", verdict, err)
 	}

@@ -6,6 +6,7 @@ import (
 
 	"inkfoundry/internal/application"
 	"inkfoundry/internal/domain"
+	"inkfoundry/internal/standin"
 )
 
 // TestAFirstVisit goes from a tablet fresh from developer mode to its apps, over the cable.
@@ -13,8 +14,8 @@ func TestAFirstVisit(t *testing.T) {
 	t.Parallel()
 	v := newVisit(t)
 	v.places["Springfield"] = []application.Place{
-		{Label: "Springfield, Missouri, United States", Settings: []byte("missouri")},
-		{Label: "Springfield, Illinois, United States", Settings: []byte("illinois")},
+		standin.Place("Springfield, Missouri, United States", "", errBroken),
+		standin.Place("Springfield, Illinois, United States", "illinois", nil),
 	}
 	v.begin().see("Welcome").keep("welcome").press("Developer mode is on")
 	v.see("Type the tablet's password").keep("password").enter("Connect", "wrong")
@@ -31,7 +32,9 @@ func TestAFirstVisit(t *testing.T) {
 	same(t, "the total", v.now.Note, "2 apps: 46 MB to download, 62 MB on the tablet")
 	v.press("Install").see("Where is InkBoard for?").keep("place").enter("Look up", "Nowhere")
 	v.see("Looking up the place").see("Where is InkBoard for?").keep("placenotfound").enter("Look up", "Springfield")
-	v.see("Looking up the place").see("Where is InkBoard for?").tick("1", true).keep("placefound").press("Use this place")
+	v.see("Looking up the place").see("Where is InkBoard for?").press("Use this place")
+	v.see("Looking up the place").see("Where is InkBoard for?").says("could not be looked up").tick("1", true)
+	v.enter("Look up", "Springfield").see("Looking up the place").see("Where is InkBoard for?").tick("1", true).keep("placefound").press("Use this place")
 	v.until("the copy", func(s Scene) bool {
 		return s.Progress != nil && strings.HasPrefix(s.Progress.Status, "InkGem: copying")
 	}).keep("installing")
@@ -132,7 +135,7 @@ func TestATabletUpdatedSince(t *testing.T) {
 	v.tablet.Software, v.tablet.Hooked = "3.29.2.0", false
 	v.tablet.Give("inkgem", "1.3.1")
 	v.begin().see("The tablet's software has been updated").says("3.29.1.0", "3.29.2.0").keep("repair").press("Not now")
-	v.see("Choose your apps").offers("Tablet", "Refresh", "Prepare…").press("Prepare…")
+	v.see("Choose your apps").offers("Tablet", "Refresh", "Remove apps…", "Prepare…").press("Prepare…")
 	v.see("The tablet's software has been updated").press("Prepare it again").see("The tablet is ready").press("Choose apps")
 	v.see("Choose your apps").says("Running on this tablet")
 }

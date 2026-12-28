@@ -47,6 +47,15 @@ test('with no list to choose from there are no boxes, yet an app can be opened',
   expect(button('More')).toBeTruthy()
 })
 
+test('the list of what may go has boxes, all of them at once too, with no preparation', async () => {
+  const program = await opened('removelist')
+  expect(screen.getAllByRole('checkbox')).toHaveLength(scenes.removelist.list!.rows!.length)
+  expect(box('WildFolio').disabled).toBe(false)
+  press('Select all')
+  press('Remove 2 apps')
+  expect(program.asked).toEqual(['tick 1 [] true', 'choose 1 remove []'])
+})
+
 test('a place is looked up with what was typed and one of several is chosen', async () => {
   const program = await opened('placefound')
   press('Look up')

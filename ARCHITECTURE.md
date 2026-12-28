@@ -16,7 +16,7 @@ Each is enforced by a test, not by convention.
 |---|---|
 | The domain imports only itself and the standard library; the application adds only the domain. Neither reaches the disk, the network or a random source. | [`TestTheInnerLayers`](tests/structural/structural_test.go) |
 | Neither reads the clock. | [`TestTheInnerLayersReadNoClock`](tests/structural/structural_test.go) |
-| Only the packages `tablet`, `web` and `machine` reach the network. | [`TestWhoMayReachTheNetwork`](tests/structural/network_test.go) |
+| Only the packages `tablet`, `web` and `machine` reach the network; the shared module's place lookup is reached through `web`. | [`TestWhoMayReachTheNetwork`](tests/structural/network_test.go) |
 | Nothing listens on a port; no connection accepts just any host or certificate. | [`TestNothingListensNorTrustsAnyone`](tests/structural/network_test.go) |
 | The page reaches nothing outside the program and calls it through one file. | [`TestThePageReachesNothing`, `TestThePageCallsThroughOneFile`](tests/structural/page_test.go) |
 | What the program sends the page and what the page expects are the same. | [`TestBothSidesOfTheWireAgree`, `TestThePageCallsWhatIsThere`](tests/structural/wire_test.go) |

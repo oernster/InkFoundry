@@ -221,6 +221,11 @@
     "kind": ""
    },
    {
+    "key": "removal",
+    "label": "Remove apps…",
+    "kind": ""
+   },
+   {
     "key": "install",
     "label": "Install",
     "kind": "primary"
@@ -991,6 +996,11 @@
     "kind": ""
    },
    {
+    "key": "removal",
+    "label": "Remove apps…",
+    "kind": ""
+   },
+   {
     "key": "again",
     "label": "Try again",
     "kind": "primary"
@@ -1636,7 +1646,114 @@
   "wait": false,
   "verdict": {
    "good": true,
+   "results": [
+    {
+     "name": "InkGem",
+     "words": "removed",
+     "ok": true
+    }
+   ],
    "log": ""
+  }
+ },
+ "removedseveral": {
+  "serial": 0,
+  "page": 0,
+  "screen": "verdict",
+  "title": "2 apps were removed",
+  "lead": "Your notes and settings are still on the tablet.",
+  "note": "",
+  "actions": [
+   {
+    "key": "close",
+    "label": "Close",
+    "kind": ""
+   },
+   {
+    "key": "apps",
+    "label": "Back to the apps",
+    "kind": "primary"
+   }
+  ],
+  "wait": false,
+  "verdict": {
+   "good": true,
+   "results": [
+    {
+     "name": "InkGem",
+     "words": "removed",
+     "ok": true
+    },
+    {
+     "name": "WildFolio",
+     "words": "removed",
+     "ok": true
+    }
+   ],
+   "log": ""
+  }
+ },
+ "removelist": {
+  "serial": 0,
+  "page": 0,
+  "screen": "apps",
+  "title": "Remove which apps?",
+  "lead": "Your notes stay unless you ask otherwise.",
+  "note": "2 apps ticked",
+  "actions": [
+   {
+    "key": "back",
+    "label": "Back",
+    "kind": ""
+   },
+   {
+    "key": "remove",
+    "label": "Remove 2 apps",
+    "kind": "danger"
+   }
+  ],
+  "wait": false,
+  "list": {
+   "rows": [
+    {
+     "id": "curiovault",
+     "name": "CurioVault",
+     "line": "An illustrated encyclopaedia",
+     "icon": "data:image/png;base64,iVBORw0=",
+     "state": [
+      "1.1.0"
+     ],
+     "new": false,
+     "on": false,
+     "fixed": false
+    },
+    {
+     "id": "inkgem",
+     "name": "InkGem",
+     "line": "A cabinet of gemstones",
+     "icon": "data:image/png;base64,iVBORw0=",
+     "state": [
+      "1.3.1"
+     ],
+     "new": false,
+     "on": true,
+     "fixed": false
+    },
+    {
+     "id": "wildfolio",
+     "name": "WildFolio",
+     "line": "A nature field guide",
+     "icon": "data:image/png;base64,iVBORw0=",
+     "state": [
+      "9.0.0"
+     ],
+     "new": false,
+     "on": true,
+     "fixed": false
+    }
+   ],
+   "choosing": true,
+   "prepared": ""
   }
  },
  "removenotes": {
@@ -1672,6 +1789,41 @@
     "warn": true
    }
   ]
+ },
+ "removeseveral": {
+  "serial": 0,
+  "page": 0,
+  "screen": "plain",
+  "title": "Remove 2 apps?",
+  "lead": "These apps go. Your notes and settings stay on the tablet, so they are there if you install them again.",
+  "note": "",
+  "actions": [
+   {
+    "key": "cancel",
+    "label": "Cancel",
+    "kind": ""
+   },
+   {
+    "key": "remove",
+    "label": "Remove 2 apps",
+    "kind": "danger"
+   }
+  ],
+  "wait": false,
+  "boxes": [
+   {
+    "title": "",
+    "words": "InkGem and WildFolio",
+    "big": false,
+    "warn": false
+   }
+  ],
+  "tick": {
+   "name": "notes",
+   "label": "Delete my notes and settings for 2 apps as well",
+   "on": false,
+   "warning": ""
+  }
  },
  "repair": {
   "serial": 0,

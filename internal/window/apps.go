@@ -3,6 +3,7 @@ package window
 import (
 	"context"
 	"fmt"
+	"slices"
 
 	"inkfoundry/internal/application"
 	"inkfoundry/internal/domain"
@@ -41,12 +42,15 @@ func (s *Session) choose(selection domain.Selection, facts application.Facts, ne
 	return func(ctx context.Context) screen {
 		// The boxes as they stand when it is come back to.
 		here := func(context.Context) screen { return s.choose(selection, facts, news) }
-		title := chooseTitle(selection)
+		title, onTablet := chooseTitle(selection), selection.Leaving()
 		ways := []way{{action("tablet", "Tablet"), s.tablet}, {action("refresh", "Refresh"), s.refresh}}
 		scene := func() Scene {
 			shown := Scene{
 				Screen: screenApps, Title: title, Lead: news, Note: totalsNote(selection),
 				Actions: []Action{ways[0].Action, ways[1].Action},
+			}
+			if len(onTablet.Rows()) > 0 {
+				shown.Actions = append(shown.Actions, removeApps())
 			}
 			if len(selection.ToInstall()) > 0 {
 				shown.Actions = append(shown.Actions, goAhead("install", "Install"))
@@ -65,19 +69,27 @@ func (s *Session) choose(selection domain.Selection, facts application.Facts, ne
 		}
 		// Which apps are installed is read when the button is pressed, not when the page was made.
 		install := func(ctx context.Context) screen { return s.install(selection.ToInstall(), application.Settings{}) }
-		ways = append(ways, way{action("install", ""), install}, way{action("ready", ""), s.readied(facts, s.apps)})
+		ways = append(ways, way{action("install", ""), install}, way{action("ready", ""), s.readied(facts, s.apps)},
+			way{removeApps(), s.leaving(onTablet, here)})
 		return s.follow(ctx, scene(), func(name string, on bool) Scene {
-			switch {
-			case name != EveryApp:
-				selection = selection.Tick(name, on)
-			case on:
-				selection = selection.All()
-			default:
-				selection = selection.None()
-			}
+			selection = ticking(selection, name, on)
 			return scene()
 		}, ways...)
 	}
+}
+
+// removeApps is the button to the list of what may go, there when the tablet holds an app.
+func removeApps() Action { return action("removal", "Remove apps…") }
+
+// ticking is a selection after a box was pressed, which may be the one for all.
+func ticking(selection domain.Selection, name string, on bool) domain.Selection {
+	switch {
+	case name != EveryApp:
+		return selection.Tick(name, on)
+	case on:
+		return selection.All()
+	}
+	return selection.None()
 }
 
 func chooseTitle(selection domain.Selection) string {
@@ -194,13 +206,19 @@ func (s *Session) held(held []domain.App, facts application.Facts, again screen)
 		ways := []way{{action("tablet", "Tablet"), s.tablet}, {goAhead("again", "Try again"), again}}
 		scene.Actions = []Action{ways[0].Action, ways[1].Action}
 		ways = append(ways, way{action("ready", ""), s.readied(facts, s.apps)})
+		versions := map[string]string{}
 		for _, app := range held {
+			versions[app.ID] = app.Version
 			// Without the catalogue nothing can be put back, so it stands as one that is newer.
 			r := domain.Row{App: app, Have: app.Version, State: domain.NewerOnTablet}
 			row := appRow(r)
 			row.State = []string{app.Version}
 			scene.List.Rows = append(scene.List.Rows, row)
 			ways = append(ways, way{*row.More, s.oneApp(r, here)})
+		}
+		if len(held) > 0 {
+			ways = append(ways, way{removeApps(), s.leaving(domain.Select(held, versions).Leaving(), here)})
+			scene.Actions = slices.Insert(scene.Actions, 1, removeApps())
 		}
 		return s.follow(ctx, scene, nil, ways...)
 	}
@@ -213,7 +231,7 @@ func (s *Session) oneApp(r domain.Row, back screen) screen {
 		if r.App.Line != "" {
 			scene.Lead = r.App.Line + "."
 		}
-		ways := []way{{action("back", "Back"), back}, {risky("remove", "Remove"), s.remove(r, back)}}
+		ways := []way{{action("back", "Back"), back}, {risky("remove", "Remove"), s.remove([]domain.App{r.App}, s.oneApp(r, back), back)}}
 		words := []string{"*Remove* takes the app off the tablet. It asks first."}
 		if r.State != domain.NewerOnTablet {
 			if r.State == domain.UpdateReady {
@@ -224,52 +242,5 @@ func (s *Session) oneApp(r domain.Row, back screen) screen {
 		}
 		scene.Boxes = []Box{{Lines: words}}
 		return s.offer(ctx, scene, ways...)
-	}
-}
-
-// remove asks before an app goes (FR-083).
-func (s *Session) remove(r domain.Row, back screen) screen {
-	return func(ctx context.Context) screen {
-		notes := false
-		scene := func() Scene {
-			return Scene{
-				Screen: screenPlain, Title: "Remove " + r.App.Name + "?",
-				Lead:    "The app goes. Your notes and settings stay on the tablet, so they are there if you install it again.",
-				Tick:    &Tick{Name: "notes", On: notes, Label: "Delete my notes and settings for " + r.App.Name + " as well"},
-				Actions: []Action{action("cancel", "Cancel"), risky("remove", "Remove "+r.App.Name)},
-			}
-		}
-		yes := func(context.Context) screen {
-			if notes {
-				return s.removeNotes(r, back)
-			}
-			return s.removing(r.App, application.Removal{})
-		}
-		return s.follow(ctx, scene(), func(_ string, on bool) Scene { notes = on; return scene() },
-			way{action("cancel", ""), s.oneApp(r, back)}, way{action("remove", ""), yes})
-	}
-}
-
-// removeNotes is the second question, which names what is lost (FR-084).
-func (s *Session) removeNotes(r domain.Row, back screen) screen {
-	return func(ctx context.Context) screen {
-		return s.offer(ctx, Scene{
-			Screen: screenPlain, Title: "Delete your " + r.App.Name + " notes?",
-			Boxes: []Box{{Warn: true, Words: "This deletes your handwritten notes, your bookmarks, your settings and " +
-				"everything else you have kept in " + r.App.Name + ". *It cannot be undone.*"}},
-		}, way{action("cancel", "Cancel"), back},
-			way{risky("delete", "Delete them"), s.removing(r.App, application.Removal{Notes: true, NotesAgain: true})},
-			way{goAhead("keep", "Keep my notes"), s.removing(r.App, application.Removal{})})
-	}
-}
-
-func (s *Session) removing(app domain.App, agreed application.Removal) screen {
-	return func(ctx context.Context) screen {
-		s.work(Scene{Title: "Removing " + app.Name, Progress: &Progress{Status: "Taking it off the tablet"}}, nil)
-		verdict, err := s.Installer.Remove(ctx, s.link, app, agreed, &watcher{session: s, ctx: ctx})
-		if err != nil {
-			return s.trouble(err, s.apps)
-		}
-		return s.ended(ctx, verdict, s.quit(), way{goAhead("apps", "Back to the apps"), s.apps})
 	}
 }

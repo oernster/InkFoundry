@@ -259,3 +259,8 @@ type Places map[string][]application.Place
 func (p Places) Find(_ context.Context, typed string) ([]application.Place, error) {
 	return p[typed], nil
 }
+
+// Place is one that is found, with its settings or the reason there are none.
+func Place(label, settings string, err error) application.Place {
+	return application.Place{Label: label, Settings: func(context.Context) ([]byte, error) { return []byte(settings), err }}
+}

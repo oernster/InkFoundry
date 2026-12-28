@@ -12,7 +12,7 @@ apps and cut a release. Every command is PowerShell, run from the repository roo
 | Wails CLI v2 | the program | `go install github.com/wailsapp/wails/v2/cmd/wails@v2.17.2` |
 | WebView2 runtime | running it | ships with Windows 11 |
 | Git for Windows | the tablet tests, which use its shell | [git-scm.com](https://git-scm.com/) |
-| `reMarkablePro-common` in the folder beside this one | the test that compares the autostart, skipped without it | [its repository](https://github.com/oernster/reMarkablePro-common) |
+| `reMarkablePro-common` in the folder beside this one | everything: the place lookup is its code | `test.ps1` fetches it when it is missing; pull it yourself after that |
 | Python 3 with Pillow | making the icon again only | [python.org](https://www.python.org/downloads/) |
 
 staticcheck is not installed: `test.ps1` runs it through `go run`. The code imports no

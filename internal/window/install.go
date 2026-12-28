@@ -64,8 +64,7 @@ func (s *Session) place(app domain.App, settings application.Settings, typed str
 		})
 		switch key {
 		case "use":
-			settings[app.ID] = found[chosen].Settings
-			return then
+			return s.useplace(app, settings, words, found, chosen, then)
 		case "skip":
 			return then
 		case "look":
@@ -77,18 +76,37 @@ func (s *Session) place(app domain.App, settings application.Settings, typed str
 
 func (s *Session) lookUp(app domain.App, settings application.Settings, typed string, then screen) screen {
 	return func(ctx context.Context) screen {
-		s.working("Looking up the place", "Asking the place lookup")
+		s.lookingUp()
 		found, err := application.FindPlace(ctx, s.Places, typed)
-		problem := ""
-		switch {
-		case errors.Is(err, application.ErrNoPlace):
-			problem = "No place of that name was found. Check the spelling or try the nearest town."
-		case err != nil:
-			s.Log.Line("a place lookup failed")
-			problem = "The place could not be looked up: " + application.Words(err) + "."
-		}
-		return s.place(app, settings, typed, found, problem, then)
+		return s.place(app, settings, typed, found, s.placeless(err), then)
 	}
+}
+
+// useplace makes the settings of the place that was picked.
+func (s *Session) useplace(app domain.App, settings application.Settings, typed string, found []application.Place, chosen int, then screen) screen {
+	return func(ctx context.Context) screen {
+		s.lookingUp()
+		made, err := found[chosen].Settings(ctx)
+		if err != nil {
+			return s.place(app, settings, typed, found, s.placeless(err), then)
+		}
+		settings[app.ID] = made
+		return then
+	}
+}
+
+func (s *Session) lookingUp() { s.working("Looking up the place", "Asking the place lookup") }
+
+// placeless says why a lookup gave nothing. The log is not told the place.
+func (s *Session) placeless(err error) string {
+	switch {
+	case err == nil:
+		return ""
+	case errors.Is(err, application.ErrNoPlace):
+		return "No place of that name was found. Check the spelling or try the nearest town."
+	}
+	s.Log.Line("a place lookup failed")
+	return "The place could not be looked up: " + application.Words(err) + "."
 }
 
 func (s *Session) installing(apps []domain.App, settings application.Settings) screen {
@@ -99,12 +117,7 @@ func (s *Session) installing(apps []domain.App, settings application.Settings) s
 		w.show("")
 		verdict := s.Installer.Install(going, s.link, apps, settings, w)
 		back := way{goAhead("apps", "Back to the apps"), s.apps}
-		var rest []domain.App
-		for i, r := range verdict.Results {
-			if !r.OK {
-				rest = append(rest, apps[i])
-			}
-		}
+		rest := missed(apps, verdict)
 		if len(rest) == 0 {
 			return s.ended(ctx, verdict, s.quit(), back)
 		}
@@ -113,15 +126,25 @@ func (s *Session) installing(apps []domain.App, settings application.Settings) s
 	}
 }
 
-// watcher is what an install or a removal says and asks through the window.
+// missed are the apps that a verdict, which has a line for each, says did not work.
+func missed(apps []domain.App, verdict application.Verdict) []domain.App {
+	var rest []domain.App
+	for i, r := range verdict.Results {
+		if !r.OK {
+			rest = append(rest, apps[i])
+		}
+	}
+	return rest
+}
+
+// watcher is what an install says and asks through the window.
 type watcher struct {
 	session *Session
 	ctx     context.Context
-	// apps are those being installed; none in a removal, which cannot be skipped.
-	apps []domain.App
-	stop context.CancelFunc
-	far  map[string]far
-	said string
+	apps    []domain.App
+	stop    context.CancelFunc
+	far     map[string]far
+	said    string
 }
 
 // far is how much of an app was fetched, then copied, in hundredths.
@@ -129,15 +152,11 @@ type far struct{ fetched, copied int }
 
 // show turns to the work, afresh or after a question.
 func (w *watcher) show(at string) {
-	title := "Installing " + count(len(w.apps), "app")
-	if len(w.apps) == 1 {
-		title = "Installing " + w.apps[0].Name
-	}
 	status := w.said
 	if status == "" {
 		status = "Reading the tablet"
 	}
-	w.session.work(Scene{Title: title, Progress: w.progress(at, status), Actions: []Action{action("stop", "Stop")}},
+	w.session.work(Scene{Title: "Installing " + named(w.apps), Progress: w.progress(at, status), Actions: []Action{action("stop", "Stop")}},
 		map[string]func(){"stop": func() {
 			w.session.amend(func(now *Scene) {
 				now.Actions, now.Note = []Action{}, "Stopping once the app in hand is finished or undone"
@@ -184,24 +203,27 @@ func (w *watcher) Progress(p application.Progress) {
 	w.session.amend(func(now *Scene) { now.Progress = w.progress(p.App.ID, status) })
 }
 
-// AppIsOpen asks the user to close an app (FR-071). A page nobody answers stops the work.
+// AppIsOpen asks the user to close an app, then turns back to the work.
 func (w *watcher) AppIsOpen(app domain.App) application.Choice {
+	choice := w.session.askToClose(w.ctx, app, len(w.apps) > 1)
+	w.show(app.ID)
+	return choice
+}
+
+// askToClose asks for an app that is open to be closed (FR-071). It can be skipped when it is one of
+// several. A page nobody answers stops the work.
+func (s *Session) askToClose(ctx context.Context, app domain.App, several bool) application.Choice {
 	scene := Scene{
 		Screen: screenGuide, Title: app.Name + " is open on the tablet", Drawing: "openapp",
 		Lead:    "An open app cannot be replaced or removed. Close it on the tablet, so nothing you are writing is lost:",
 		Steps:   []string{"Tap the three bars at the bottom right.", "Tap *Close " + app.Name + "*."},
 		Actions: []Action{action("stop", "Stop")},
 	}
-	if len(w.apps) > 1 {
+	if several {
 		scene.Actions = append(scene.Actions, action("skip", "Skip "+app.Name))
 	}
 	scene.Actions = append(scene.Actions, goAhead("closed", "I have closed it"))
-	key, _ := w.session.ask(w.ctx, scene, nil)
-	if len(w.apps) > 0 {
-		w.show(app.ID)
-	} else {
-		w.session.working("Removing "+app.Name, "Taking it off the tablet")
-	}
+	key, _ := s.ask(ctx, scene, nil)
 	switch key {
 	case "closed":
 		return application.ChoiceClosed

@@ -40,7 +40,11 @@ type Row struct {
 
 // Selection is the list of apps with its boxes. It is never changed: each
 // choice gives a new one.
-type Selection struct{ rows []Row }
+type Selection struct {
+	rows []Row
+	// leaving is true of a list of apps to remove, where one that is newer may go as well.
+	leaving bool
+}
 
 // Select lists the catalogue's apps against what the tablet holds, id to
 // version. The boxes start from the tablet: installed apps are ticked, all
@@ -52,7 +56,7 @@ func Select(apps []App, installed map[string]string) Selection {
 		state := StateOf(have, present, a.Version)
 		rows[i] = Row{App: a, Have: have, State: state, Ticked: state == UpToDate || state == UpdateReady}
 	}
-	return Selection{rows}
+	return Selection{rows: rows}
 }
 
 // Rows are the lines of the list.
@@ -75,14 +79,32 @@ func (s Selection) All() Selection { return s.with(func(Row) bool { return true 
 // None clears every box.
 func (s Selection) None() Selection { return s.with(func(Row) bool { return false }) }
 
+// Leaving lists the apps on the tablet, all boxes clear, to tick those that shall go
+// (FR-087).
+func (s Selection) Leaving() Selection {
+	held := slices.DeleteFunc(s.Rows(), func(r Row) bool { return r.State == NotInstalled })
+	return Selection{rows: held, leaving: true}.None()
+}
+
 // with gives each row the box that ticked says. The box of an app that is newer
-// on the tablet stays clear.
+// on the tablet stays clear, unless it is to be removed.
 func (s Selection) with(ticked func(Row) bool) Selection {
 	rows := s.Rows()
 	for i, r := range rows {
-		rows[i].Ticked = r.State != NewerOnTablet && ticked(r)
+		rows[i].Ticked = (s.leaving || r.State != NewerOnTablet) && ticked(r)
 	}
-	return Selection{rows}
+	return Selection{rows: rows, leaving: s.leaving}
+}
+
+// Ticked are the apps whose boxes are ticked.
+func (s Selection) Ticked() []App {
+	var apps []App
+	for _, r := range s.rows {
+		if r.Ticked {
+			apps = append(apps, r.App)
+		}
+	}
+	return apps
 }
 
 // ToInstall are the ticked apps the tablet does not hold in their published

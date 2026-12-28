@@ -94,11 +94,3 @@ func (a *App) About() About { return about() }
 
 // Donate opens the donation page.
 func (a *App) Donate() error { return a.browse(donateAddress) }
-
-// noPlaces stands where the place lookup goes. InkBoard has that lookup today; it is moving to the
-// module both programs can use. Until then an app that needs a place is left out and says so.
-type noPlaces struct{}
-
-func (noPlaces) Find(context.Context, string) ([]application.Place, error) {
-	return nil, errors.New("this InkFoundry cannot look up places yet")
-}
