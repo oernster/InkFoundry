@@ -19,6 +19,12 @@ func TestALaterVisit(t *testing.T) {
 	v.tablet.Give("inkquirer", "1.1.2")
 	v.tablet.Give("wildfolio", "9.0.0")
 	v.begin().see("2 updates are ready").keep("appsreturn").says("1.3.0 → 1.3.1", "up to date", "newer than published")
+	for id, state := range map[string]string{
+		"inkboard": "11 MB", "inkgem": "1.3.0 → 1.3.1, 51 MB", "inkquirer": "1.1.2 · 12 MB, up to date",
+		"wildfolio": "9.0.0, newer than published",
+	} {
+		same(t, "what the row says of "+id, strings.Join(v.row(id).State, ", "), state)
+	}
 	same(t, "an app with an update is ticked", v.row("inkgem").On, true)
 	same(t, "any other is clear", v.row("inkboard").On || v.row("inkquirer").On || v.row("wildfolio").On, false)
 	v.offers("Tablet", "Refresh", "Remove 2 apps", "Install").tick(EveryApp, false).says("Tick an app to install or remove it").offers("Tablet", "Refresh")

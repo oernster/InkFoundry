@@ -349,9 +349,11 @@ Verified by: `internal/application/prepare_test.go::TestStartingAppLoad`
 ### 3.6 Choosing and installing apps
 
 **FR-060 A check box for each app.** The Apps screen shall show each app of the
-catalogue with a check box, its icon, name, one line about it, its size and its
-state: not installed, up to date or update ready.
-Verified by: `frontend/src/screens/Apps.test.tsx`
+catalogue with a check box, its icon, name, one line about it, the room it takes on
+the tablet and its state: not installed, up to date or update ready. An app newer
+than the catalogue's has no size, since the catalogue does not know it.
+Verified by: `internal/window/later_test.go::TestALaterVisit`,
+`frontend/src/screens/Apps.test.tsx`
 
 **FR-061 The tablet preparation row.** The Apps screen shall show "Tablet
 preparation" as its first row, ticked and greyed, with the words "Needed by
