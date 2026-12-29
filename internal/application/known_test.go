@@ -21,8 +21,8 @@ func TestTheIdentityIsRecorded(t *testing.T) {
 func TestAResetTablet(t *testing.T) {
 	t.Parallel()
 	w := newWorld()
-	watch := func() application.CableNews {
-		news, err := w.connect.WatchCable(t.Context(), func(application.CableNews) {})
+	watch := func() application.News {
+		news, err := w.connect.WatchCable(t.Context(), func(application.News) {})
 		fails(t, "watching", err, nil)
 		return news
 	}
@@ -33,7 +33,7 @@ func TestAResetTablet(t *testing.T) {
 	reset.Identity = "SHA256:fresh"
 	w.net.Put(domain.CableAddress, reset)
 	same(t, "a reset tablet is unrecorded news", watch().Unrecorded, true)
-	_, err := w.connect.OpenWithPassword(t.Context(), reset.Identity, password)
+	_, err := w.connect.OpenWithPassword(t.Context(), domain.CableAddress, reset.Identity, password)
 	fails(t, "connecting it as a new one", err, nil)
 	same(t, "tablets recorded", len(w.known.All), 2)
 }

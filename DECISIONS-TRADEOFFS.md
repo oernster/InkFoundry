@@ -57,13 +57,15 @@ version.
 
 ## Reaching the tablet
 
-**The first meeting is over the cable.** The password then never crosses a network; the tablet's identity is
-recorded, so a stranger at its address is refused. Nobody can begin without the cable.
+**The first meeting is over the cable, else over Wi-Fi where access is on already.** The cable needs nothing typed
+and the password crosses no network, so it is looked for first. Over Wi-Fi the user reads the address off the tablet;
+only an address of a private network is taken. The password goes there encrypted, yet the first time nothing but
+that address says that it is the tablet. After either, its identity is recorded and a stranger there is refused.
 
 **The password once, then a key.** The password is held in memory only. The key is the computer's own, sealed for
 the user's account, so another account or computer has to be introduced to the tablet afresh.
 
-**The tablet is looked for, never typed in.** When its address has changed, InkFoundry asks the addresses of the
+**A known tablet is looked for, never typed in.** When its address has changed, InkFoundry asks the addresses of the
 computer's own networks which of them it is. A network owner may see those questions; a very large network is
 searched only in part.
 

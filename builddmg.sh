@@ -4,7 +4,7 @@
 #
 #   ./builddmg.sh
 #
-# Output: build/bin/InkFoundry.dmg
+# Output: InkFoundry.dmg, in the folder of this script
 #
 # It builds the page and the app, signs the app, has Apple check it (notarization), makes the
 # image, then signs the image and has it checked too. The tests are the business of build.ps1,
@@ -30,7 +30,7 @@ PLATFORM="darwin/arm64"
 MINIMUM_MACOS="12.0" # the oldest that the Go in go.mod supports
 NETWORK_REASON="InkFoundry connects to your reMarkable over its cable or your Wi-Fi."
 APP="build/bin/${NAME}.app"
-DMG="build/bin/${NAME}.dmg"
+DMG="${NAME}.dmg"
 VOLUME_ICON="${APP}/Contents/Resources/iconfile.icns"
 PROFILE="${APPLE_KEYCHAIN_PROFILE:-${NAME}}"
 THIS_MAC_ALONE="-" # codesign's name for a signature without an identity

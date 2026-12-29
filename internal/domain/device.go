@@ -33,6 +33,16 @@ func ReadAddress(printed string) (string, bool) {
 	return "", false
 }
 
+// HomeAddress reads a tablet's address as somebody typed it; false for anything but an IPv4 address
+// of a private network. The password is sent there, so it must never leave for the internet.
+func HomeAddress(typed string) (string, bool) {
+	address, err := netip.ParseAddr(strings.TrimSpace(typed))
+	if err != nil || !address.Is4() || !address.IsPrivate() {
+		return "", false
+	}
+	return address.String(), true
+}
+
 // widest is the largest network searched: 254 addresses, so that a company's
 // network of thousands is never swept (FR-034).
 const widest = 24

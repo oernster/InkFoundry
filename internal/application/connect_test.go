@@ -22,7 +22,7 @@ func TestTheCableIsLookedFor(t *testing.T) {
 		}
 	}
 	told := 0
-	news, err := w.connect.WatchCable(t.Context(), func(application.CableNews) { told++ })
+	news, err := w.connect.WatchCable(t.Context(), func(application.News) { told++ })
 	fails(t, "watching", err, nil)
 	same(t, "the identity found", news.Identity, w.tablet.Identity)
 	same(t, "looks told to the window", told, 4)
@@ -34,7 +34,7 @@ func TestWhatToCheck(t *testing.T) {
 	w.net.Put(domain.CableAddress, nil)
 	began := w.clock.Now()
 	var first time.Duration
-	_, err := w.connect.WatchCable(t.Context(), func(n application.CableNews) {
+	_, err := w.connect.WatchCable(t.Context(), func(n application.News) {
 		if n.Check && first == 0 {
 			first = w.clock.Now().Sub(began)
 			w.net.Put(domain.CableAddress, w.tablet)
@@ -48,20 +48,20 @@ func TestLeavingTheConnectScreen(t *testing.T) {
 	t.Parallel()
 	w := newWorld()
 	w.net.Put(domain.CableAddress, nil)
-	_, err := w.connect.WatchCable(stopped(t), func(application.CableNews) {})
+	_, err := w.connect.WatchCable(stopped(t), func(application.News) {})
 	if err == nil {
 		t.Error("the look went on after it was called off")
 	}
 	w.net.Put(domain.CableAddress, w.tablet)
 	w.known.Fail["Load"] = errBroken
-	_, err = w.connect.WatchCable(t.Context(), func(application.CableNews) {})
+	_, err = w.connect.WatchCable(t.Context(), func(application.News) {})
 	fails(t, "a record that cannot be read", err, errBroken)
 }
 
 func TestAWrongPassword(t *testing.T) {
 	t.Parallel()
 	w := newWorld()
-	_, err := w.connect.OpenWithPassword(t.Context(), w.tablet.Identity, "another")
+	_, err := w.connect.OpenWithPassword(t.Context(), domain.CableAddress, w.tablet.Identity, "another")
 	fails(t, "a wrong password", err, application.ErrRefused)
 	same(t, "changes to the tablet", len(w.tablet.Journal()), 0)
 	w.link(t) // the user tries again
@@ -71,7 +71,7 @@ func TestThePasswordIsNotToldToTheLog(t *testing.T) {
 	t.Parallel()
 	w := newWorld()
 	w.link(t)
-	_, err := w.connect.OpenWithPassword(t.Context(), "another", password)
+	_, err := w.connect.OpenWithPassword(t.Context(), domain.CableAddress, "another", password)
 	if all := strings.Join(w.log.Lines, " ") + err.Error(); strings.Contains(all, password) {
 		t.Errorf("the password was given away in %q", all)
 	}
@@ -81,7 +81,7 @@ func TestAnotherDeviceIsLeftAlone(t *testing.T) {
 	t.Parallel()
 	w := newWorld()
 	w.tablet.Model = "reMarkable 2.0"
-	_, err := w.connect.OpenWithPassword(t.Context(), w.tablet.Identity, password)
+	_, err := w.connect.OpenWithPassword(t.Context(), domain.CableAddress, w.tablet.Identity, password)
 	var wrong application.WrongDevice
 	if !errors.As(err, &wrong) || !strings.Contains(err.Error(), "reMarkable 2.0") {
 		t.Errorf("another device was answered with %v", err)
@@ -96,7 +96,7 @@ func TestOpeningWithTheKey(t *testing.T) {
 	t.Parallel()
 	w := newWorld()
 	open := func() error {
-		l, err := w.connect.OpenCable(t.Context(), w.tablet.Identity)
+		l, err := w.connect.OpenWithKey(t.Context(), domain.CableAddress, w.tablet.Identity)
 		if err == nil {
 			same(t, "the address", l.Address(), domain.CableAddress)
 			l.Close()
@@ -128,7 +128,7 @@ func TestConnectingThatBreaks(t *testing.T) {
 	} {
 		w := newWorld()
 		spoil(w)
-		_, err := w.connect.OpenWithPassword(t.Context(), w.tablet.Identity, password)
+		_, err := w.connect.OpenWithPassword(t.Context(), domain.CableAddress, w.tablet.Identity, password)
 		fails(t, name, err, errBroken)
 		same(t, "connections left open after "+name, w.tablet.Connections(), 0)
 	}

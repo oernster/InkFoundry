@@ -64,13 +64,13 @@ func (s *Session) forget(ctx context.Context) screen {
 	return s.offer(ctx, Scene{
 		Screen: screenPlain, Title: "Forget this computer?",
 		Lead: "Its key is taken off the tablet and this computer no longer knows the tablet. The apps stay on the tablet " +
-			"and go on working. To come back, you need the cable and the password.",
+			"and go on working. To come back, you need the tablet's password.",
 	}, way{action("cancel", "Cancel"), s.tablet}, way{risky("forget", "Forget this computer"), forgetting})
 }
 
 func (s *Session) forgotten(ctx context.Context) screen {
 	return s.ended(ctx, application.Verdict{
-		Good: true, Title: "This computer has forgotten the tablet", Lead: "To come back, connect the cable and type the password again.",
+		Good: true, Title: "This computer has forgotten the tablet", Lead: "To come back, connect it and type the password again.",
 	}, s.quit(), way{goAhead("again", "Begin again"), s.opening})
 }
 
@@ -85,7 +85,7 @@ func (s *Session) forgetHere(context.Context) screen {
 		identities = append(identities, k.Identity)
 	}
 	return s.offerForgetHere(identities, "Forget "+count(len(identities), "tablet")+" on this computer?",
-		"The tablet cannot be reached, so it goes on listing this computer's key. To come back, you need the cable and the password.")
+		"The tablet cannot be reached, so it goes on listing this computer's key. To come back, you need the tablet's password.")
 }
 
 func (s *Session) offerForgetHere(identities []string, title, lead string) screen {

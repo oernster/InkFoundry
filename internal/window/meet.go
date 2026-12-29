@@ -4,12 +4,14 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"sync/atomic"
 
 	"inkfoundry/internal/application"
+	"inkfoundry/internal/domain"
 )
 
-// This file is the first meeting with a tablet: the guide to developer mode, the cable, the
-// password and access over Wi-Fi.
+// This file is the first meeting with a tablet: the guide to developer mode, the cable or an
+// address on Wi-Fi, the password and access over Wi-Fi.
 
 func (s *Session) welcome(ctx context.Context) screen {
 	on, unsure := goAhead("on", "Developer mode is on"), goAhead("unsure", "It is new or I am not sure")
@@ -17,7 +19,7 @@ func (s *Session) welcome(ctx context.Context) screen {
 		Screen: screenWelcome, Title: "Welcome",
 		Lead: "InkFoundry puts the PaperDev apps on your reMarkable Paper Pro. The tablet has to be in developer mode first. Is it?",
 		Choices: []Box{
-			{Title: on.Label, Words: "Connect the tablet and go on.", Action: &on},
+			{Title: on.Label, Words: "Connect the tablet, by cable or over Wi-Fi.", Action: &on},
 			{Title: unsure.Label, Words: "We will go through it together, starting with keeping your documents safe.", Action: &unsure},
 		},
 		Actions: []Action{s.quit().Action},
@@ -77,15 +79,17 @@ func (s *Session) connect(ctx context.Context) screen {
 	s.drop()
 	watching, stop := context.WithCancel(ctx)
 	defer stop()
+	byWiFi, wantsWiFi := action("wifi", "Connect over Wi-Fi"), atomic.Bool{}
+	offWire := Box{Title: "Do you already use it over Wi-Fi?", Words: "Then no cable is needed.", Action: &byWiFi}
 	waiting := Scene{
 		Screen: screenPlain, Title: "Connect the tablet", Lead: "Plug it into this computer with its USB-C cable, then wake it.",
-		Drawing: "cable", Boxes: []Box{{Words: "Looking for the tablet on the cable…"}},
-		Note:    "The cable is needed only for this first visit. After it, Wi-Fi is enough.",
+		Drawing: "cable", Boxes: []Box{{Words: "Looking for the tablet on the cable…"}, offWire},
+		Note:    "The cable is needed once at most. After that, Wi-Fi is enough.",
 		Actions: []Action{action("back", "Back")},
 	}
-	s.turnTo(waiting, map[string]func(){"back": stop})
+	s.turnTo(waiting, map[string]func(){"back": stop, "wifi": func() { wantsWiFi.Store(true); stop() }})
 	checking := false
-	news, err := s.Finder.WatchCable(watching, func(n application.CableNews) {
+	news, err := s.Finder.WatchCable(watching, func(n application.News) {
 		if n.Check && !checking {
 			checking = true
 			s.amend(func(now *Scene) {
@@ -95,30 +99,80 @@ func (s *Session) connect(ctx context.Context) screen {
 					"The tablet is awake: press its power button once. Type its passcode if it asks for one.",
 					"It is plugged into the computer itself. A hub can stand in the way, so try another port.",
 					"Developer mode is on. Go back and choose \"It is new or I am not sure\" to see how.",
-				}}}
+				}}, offWire}
 			})
 		}
 	})
 	switch {
 	case ctx.Err() != nil:
 		return nil
+	case wantsWiFi.Load():
+		return s.overWiFi("", "")
 	case watching.Err() != nil:
 		return s.welcome
 	case err != nil:
 		return s.trouble(err, s.connect)
-	case news.Unrecorded:
+	}
+	return s.greet(ctx, news, s.connect)
+}
+
+// overWiFi asks for the address of a tablet that already allows access over Wi-Fi (FR-132).
+func (s *Session) overWiFi(typed, problem string) screen {
+	return func(ctx context.Context) screen {
+		key, typed := s.ask(ctx, Scene{
+			Screen: screenPlain, Title: "Connect over Wi-Fi", Lead: "Wake the tablet, then type its address.",
+			Steps: []string{
+				"On the tablet, open *Settings*, then *General*, *Help*, *About*.",
+				"Tap *Copyrights and Licenses*.",
+				"The tablet's addresses are listed with its password. Take the one that is not " + domain.CableAddress + ".",
+			},
+			Field: &Field{
+				Label: "Address", Value: typed, Send: goAhead("send", "Connect"), Problem: problem,
+				Hint: "Four numbers with dots between them, such as 192.168.1.50.",
+			},
+			Note: "Access over Wi-Fi is off until it has been turned on once", Actions: []Action{action("back", "Back")},
+		}, nil)
+		switch key {
+		case "back":
+			return s.connect
+		case "send":
+		default:
+			return s.left(key)
+		}
+		address, good := domain.HomeAddress(typed)
+		if !good {
+			return s.overWiFi(typed, "That is not an address on a home network. Check the numbers and the dots, then try again.")
+		}
+		s.working("Connecting", "Looking for the tablet at "+address)
+		news, err := s.Finder.Knock(ctx, address)
+		if errors.Is(err, application.ErrNoAnswer) {
+			return s.overWiFi(typed, "Nothing answered there. Wake the tablet and check that it is on the same Wi-Fi as this computer. "+
+				"If access over Wi-Fi was never turned on, go back and use the cable this once.")
+		}
+		again := s.overWiFi(typed, "")
+		if err != nil {
+			return s.trouble(err, again)
+		}
+		return s.greet(ctx, news, again)
+	}
+}
+
+// greet goes on with a tablet that answered: with this computer's key when it takes it, else with
+// its password. back is the screen it was found from.
+func (s *Session) greet(ctx context.Context, news application.News, back screen) screen {
+	if news.Unrecorded {
 		// It is said to be a new or a reset tablet before anything is tried on it (FR-026).
-		return s.password(news.Identity, true, "")
+		return s.password(news, back, "")
 	}
-	link, err := s.Finder.OpenCable(ctx, news.Identity)
+	link, err := s.Finder.OpenWithKey(ctx, news.Address, news.Identity)
 	if errors.Is(err, application.ErrNeedsPassword) {
-		return s.password(news.Identity, false, "")
+		return s.password(news, back, "")
 	}
-	return s.met(link, err)
+	return s.met(link, err, back)
 }
 
 // password asks for the tablet's password, which is used once and kept nowhere (FR-012, FR-013).
-func (s *Session) password(identity string, unrecorded bool, problem string) screen {
+func (s *Session) password(news application.News, back screen, problem string) screen {
 	return func(ctx context.Context) screen {
 		scene := Scene{
 			Screen: screenPassword, Title: "Type the tablet's password", Lead: "You need it only this once.", Drawing: "password",
@@ -133,41 +187,44 @@ func (s *Session) password(identity string, unrecorded bool, problem string) scr
 			},
 			Note: "The password is never saved", Actions: []Action{action("back", "Back")},
 		}
-		if unrecorded {
+		if news.Address != domain.CableAddress {
+			scene.Note = "The password goes only to " + news.Address + " and is never saved"
+		}
+		if news.Unrecorded {
 			scene.Title = "This is a new or reset tablet"
 			scene.Lead = "It is not one this computer knows. Type its password to connect it."
 		}
 		key, typed := s.ask(ctx, scene, nil)
 		switch key {
 		case "back":
-			return s.connect
+			return back
 		case "send":
 		default:
 			return s.left(key)
 		}
 		s.working("Connecting", "Giving this computer a key to the tablet")
-		link, err := s.Finder.OpenWithPassword(ctx, identity, typed)
+		link, err := s.Finder.OpenWithPassword(ctx, news.Address, news.Identity, typed)
 		if errors.Is(err, application.ErrRefused) {
-			return s.password(identity, unrecorded,
+			return s.password(news, back,
 				"The tablet did not accept that password. Check capitals and look-alikes such as O and 0, then try again.")
 		}
-		return s.met(link, err)
+		return s.met(link, err, back)
 	}
 }
 
-// met goes on with a tablet that was connected over the cable, else says why it was not.
-func (s *Session) met(link *application.Link, err error) screen {
+// met goes on with a tablet that was connected, else says why it was not.
+func (s *Session) met(link *application.Link, err error, back screen) screen {
 	if wrong := (application.WrongDevice{}); errors.As(err, &wrong) {
 		return func(ctx context.Context) screen {
 			return s.ended(ctx, application.Verdict{
 				Title: "This is not a reMarkable Paper Pro",
-				Lead: fmt.Sprintf("The device on the cable calls itself %q. InkFoundry works only with the Paper Pro. "+
+				Lead: fmt.Sprintf("This device calls itself %q. InkFoundry works only with the Paper Pro. "+
 					"Nothing on it was changed.", wrong.Model),
-			}, s.quit(), way{goAhead("again", "Look again"), s.connect})
+			}, s.quit(), way{goAhead("again", "Look again"), back})
 		}
 	}
 	if err != nil {
-		return s.trouble(err, s.connect)
+		return s.trouble(err, back)
 	}
 	s.link = link
 	if link.Known.Address != "" {

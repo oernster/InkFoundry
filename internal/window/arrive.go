@@ -89,8 +89,8 @@ func (s *Session) away(at string, why error) screen {
 		return func(ctx context.Context) screen {
 			return s.offer(ctx, Scene{
 				Screen: screenPlain, Title: "The tablet no longer knows this computer",
-				Lead: "It does not accept this computer's key any more. Connect it with the cable and type its password once more.",
-			}, s.quit(), way{goAhead("cable", "Use the cable"), s.connect})
+				Lead: "It does not accept this computer's key any more. Type its password once more.",
+			}, s.quit(), cable, way{goAhead("wifi", "Connect over Wi-Fi"), s.overWiFi(at, "")})
 		}
 	case errors.Is(why, application.ErrNotFound):
 		return func(ctx context.Context) screen {

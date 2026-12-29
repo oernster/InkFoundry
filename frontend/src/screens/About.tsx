@@ -28,9 +28,9 @@ export function About({ about, donate }: { about: Words; donate: () => void }) {
 
 export function Licence({ text }: { text: string }) {
   return (
-    <div className="licence">
-      <h1>Licence</h1>
-      <pre>{text}</pre>
-    </div>
+    <>
+      <div className="overseen centred"><h1>Licence</h1></div>
+      <div className="licence"><pre>{text}</pre></div>
+    </>
   )
 }

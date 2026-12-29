@@ -12,7 +12,7 @@ Your gateway to the PaperDev ecosystem.
 ---
 
 InkFoundry is a Windows program that puts the [PaperDev apps](https://paperdev.ink/)
-on a reMarkable Paper Pro. It guides you through the first connection by cable,
+on a reMarkable Paper Pro. It guides you through the first connection, by cable or over Wi-Fi,
 asks for the tablet's password once, prepares the tablet, installs the apps you
 tick and updates them over Wi-Fi.
 
@@ -31,7 +31,7 @@ Site: [ernster.dev/InkFoundry](https://ernster.dev/InkFoundry/)
 - Owners of any other reMarkable tablet: it refuses to change one.
 - Anyone on Linux. Each app has scripts of its own for it.
 - Anyone on macOS who wants a download. InkFoundry can be
-  [built for Apple Silicon](DEVELOPMENT.md#building-for-macos), which has not yet run on a Mac.
+  [built for Apple Silicon](DEVELOPMENT.md#building-for-macos), which opens on a Mac but has no confirmed install yet.
 - Anyone who does not want developer mode: the apps need it and turning it on
   **erases the tablet**. InkFoundry shows how to back up first.
 
@@ -39,7 +39,7 @@ Site: [ernster.dev/InkFoundry](https://ernster.dev/InkFoundry/)
 
 - **Guides.** From an untouched tablet to the first app, with a drawing of the
   screen to look for at each step.
-- **Connects.** The password goes over the cable once and is never saved. The
+- **Connects.** The password is used once, over the cable or your Wi-Fi. It is never saved. The
   computer then has a key of its own, encrypted for your Windows account.
 - **Finds.** It reads the tablet's Wi-Fi address and looks for it again when it
   changes.

@@ -426,7 +426,7 @@
   "choices": [
    {
     "title": "Developer mode is on",
-    "words": "Connect the tablet and go on.",
+    "words": "Connect the tablet, by cable or over Wi-Fi.",
     "action": {
      "key": "on",
      "label": "Developer mode is on",
@@ -462,7 +462,7 @@
   "screen": "plain",
   "title": "Connect the tablet",
   "lead": "Plug it into this computer with its USB-C cable, then wake it.",
-  "note": "The cable is needed only for this first visit. After it, Wi-Fi is enough.",
+  "note": "The cable is needed once at most. After that, Wi-Fi is enough.",
   "actions": [
    {
     "key": "back",
@@ -477,6 +477,17 @@
    {
     "title": "",
     "words": "Looking for the tablet on the cable…",
+    "big": false,
+    "warn": false
+   },
+   {
+    "title": "Do you already use it over Wi-Fi?",
+    "words": "Then no cable is needed.",
+    "action": {
+     "key": "wifi",
+     "label": "Connect over Wi-Fi",
+     "kind": ""
+    },
     "big": false,
     "warn": false
    }
@@ -571,7 +582,7 @@
   "page": 0,
   "screen": "plain",
   "title": "Forget this computer?",
-  "lead": "Its key is taken off the tablet and this computer no longer knows the tablet. The apps stay on the tablet and go on working. To come back, you need the cable and the password.",
+  "lead": "Its key is taken off the tablet and this computer no longer knows the tablet. The apps stay on the tablet and go on working. To come back, you need the tablet's password.",
   "note": "",
   "actions": [
    {
@@ -631,7 +642,7 @@
   "page": 0,
   "screen": "verdict",
   "title": "This computer has forgotten the tablet",
-  "lead": "To come back, connect the cable and type the password again.",
+  "lead": "To come back, connect it and type the password again.",
   "note": "",
   "actions": [
    {
@@ -1058,7 +1069,7 @@
   "page": 0,
   "screen": "plain",
   "title": "The tablet no longer knows this computer",
-  "lead": "It does not accept this computer's key any more. Connect it with the cable and type its password once more.",
+  "lead": "It does not accept this computer's key any more. Type its password once more.",
   "note": "",
   "actions": [
    {
@@ -1069,6 +1080,11 @@
    {
     "key": "cable",
     "label": "Use the cable",
+    "kind": ""
+   },
+   {
+    "key": "wifi",
+    "label": "Connect over Wi-Fi",
     "kind": "primary"
    }
   ],
@@ -1226,7 +1242,7 @@
   "screen": "plain",
   "title": "No tablet has answered yet",
   "lead": "InkFoundry is still looking. Meanwhile, check these:",
-  "note": "The cable is needed only for this first visit. After it, Wi-Fi is enough.",
+  "note": "The cable is needed once at most. After that, Wi-Fi is enough.",
   "actions": [
    {
     "key": "back",
@@ -1246,6 +1262,17 @@
      "It is plugged into the computer itself. A hub can stand in the way, so try another port.",
      "Developer mode is on. Go back and choose \"It is new or I am not sure\" to see how."
     ],
+    "big": false,
+    "warn": false
+   },
+   {
+    "title": "Do you already use it over Wi-Fi?",
+    "words": "Then no cable is needed.",
+    "action": {
+     "key": "wifi",
+     "label": "Connect over Wi-Fi",
+     "kind": ""
+    },
     "big": false,
     "warn": false
    }
@@ -1523,6 +1550,48 @@
    "Tap *Close InkGem*."
   ],
   "drawing": "openapp",
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "apps": "",
+   "check": "Check for updates",
+   "renew": ""
+  }
+ },
+ "overwifi": {
+  "serial": 0,
+  "page": 0,
+  "screen": "plain",
+  "title": "Connect over Wi-Fi",
+  "lead": "Wake the tablet, then type its address.",
+  "note": "Access over Wi-Fi is off until it has been turned on once",
+  "actions": [
+   {
+    "key": "back",
+    "label": "Back",
+    "kind": ""
+   }
+  ],
+  "wait": "",
+  "setup": false,
+  "steps": [
+   "On the tablet, open *Settings*, then *General*, *Help*, *About*.",
+   "Tap *Copyrights and Licenses*.",
+   "The tablet's addresses are listed with its password. Take the one that is not 10.11.99.1."
+  ],
+  "field": {
+   "label": "Address",
+   "value": "",
+   "secret": false,
+   "send": {
+    "key": "send",
+    "label": "Connect",
+    "kind": "primary"
+   },
+   "hint": "Four numbers with dots between them, such as 192.168.1.50.",
+   "problem": ""
+  },
   "update": {
    "running": "1.0.0",
    "state": "latest",
@@ -3515,7 +3584,7 @@
   "choices": [
    {
     "title": "Developer mode is on",
-    "words": "Connect the tablet and go on.",
+    "words": "Connect the tablet, by cable or over Wi-Fi.",
     "action": {
      "key": "on",
      "label": "Developer mode is on",
@@ -3536,6 +3605,91 @@
     "warn": false
    }
   ],
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "apps": "",
+   "check": "Check for updates",
+   "renew": ""
+  }
+ },
+ "wifinobody": {
+  "serial": 0,
+  "page": 0,
+  "screen": "plain",
+  "title": "Connect over Wi-Fi",
+  "lead": "Wake the tablet, then type its address.",
+  "note": "Access over Wi-Fi is off until it has been turned on once",
+  "actions": [
+   {
+    "key": "back",
+    "label": "Back",
+    "kind": ""
+   }
+  ],
+  "wait": "",
+  "setup": false,
+  "steps": [
+   "On the tablet, open *Settings*, then *General*, *Help*, *About*.",
+   "Tap *Copyrights and Licenses*.",
+   "The tablet's addresses are listed with its password. Take the one that is not 10.11.99.1."
+  ],
+  "field": {
+   "label": "Address",
+   "value": "192.168.1.99",
+   "secret": false,
+   "send": {
+    "key": "send",
+    "label": "Connect",
+    "kind": "primary"
+   },
+   "hint": "Four numbers with dots between them, such as 192.168.1.50.",
+   "problem": "Nothing answered there. Wake the tablet and check that it is on the same Wi-Fi as this computer. If access over Wi-Fi was never turned on, go back and use the cable this once."
+  },
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "apps": "",
+   "check": "Check for updates",
+   "renew": ""
+  }
+ },
+ "wifipassword": {
+  "serial": 0,
+  "page": 0,
+  "screen": "password",
+  "title": "Type the tablet's password",
+  "lead": "You need it only this once.",
+  "note": "The password goes only to 192.168.1.50 and is never saved",
+  "actions": [
+   {
+    "key": "back",
+    "label": "Back",
+    "kind": ""
+   }
+  ],
+  "wait": "",
+  "setup": false,
+  "steps": [
+   "On the tablet, open *Settings*, then *General*, *Help*, *About*.",
+   "Tap *Copyrights and Licenses*.",
+   "Find the password under *General Information*. Capitals matter."
+  ],
+  "drawing": "password",
+  "field": {
+   "label": "Password",
+   "value": "",
+   "secret": true,
+   "send": {
+    "key": "send",
+    "label": "Connect",
+    "kind": "primary"
+   },
+   "hint": "InkFoundry then gives this computer a key of its own, so the tablet will not ask again.",
+   "problem": ""
+  },
   "update": {
    "running": "1.0.0",
    "state": "latest",
@@ -3620,7 +3774,7 @@
   "page": 0,
   "screen": "verdict",
   "title": "This is not a reMarkable Paper Pro",
-  "lead": "The device on the cable calls itself \"reMarkable 2.0\". InkFoundry works only with the Paper Pro. Nothing on it was changed.",
+  "lead": "This device calls itself \"reMarkable 2.0\". InkFoundry works only with the Paper Pro. Nothing on it was changed.",
   "note": "",
   "actions": [
    {

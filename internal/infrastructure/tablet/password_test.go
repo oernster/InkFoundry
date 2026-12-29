@@ -67,16 +67,16 @@ func TestThePasswordIsNowhere(t *testing.T) {
 	w.set(func(s *server) { s.password = secret })
 	folder := t.TempDir()
 	c := w.connector(folder)
-	link, err := c.OpenWithPassword(t.Context(), w.identity(), secret)
+	link, err := c.OpenWithPassword(t.Context(), domain.CableAddress, w.identity(), secret)
 	must(t, err)
 	link.Close()
 	w.set(func(s *server) { s.password = "another" })
-	_, refused := c.OpenWithPassword(t.Context(), w.identity(), secret)
+	_, refused := c.OpenWithPassword(t.Context(), domain.CableAddress, w.identity(), secret)
 	fails(t, "a wrong password", refused, application.ErrRefused)
 	w.set(func(s *server) { s.mute = true })
 	ctx, stop := context.WithTimeout(t.Context(), 200*time.Millisecond)
 	defer stop()
-	_, lost := c.OpenWithPassword(ctx, w.identity(), secret)
+	_, lost := c.OpenWithPassword(ctx, domain.CableAddress, w.identity(), secret)
 
 	kept := map[string]string{"the log": w.log.all(), "an error": fmt.Sprint(refused, lost)}
 	w.set(func(s *server) { kept["a command"] = strings.Join(s.commands, "\n") })
@@ -131,7 +131,7 @@ func TestAWholeVisit(t *testing.T) {
 	t.Parallel()
 	w := newWorld(t)
 	c := w.connector(t.TempDir())
-	link, err := c.OpenWithPassword(t.Context(), w.identity(), password)
+	link, err := c.OpenWithPassword(t.Context(), domain.CableAddress, w.identity(), password)
 	must(t, err)
 	defer func() { link.Close() }()
 
@@ -171,7 +171,7 @@ func TestAWholeVisit(t *testing.T) {
 		t.Errorf("putting the tablet back ended in %+v\n%s", verdict, w.log.all())
 	}
 	must(t, c.Forget(t.Context(), link))
-	if _, err := c.OpenCable(t.Context(), w.identity()); !errors.Is(err, application.ErrNeedsPassword) {
+	if _, err := c.OpenWithKey(t.Context(), domain.CableAddress, w.identity()); !errors.Is(err, application.ErrNeedsPassword) {
 		t.Errorf("a forgotten tablet: %v", err)
 	}
 	same(t, "the keys the tablet holds", w.read("home/.ssh/authorized_keys"), "")

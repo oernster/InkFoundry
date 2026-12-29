@@ -108,6 +108,7 @@ The computer does every download. The tablet needs no internet access.
 |---|---|
 | Over the cable the tablet is at `10.11.99.1` | reMarkable's guide; used in every install so far |
 | SSH over Wi-Fi is off until `rm-ssh-over-wlan on` is run | reMarkable's guide; SETUP.md in reMarkablePro-common |
+| The tablet lists its addresses with the password | the community's guide at remarkable.guide; not yet read off a Paper Pro |
 | `ip -4 addr show wlan0` gives the Wi-Fi address | SETUP.md |
 | The root password is in Settings, General, Help, About, Copyrights and Licenses | SETUP.md |
 | Developer mode erases the tablet | reMarkable's guide |
@@ -121,7 +122,7 @@ The computer does every download. The tablet needs no internet access.
 | The tablet sleeps within seconds unless held awake | measured for the apps |
 
 Windows 10 or 11 on x64 with the WebView2 runtime. macOS 12 or later on Apple Silicon, added
-2026-12-29 at Oliver's request and not yet tried on a Mac.
+2026-12-29 at Oliver's request; it opens there, with no install from one confirmed yet.
 
 ### 2.4 Constraints
 
@@ -185,7 +186,7 @@ developer mode being on.
 Verified by: `internal/application/connect_test.go::TestWhatToCheck`
 
 **FR-012 Ask for the password.** When a tablet that does not accept this
-computer's key answers over the cable, the window shall ask for the password
+computer's key answers, the window shall ask for the password
 and show where on the tablet it is written.
 Verified by: `frontend/src/screens/Password.test.tsx`
 
@@ -205,6 +206,22 @@ Pro, then the connection service shall change nothing on it and name what it
 found.
 Acceptance: a device whose model does not hold `Ferrari` is refused.
 Verified by: `internal/domain/device_test.go::TestOnlyThePaperPro`
+
+**FR-132 A first connection over Wi-Fi.** While the Connect screen shows, the window shall offer
+to connect over Wi-Fi. When the user gives the address of a tablet that allows access there, the
+connection service shall connect to it as it does over the cable, which it shall not ask for. It
+shall remember the address.
+Acceptance: with no known tablet and nothing on the cable, a tablet on Wi-Fi is reached with its
+address and its password.
+Verified by: `internal/window/overwifi_test.go::TestAFirstVisitWithoutACable`,
+`internal/application/knock_test.go::TestMeetingOverWiFi`
+
+**FR-133 An address that leads nowhere.** If what was typed is not an IPv4 address of a private
+network, then the window shall say so and send nothing. If nothing answers there in 4 tries, then
+the window shall keep the address and say what to check, with the cable as the way when access over
+Wi-Fi was never turned on.
+Verified by: `internal/domain/device_test.go::TestAnAddressSomebodyTyped`,
+`internal/window/overwifi_test.go::TestAnAddressThatLeadsNowhere`
 
 ### 3.3 The key and the tablet's identity
 
@@ -229,17 +246,16 @@ service shall open a new connection with the key alone before it reports
 success.
 Verified by: `internal/application/keys_test.go::TestTheKeyIsProved`
 
-**FR-024 Remember the identity.** When a tablet is first connected over the
-cable, the connection service shall record its identity.
+**FR-024 Remember the identity.** When a tablet is first connected, the connection service shall record its identity.
 Verified by: `internal/application/known_test.go::TestTheIdentityIsRecorded`
 
-**FR-025 A different identity over Wi-Fi.** If a device reached over Wi-Fi shows
+**FR-025 A different identity over Wi-Fi.** If the device at a known tablet's address shows
 an identity that is not recorded, then the connection service shall close the
 connection, send it nothing and ask for the cable.
 Verified by: `internal/infrastructure/tablet/identity_test.go::TestAStrangerIsRefused`
 
-**FR-026 A tablet that was reset.** If a device on the cable shows an identity
-that is not recorded, then the window shall say that it is a new or reset tablet
+**FR-026 A tablet that was reset.** If a device on the cable or at an address the user typed shows
+an identity that is not recorded, then the window shall say that it is a new or reset tablet
 and offer to connect it as one.
 Verified by: `internal/application/known_test.go::TestAResetTablet`
 
@@ -602,9 +618,10 @@ Verified by: `frontend/src/screens/About.test.tsx`
 
 **FR-115 What is only read reads itself.** While About, the licence or a verdict is longer
 than the window can show, the window shall hold it still for 5 seconds, then move it slowly
-to its end and back. The title of About and of a verdict shall stay in view. When the user scrolls,
+to its end and back. The title of each shall stay where it is from the first movement to the last;
+only what is under it shall move. When the user scrolls,
 presses a key or clicks, it shall stay still for 2.5 seconds, then go on from there.
-Verified by: `frontend/src/useAutoScroll.test.tsx`
+Verified by: `frontend/src/useAutoScroll.test.tsx`; the title that stays still by hand
 
 **FR-116 The version in view.** The window shall show on every screen the version that
 runs, whether it is the latest and a button "Check for updates". When that button is

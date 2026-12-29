@@ -49,7 +49,7 @@ On a Mac with Apple Silicon, with Go and Homebrew installed:
 ./builddmg.sh
 ```
 
-It makes `build/bin/InkFoundry.dmg`: a window with InkFoundry beside the Applications folder, to
+It makes `InkFoundry.dmg` in the repository's root: a window with InkFoundry beside the Applications folder, to
 drag it across. In order, it:
 
 1. Looks for everything that can be missing: the tools, a Developer ID to sign with and the
@@ -74,7 +74,7 @@ ALLOW_UNNOTARIZED=1 ./builddmg.sh
 ```
 
 It runs no tests: those are `test.ps1`'s, which also holds everything but the window to compile
-for macOS. **The app has not yet run on a Mac.**
+for macOS. **The app opens on a Mac; an install from one is not yet confirmed.**
 
 On macOS the key is encrypted with a secret in the user's keychain, what InkFoundry knows is in
 `~/Library/Application Support/InkFoundry` and a newer version is fetched by hand.

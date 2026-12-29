@@ -2,7 +2,6 @@ package application
 
 import (
 	"context"
-	"errors"
 	"sync"
 
 	"inkfoundry/internal/domain"
@@ -27,7 +26,7 @@ func (f Finder) Find(ctx context.Context, known Known, searching func()) (*Link,
 	if known.Address != "" {
 		identity, err := f.Dialer.Identity(ctx, known.Address)
 		if err == nil && identity == known.Identity {
-			return f.open(ctx, known, known.Address)
+			return f.OpenWithKey(ctx, known.Address, known.Identity)
 		}
 		if err == nil {
 			missing = ErrStranger
@@ -41,30 +40,7 @@ func (f Finder) Find(ctx context.Context, known Known, searching func()) (*Link,
 	if address == "" {
 		return nil, missing
 	}
-	return f.open(ctx, known, address)
-}
-
-func (f Finder) open(ctx context.Context, known Known, address string) (*Link, error) {
-	key, found, err := f.Keys.Load()
-	if err != nil {
-		return nil, err
-	}
-	if !found {
-		return nil, ErrNeedsPassword
-	}
-	tablet, err := f.Dialer.WithKey(ctx, address, known.Identity, key)
-	if errors.Is(err, ErrRefused) {
-		return nil, ErrNeedsPassword
-	}
-	if err != nil {
-		return nil, err
-	}
-	l := &Link{Known: known, at: address, key: key, dialer: f.Dialer, clock: f.Clock, tablet: tablet}
-	if err := f.update(l, func(k *Known) { k.Address = address }); err != nil {
-		l.Close()
-		return nil, err
-	}
-	return l, nil
+	return f.OpenWithKey(ctx, address, known.Identity)
 }
 
 // search asks every neighbour for its identity; empty when none shows it.

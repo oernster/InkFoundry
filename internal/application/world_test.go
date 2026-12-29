@@ -61,7 +61,7 @@ func newWorld() *world {
 // link connects over the cable with the password.
 func (w *world) link(t *testing.T) *application.Link {
 	t.Helper()
-	l, err := w.connect.OpenWithPassword(t.Context(), w.tablet.Identity, password)
+	l, err := w.connect.OpenWithPassword(t.Context(), domain.CableAddress, w.tablet.Identity, password)
 	if err != nil {
 		t.Fatalf("connecting: %v", err)
 	}

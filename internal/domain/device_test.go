@@ -69,6 +69,19 @@ func TestTheNeighbours(t *testing.T) {
 	}
 }
 
+// TestAnAddressSomebodyTyped is FR-133: nothing but a home network's address is taken.
+func TestAnAddressSomebodyTyped(t *testing.T) {
+	t.Parallel()
+	for typed, want := range map[string]string{
+		"192.168.1.50": "192.168.1.50", "  10.0.0.7 ": "10.0.0.7", "172.16.4.4": "172.16.4.4",
+		"8.8.8.8": "", "192.168.1": "", "192.168.1.500": "", "127.0.0.1": "", "fd00::1": "", "tablet": "", "": "",
+	} {
+		if got, good := HomeAddress(typed); got != want || good != (want != "") {
+			t.Errorf("%q gave %q, %v; want %q", typed, got, good, want)
+		}
+	}
+}
+
 func TestTheCablesNetwork(t *testing.T) {
 	t.Parallel()
 	for own, want := range map[string]bool{"10.11.99.2/27": true, "192.168.1.7/24": false, "10.0.0.5/8": false} {

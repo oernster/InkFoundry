@@ -25,7 +25,7 @@ func TestTheKeyIsProved(t *testing.T) {
 
 	w = newWorld()
 	w.tablet.After["AddKey"] = func() error { w.tablet.Keys = nil; return nil }
-	_, err := w.connect.OpenWithPassword(t.Context(), w.tablet.Identity, password)
+	_, err := w.connect.OpenWithPassword(t.Context(), domain.CableAddress, w.tablet.Identity, password)
 	fails(t, "a key that does not work", err, application.ErrRefused)
 	same(t, "tablets recorded", len(w.known.All), 0)
 }

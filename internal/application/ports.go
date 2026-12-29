@@ -45,7 +45,7 @@ type KeyStore interface {
 	Delete() error
 }
 
-// Known is a tablet this computer has met over the cable.
+// Known is a tablet this computer has met.
 type Known struct {
 	Identity string
 	// Address is where it last answered over Wi-Fi; empty when it never has.

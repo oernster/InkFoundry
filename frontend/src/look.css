@@ -89,8 +89,10 @@ input:checked + .check::after { transform: rotate(45deg) scale(1); }
 .app.update .s { color: var(--accent); font-weight: 600; }
 .app .btn { background: var(--panel); }
 
-/* what stays in sight while the rest goes by beneath it */
-.overseen { position: sticky; top: 0; background: var(--surface); padding-bottom: 6px; }
+/* What stays in sight while the rest goes by beneath it. The gap above it is its own: one it had to
+   scroll through would move it before it held. */
+.middle:has(.overseen) { padding-top: 0; }
+.overseen { position: sticky; top: 0; background: var(--surface); padding: 4px 0 6px; }
 .overseen > p:last-child { margin-bottom: 0; }
 
 /* progress */
@@ -144,13 +146,12 @@ input:checked + .check::after { transform: rotate(45deg) scale(1); }
 
 /* about */
 .aboutpage { display: grid; grid-template-columns: 1fr 210px; gap: 34px; align-items: start; }
-.donate { padding: 12px; align-items: center; position: sticky; top: 0; }
+.donate { padding: 12px; align-items: center; position: sticky; top: 4px; margin-top: 4px; }
 .donate img { width: 170px; }
 /* A column in the middle, as wide as most of the licence's lines; its few longer ones run on past it.
    The scroll bar's room is kept on both sides, else the bar would push the column off the middle. */
 .body:has(.licence) { scrollbar-gutter: stable both-edges; }
 .licence { width: fit-content; margin: 0 auto; }
-.licence h1 { text-align: center; }
 .licence pre { width: 70ch; font: 14px/1.45 Consolas, monospace; white-space: pre; margin: 0; user-select: text; }
 
 /* the drawing of the tablet */

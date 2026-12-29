@@ -48,7 +48,7 @@ The gate counts the unrun statements rather than reading the total, which rounds
 - **Application.** Each service against the stand-in tablet, which refuses what a real
   one would. The preparation is made to fail at each of its steps in turn, with the
   stock interface found running afterwards. Connections are cut in the middle of a copy.
-- **Window.** Whole visits by the names of the buttons: the first, later ones, the cable
+- **Window.** Whole visits by the names of the buttons: the first by cable or over Wi-Fi, later ones, the cable
   that comes out, the tablet that sleeps. The scenes they pass are kept in
   `frontend/src/testing/scenes.json`, so the page is tested with what the program
   really says.

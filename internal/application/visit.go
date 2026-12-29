@@ -27,7 +27,7 @@ func (f Finder) Begin(ctx context.Context, looking func(at string, further bool)
 	visit := Visit{Route: domain.RouteFor(domain.Situation{Known: len(all) > 0})}
 	ways := []func() (*Link, error){}
 	if identity := f.plugged(ctx); indexOf(all, identity) >= 0 {
-		ways = append(ways, func() (*Link, error) { return f.OpenCable(ctx, identity) })
+		ways = append(ways, func() (*Link, error) { return f.OpenWithKey(ctx, domain.CableAddress, identity) })
 	}
 	for _, known := range all {
 		ways = append(ways, func() (*Link, error) {
