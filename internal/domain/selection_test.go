@@ -110,6 +110,32 @@ func TestWhatMayGo(t *testing.T) {
 	expect(t, "one that is not there", going(sample().None().Tick("fresh", true)))
 }
 
+// TestWhatAppsTake stays with its app when the list is read again (FR-136).
+func TestWhatAppsTake(t *testing.T) {
+	t.Parallel()
+	s := sample().Taking(map[string]Footprint{"older": {App: 17 * mb, Saved: 160 * mb, Own: 1 * mb}, "stranger": {App: mb}})
+	for _, one := range []Selection{s, s.All(), s.Against(fourApps())} {
+		if got := one.Rows()[1].Takes.Total(); got != 178*mb {
+			t.Errorf("an app takes %d", got)
+		}
+		if got := one.Rows()[0].Takes.Total(); got != 0 {
+			t.Errorf("an app that is not there takes %d", got)
+		}
+	}
+}
+
+// TestTheRoomThatIsLeft is FR-137: an update gives back the app it replaces, never what that app saved.
+func TestTheRoomThatIsLeft(t *testing.T) {
+	t.Parallel()
+	s := sample().Taking(map[string]Footprint{"older": {App: 15 * mb, Saved: 160 * mb}, "same": {App: 51 * mb}})
+	if left := s.All().Leaves(500 * mb); left != (500-16-17+15)*mb {
+		t.Errorf("%d are left", left)
+	}
+	if left := s.None().Leaves(500 * mb); left != 500*mb {
+		t.Errorf("with nothing ticked %d are left", left)
+	}
+}
+
 func TestTheTotals(t *testing.T) {
 	t.Parallel()
 	download, room := Totals(sample().All().ToInstall())

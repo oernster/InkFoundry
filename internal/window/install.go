@@ -41,7 +41,7 @@ func (s *Session) place(app domain.App, settings application.Settings, typed str
 			shown := Scene{
 				Screen: screenPlace, Title: "Where is " + app.Name + " for?",
 				Lead: app.Name + " shows the weather and warnings for one place.",
-				Note: "The place is sent to a place lookup and stored on the tablet only",
+				Note: "The place is sent to a place lookup, then stored on the tablet. " + app.Name + " asks its weather and warning services about it.",
 				Field: &Field{
 					Label: "Town or postcode", Value: typed, Problem: problem, Send: action("look", "Look up"),
 					Hint: "A town; a postcode with its country, such as SW1A 1AA, UK.",

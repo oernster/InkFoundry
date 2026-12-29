@@ -14,7 +14,7 @@ import (
 func (s *Session) prepare(ctx context.Context) screen {
 	return s.agree(ctx, Scene{
 		Screen: screenPlain, Title: "Prepare the tablet",
-		Lead: "The apps run inside AppLoad, a community project that is not made by reMarkable. This is done once.",
+		Lead: "The apps run inside AppLoad, a community project that is not made by reMarkable. This is done once, then again after each reMarkable update.",
 	}, goAhead("prepare", "Prepare the tablet"), s.prepare, s.tablet)
 }
 
@@ -55,6 +55,11 @@ func (s *Session) agree(ctx context.Context, scene Scene, yes Action, here, late
 			"Your documents and your reMarkable account.",
 			"If a step fails, InkFoundry puts the normal reMarkable screen back.",
 		}},
+	}
+	if !plan.Keep {
+		scene.Boxes = append(scene.Boxes, Box{Title: "Worth knowing first", Lines: []string{
+			"Each step has been tried against a stand-in for the tablet, not yet on a real one without xovi and AppLoad.",
+		}})
 	}
 	return s.offer(ctx, scene, way{action("later", "Not now"), later}, way{yes, s.preparing(plan)})
 }

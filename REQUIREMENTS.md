@@ -320,7 +320,8 @@ are.
 Verified by: `internal/application/prepare_test.go::TestAPreparedTabletIsLeft`
 
 **FR-041 Say what will change.** Before it changes the tablet, the window shall
-list each change and wait for "Prepare the tablet".
+list each change and wait for "Prepare the tablet". Until it has run on a real tablet
+that had neither xovi nor AppLoad, it shall say so there.
 Verified by: `frontend/src/screens/Prepare.test.tsx`
 
 **FR-042 Untested tablet software.** If the catalogue holds no preparation set
@@ -370,8 +371,7 @@ Verified by: `internal/application/prepare_test.go::TestStartingAppLoad`
 
 **FR-060 A check box for each app.** The Apps screen shall show each app of the
 catalogue with a check box, its icon, name, one line about it, the room it takes on
-the tablet and its state: not installed, up to date or update ready. An app newer
-than the catalogue's has no size, since the catalogue does not know it. Each of the
+the tablet and its state: not installed, up to date or update ready. Each of the
 three states shall have a colour of its own beside its words, never in their place.
 Verified by: `internal/window/later_test.go::TestALaterVisit`,
 `frontend/src/screens/Apps.test.tsx`
@@ -395,11 +395,27 @@ not remove it.
 Verified by: `internal/domain/selection_test.go::TestClearingLeavesTheApp`
 
 **FR-065 The total.** While apps are selected, the Apps screen shall show the
-size of the download and the room needed on the tablet.
+size of the download and the room that the apps themselves take, saying that it is no more.
 Verified by: `internal/domain/selection_test.go::TestTheTotals`
 
+**FR-137 The room that is left.** While apps to install are ticked, the window shall show how much
+room stays free afterwards. When that is less than 500 MB, it shall say that this is little and why.
+Verified by: `internal/domain/selection_test.go::TestTheRoomThatIsLeft`,
+`internal/window/later_test.go::TestTheRoomLeft`
+
+**FR-136 All that an app takes.** The size of an app on the tablet shall be measured there: the
+app, what it has fetched and saved, the notes and settings. More shall show the three apart. When an
+app cannot be measured, the list shall open all the same and its row shall show no size. Where the
+catalogue marks an app as one that grows, the row of an app that is not installed shall say so beside
+its size.
+Verified by: `internal/infrastructure/tablet/read_test.go::TestWhatAnAppTakes`,
+`internal/window/later_test.go::TestALaterVisit`,
+`internal/window/failing_test.go::TestAppsThatCannotBeMeasured`
+
 **FR-066 Not enough room.** If the tablet has less free room than the selection
-needs, then the install service shall change nothing and say how much is short.
+needs, besides 100 MB that are kept free, then the install service shall change nothing and say how
+much is short. The user's documents share that room; an app that keeps what it fetches opens nothing
+new without it. An update needs its whole room, since it stands beside the old app until the swap.
 Verified by: `internal/application/install_test.go::TestNoRoom`
 
 **FR-067 Download and check.** When the user starts an install, the install
@@ -469,9 +485,9 @@ delete the app's notes and cache.
 Verified by: `internal/application/remove_test.go::TestNotesNeedASecondYes`
 
 **FR-085 Put the tablet back (Should).** When the user confirms "Remove
-everything InkFoundry installed", the preparation service shall restore the stock
-interface, remove the autostart and remove xovi with the apps under it. Notes
-stay.
+everything", the preparation service shall restore the stock interface, remove the
+autostart and remove xovi with all that is under it. Notes, settings and what the apps
+saved stay. Before that, the window shall say that apps and extensions from elsewhere go too.
 Verified by: `internal/application/remove_test.go::TestPuttingTheTabletBack`; by hand on a tablet
 
 **FR-086 A newer InkFoundry.** When the catalogue names a newer InkFoundry, the

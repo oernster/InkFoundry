@@ -145,6 +145,8 @@ const (
 type Apps interface {
 	// Installed gives each app's version by its id.
 	Installed(ctx context.Context) (map[string]string, error)
+	// Footprints measures what each app takes, by its id. One that cannot be measured is left out.
+	Footprints(ctx context.Context) (map[string]domain.Footprint, error)
 	// Open tells whether an app is open.
 	Open(ctx context.Context, id string) (bool, error)
 	// Hold copies a file into the app's holding folder; Held gives the SHA-256

@@ -52,7 +52,7 @@ func remove(ctx context.Context, l *Link, app domain.App, notes bool, w Window) 
 	return false, err
 }
 
-// PutBack removes everything InkFoundry installed: AppLoad out of use first, then the
+// PutBack removes the apps and what they run in: AppLoad out of use first, then the
 // autostart, then xovi with the apps under it. Notes stay (FR-085).
 func (p Preparer) PutBack(ctx context.Context, l *Link) Verdict {
 	defer p.Work.Changing()()

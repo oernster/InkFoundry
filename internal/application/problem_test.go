@@ -41,4 +41,12 @@ func TestASizeIsRoundedForReading(t *testing.T) {
 	for size, want := range map[int64]string{1: "1 MB", 40 * mb: "40 MB", 40*mb + 1: "41 MB", 9_999 * mb: "9999 MB", 45_700 * mb: "45 GB"} {
 		same(t, "the size", application.Size(size), want)
 	}
+	for size, want := range map[int64]string{0: "0 MB", 40*mb - 1: "39 MB", 45_700 * mb: "45 GB"} {
+		same(t, "what is free", application.Spare(size), want)
+	}
+	same(t, "little room", application.IsLittle(500*mb-1), true)
+	same(t, "enough room", application.IsLittle(500*mb), false)
+	for size, want := range map[int64]string{0: "less than 1 MB", mb - 1: "less than 1 MB", mb: "1 MB", 161 * mb: "161 MB"} {
+		same(t, "what is taken", application.Taken(size), want)
+	}
 }

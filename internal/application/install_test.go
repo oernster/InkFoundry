@@ -42,8 +42,14 @@ func TestNoRoom(t *testing.T) {
 	same(t, "files fetched", len(w.downloads.Fetched), 0)
 
 	short := application.NoRoom{Needed: 671_000_001, Free: 510_000_000}
-	same(t, "what is short", short.Short(), 161_000_001)
-	same(t, "the words", short.Error(), "672 MB are needed and 510 MB are free, so 162 MB are missing")
+	same(t, "what is short", short.Short(), 261_000_001)
+	same(t, "the words", short.Error(), "672 MB are needed, besides 100 MB that are kept free for your documents and for what the apps save. 510 MB are free, so 262 MB are missing")
+
+	// The last byte that may be taken, then one more.
+	const mb = 1_000_000
+	apps := []domain.App{{Room: 40 * mb}, {Room: 60 * mb}}
+	fails(t, "an install that leaves just enough", application.Fits(200*mb, apps), nil)
+	fails(t, "one that does not", application.Fits(200*mb-1, apps), application.NoRoom{Needed: 100 * mb, Free: 200*mb - 1})
 }
 
 func TestCheckedBeforeCopying(t *testing.T) {

@@ -18,10 +18,14 @@ func TestALaterVisit(t *testing.T) {
 	v.tablet.Give("curiovault", "1.1.0")
 	v.tablet.Give("inkquirer", "1.1.2")
 	v.tablet.Give("wildfolio", "9.0.0")
+	const mb = 1_000_000
+	v.tablet.Takes["curiovault"] = domain.Footprint{App: 17 * mb, Saved: 161 * mb, Own: 30_000}
+	v.tablet.Takes["wildfolio"] = domain.Footprint{}
 	v.begin().see("2 updates are ready").keep("appsreturn").says("1.3.0 → 1.3.1", "up to date", "newer than published")
 	for id, state := range map[string]string{
-		"inkboard": "absent: 11 MB, not installed", "inkgem": "update: 1.3.0 → 1.3.1, 51 MB · update",
-		"inkquirer": "installed: 1.1.2 · 12 MB, up to date", "wildfolio": "installed: 9.0.0, newer than published",
+		"inkboard": "absent: 11 MB, not installed", "inkgem": "update: 1.3.0 → 1.3.1, 24 MB · update",
+		"curiovault": "update: 1.1.0 → 1.1.1, 179 MB · update",
+		"inkquirer":  "installed: 1.1.2 · 24 MB, up to date", "wildfolio": "installed: 9.0.0, newer than published",
 	} {
 		same(t, "what the row says of "+id, v.row(id).Standing+": "+strings.Join(v.row(id).State, ", "), state)
 	}
@@ -30,7 +34,8 @@ func TestALaterVisit(t *testing.T) {
 	v.offers("Tablet", "Remove 2 apps", "Update 2 apps").tick("inkboard", true).offers("Tablet", "Remove 2 apps", "Install").tick(EveryApp, false).says("Tick an app to install or remove it").offers("Tablet")
 	v.tick("wildfolio", true).says("1 app ticked").offers("Tablet", "Remove WildFolio")
 	v.tick(EveryApp, false).tick("curiovault", true).more("inkgem").see("InkGem 1.3.0").keep("oneapp").offers("Back", "Remove", "Repair").press("Back")
-	v.see("2 updates are ready")
+	v.see("2 updates are ready").more("curiovault").see("CurioVault 1.1.0").keep("oneappgrown")
+	v.says("*The app itself:* 17 MB.", "*What it has fetched and saved:* 161 MB.", "*Your notes and settings:* less than 1 MB.").press("Back").see("2 updates are ready")
 	same(t, "the boxes are as they were left", v.row("curiovault").On && !v.row("inkgem").On, true)
 	v.press("Update CurioVault").see("Your apps are on the tablet")
 	same(t, "the app updated", v.tablet.Version("curiovault"), "1.1.1")
@@ -91,6 +96,22 @@ func TestSkippingThePlace(t *testing.T) {
 	v.begin().see("Choose your apps").tick("inkboard", true).tick("inkgem", true).press("Install")
 	v.see("Where is InkBoard for?").press("Skip InkBoard").see("1 of 2 apps was not installed").says("waiting for a place").press("Try the rest again")
 	v.see("Where is InkBoard for?").press("Skip InkBoard").see("Nothing was installed")
+}
+
+// TestTheRoomLeft says before an install what stays free, warning when that is little (FR-137).
+func TestTheRoomLeft(t *testing.T) {
+	t.Parallel()
+	for free, want := range map[int64]string{
+		45_000_000_000: "1 app: 40 MB to download. The apps themselves take 51 MB; 44 GB stay free.",
+		551_000_000:    "1 app: 40 MB to download. The apps themselves take 51 MB; 500 MB stay free.",
+		550_000_000:    "1 app: 40 MB to download. The apps themselves take 51 MB; 499 MB stay free. That is little: an app that saves what you read needs room for anything new.",
+		150_000_000:    "1 app: not enough room on the tablet, 1 MB are missing.",
+	} {
+		v := returning(t)
+		v.tablet.Free = free
+		v.begin().see("Choose your apps").tick("inkgem", true)
+		same(t, "the foot", v.now.Note, want)
+	}
 }
 
 func TestNotEnoughRoom(t *testing.T) {
@@ -194,11 +215,11 @@ func TestPuttingTheTabletBack(t *testing.T) {
 	v := returning(t)
 	v.tablet.Give("inkgem", "1.3.1")
 	v.tablet.Fails[application.StepRemoveXovi] = true
-	v.begin().see("Choose your apps").press("Tablet").see("Your tablet").press("Put back…").see("Remove everything InkFoundry installed?").says("1 app, AppLoad").keep("putback")
-	v.press("Cancel").see("Your tablet").press("Put back…").see("Remove everything InkFoundry installed?").press("Remove everything")
+	v.begin().see("Choose your apps").press("Tablet").see("Your tablet").press("Put back…").see("Remove all the apps, AppLoad and xovi?").says("1 app, AppLoad", "that did not come from InkFoundry", "what the apps have saved").keep("putback")
+	v.press("Cancel").see("Your tablet").press("Put back…").see("Remove all the apps, AppLoad and xovi?").press("Remove everything")
 	v.see("Putting the tablet back").keep("puttingback").see("The tablet was not put back completely")
 	delete(v.tablet.Fails, application.StepRemoveXovi)
-	v.press("Try again").see("Remove everything InkFoundry installed?").press("Remove everything").see("The tablet is as it was").keep("putbackdone")
+	v.press("Try again").see("Remove all the apps, AppLoad and xovi?").press("Remove everything").see("The apps, AppLoad and xovi were removed").keep("putbackdone")
 	same(t, "the note", v.tablet.Notes["inkgem"], "a note in inkgem")
 	v.press("Tablet").see("Your tablet").says("Not on this tablet yet")
 }

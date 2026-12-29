@@ -4,6 +4,8 @@ import (
 	"errors"
 	"fmt"
 	"strings"
+
+	"inkfoundry/internal/domain"
 )
 
 var (
@@ -61,11 +63,21 @@ func (e Untested) Error() string {
 // NoRoom is a tablet with too little free room (FR-066).
 type NoRoom struct{ Needed, Free int64 }
 
-// Short is how many bytes are missing.
-func (e NoRoom) Short() int64 { return e.Needed - e.Free }
+// Short is how many bytes are missing, with those that are kept free.
+func (e NoRoom) Short() int64 { return e.Needed + keptFree - e.Free }
 
 func (e NoRoom) Error() string {
-	return fmt.Sprintf("%s are needed and %s are free, so %s are missing", Size(e.Needed), Size(e.Free), Size(e.Short()))
+	return fmt.Sprintf("%s are needed, besides %s that are kept free for your documents and for what the apps save. %s are free, so %s are missing",
+		Size(e.Needed), Size(keptFree), Spare(e.Free), Size(e.Short()))
+}
+
+// Fits tells whether the tablet has room for some apps, NoRoom when it has not. An update stands beside the
+// app it replaces until the two are swapped, so what that one takes is not counted on.
+func Fits(free int64, apps []domain.App) error {
+	if _, needed := domain.Totals(apps); needed+keptFree > free {
+		return NoRoom{Needed: needed, Free: free}
+	}
+	return nil
 }
 
 const (
@@ -73,7 +85,31 @@ const (
 	bytesInGB = 1_000 * bytesInMB
 	// manyGB is the size from which whole gigabytes tell enough.
 	manyGB = 10 * bytesInGB
+	// keptFree is what no install takes (FR-066). The user's documents are on the same partition; an app
+	// that keeps what it fetches cannot open a new article without room to save it.
+	keptFree = 100 * bytesInMB
+	// little is what a user is warned of (FR-137): an article takes up to 6 MB, so it is some 80 of them.
+	little = 500 * bytesInMB
 )
+
+// IsLittle tells whether so much free room is soon used up.
+func IsLittle(free int64) bool { return free < little }
+
+// Spare words free room, rounded down so that it never promises more than there is.
+func Spare(size int64) string {
+	if size >= manyGB {
+		return Size(size)
+	}
+	return fmt.Sprintf("%d MB", size/bytesInMB)
+}
+
+// Taken words what something takes on the tablet. Unlike a shortage it may be next to nothing.
+func Taken(size int64) string {
+	if size < bytesInMB {
+		return "less than 1 MB"
+	}
+	return Size(size)
+}
 
 // Size words a number of bytes, rounded up so that a shortage never reads as nought.
 func Size(size int64) string {

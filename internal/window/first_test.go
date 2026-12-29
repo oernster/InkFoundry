@@ -29,7 +29,7 @@ func TestAFirstVisit(t *testing.T) {
 	v.see("The tablet is ready").keep("prepared").press("Choose apps")
 	v.see("Choose your apps").keep("apps").offers("Tablet")
 	v.tick("inkboard", true).tick("inkgem", true).keep("appschosen").offers("Tablet", "Install")
-	same(t, "the total", v.now.Note, "2 apps: 46 MB to download, 62 MB on the tablet")
+	same(t, "the total", v.now.Note, "2 apps: 46 MB to download. The apps themselves take 62 MB; 44 GB stay free.")
 	v.press("Install").see("Where is InkBoard for?").keep("place").enter("Look up", "Nowhere")
 	v.see("Looking up the place").see("Where is InkBoard for?").keep("placenotfound").enter("Look up", "Springfield")
 	v.see("Looking up the place").see("Where is InkBoard for?").press("Use this place")

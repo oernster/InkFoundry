@@ -60,6 +60,37 @@ func TestTheAppsOnTheTablet(t *testing.T) {
 	}
 }
 
+// TestWhatAnAppTakes counts what an app saved since it was installed, not the app alone (FR-136).
+func TestWhatAnAppTakes(t *testing.T) {
+	t.Parallel()
+	w := newWorld(t)
+	tablet := w.open()
+	const kb = 1024
+	fill := func(name string, size int) { w.put("home/"+name, strings.Repeat("x", size*kb)) }
+	const apps = "xovi/exthome/appload/"
+	for _, id := range []string{"curiovault", "inkgem", "Not Ours"} {
+		fill(apps+id+"/external.manifest.json", 1)
+	}
+	fill(apps+"curiovault/curiovault", 300)
+	fill(apps+"shims/qtfb-shim.so", 100)
+	fill(".cache/curiovault/articles/one", 2000)
+	fill(".config/curiovault/notebook/page", 100)
+	takes, err := tablet.Footprints(t.Context())
+	must(t, err)
+	same(t, "apps measured", len(takes), 2)
+	// A folder and the end of a file take a few blocks of their own.
+	const slack = 64 * kb
+	near := func(what string, got int64, want int64) {
+		if got < want*kb || got > want*kb+slack {
+			t.Errorf("%s takes %d, want about %d", what, got, want*kb)
+		}
+	}
+	near("the app", takes["curiovault"].App, 301)
+	near("what it saved", takes["curiovault"].Saved, 2000)
+	near("the notes", takes["curiovault"].Own, 100)
+	same(t, "one that saved nothing", takes["inkgem"].Total(), takes["inkgem"].App)
+}
+
 func TestPreparationAndInterface(t *testing.T) {
 	t.Parallel()
 	w := newWorld(t)

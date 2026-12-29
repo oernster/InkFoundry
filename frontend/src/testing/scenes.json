@@ -47,7 +47,7 @@
      "line": "An illustrated encyclopaedia",
      "icon": "data:image/png;base64,iVBORw0=",
      "state": [
-      "17 MB",
+      "17 MB, grows with use",
       "not installed"
      ],
      "standing": "absent",
@@ -108,7 +108,7 @@
   "screen": "apps",
   "title": "Choose your apps",
   "lead": "",
-  "note": "2 apps: 46 MB to download, 62 MB on the tablet",
+  "note": "2 apps: 46 MB to download. The apps themselves take 62 MB; 44 GB stay free.",
   "actions": [
    {
     "key": "tablet",
@@ -155,7 +155,7 @@
      "line": "An illustrated encyclopaedia",
      "icon": "data:image/png;base64,iVBORw0=",
      "state": [
-      "17 MB",
+      "17 MB, grows with use",
       "not installed"
      ],
      "standing": "absent",
@@ -216,7 +216,7 @@
   "screen": "apps",
   "title": "2 updates are ready",
   "lead": "",
-  "note": "2 apps: 51 MB to download, 68 MB on the tablet",
+  "note": "2 apps: 51 MB to download. The apps themselves take 68 MB; 44 GB stay free.",
   "actions": [
    {
     "key": "tablet",
@@ -244,7 +244,7 @@
      "line": "A newspaper",
      "icon": "data:image/png;base64,iVBORw0=",
      "state": [
-      "1.1.2 · 12 MB",
+      "1.1.2 · 24 MB",
       "up to date"
      ],
      "standing": "installed",
@@ -274,7 +274,7 @@
      "icon": "data:image/png;base64,iVBORw0=",
      "state": [
       "1.1.0 → 1.1.1",
-      "17 MB · update"
+      "179 MB · update"
      ],
      "standing": "update",
      "on": true,
@@ -303,7 +303,7 @@
      "icon": "data:image/png;base64,iVBORw0=",
      "state": [
       "1.3.0 → 1.3.1",
-      "51 MB · update"
+      "24 MB · update"
      ],
      "standing": "update",
      "on": true,
@@ -1183,7 +1183,7 @@
      "line": "An illustrated encyclopaedia",
      "icon": "data:image/png;base64,iVBORw0=",
      "state": [
-      "17 MB",
+      "17 MB, grows with use",
       "not installed"
      ],
      "standing": "absent",
@@ -1293,7 +1293,7 @@
   "page": 0,
   "screen": "verdict",
   "title": "There is not enough room on the tablet",
-  "lead": "284 MB are needed and 100 MB are free, so 184 MB are missing. Choose fewer apps or make room on the tablet.",
+  "lead": "284 MB are needed, besides 100 MB that are kept free for your documents and for what the apps save. 100 MB are free, so 284 MB are missing. Choose fewer apps or make room on the tablet.",
   "note": "",
   "actions": [
    {
@@ -1450,7 +1450,7 @@
      "line": "",
      "icon": "",
      "state": [
-      "1.3.1"
+      "1.3.1 · 24 MB"
      ],
      "standing": "installed",
      "on": false,
@@ -1506,6 +1506,76 @@
     "lines": [
      "*Repair* installs the app again and leaves your notes alone.",
      "*Remove* takes the app off the tablet. It asks first."
+    ],
+    "big": false,
+    "warn": false
+   },
+   {
+    "title": "What it takes on the tablet",
+    "words": "",
+    "lines": [
+     "*The app itself:* 20 MB.",
+     "*What it has fetched and saved:* 3 MB.",
+     "*Your notes and settings:* less than 1 MB."
+    ],
+    "big": false,
+    "warn": false
+   }
+  ],
+  "icon": "data:image/png;base64,iVBORw0=",
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "apps": "Apps: 2 updates ready",
+   "check": "Check for updates",
+   "renew": ""
+  }
+ },
+ "oneappgrown": {
+  "serial": 0,
+  "page": 0,
+  "screen": "plain",
+  "title": "CurioVault 1.1.0",
+  "lead": "An illustrated encyclopaedia. Version 1.1.1 is ready.",
+  "note": "",
+  "actions": [
+   {
+    "key": "back",
+    "label": "Back",
+    "kind": ""
+   },
+   {
+    "key": "remove",
+    "label": "Remove",
+    "kind": "danger"
+   },
+   {
+    "key": "repair",
+    "label": "Repair",
+    "kind": "primary"
+   }
+  ],
+  "wait": "",
+  "setup": false,
+  "boxes": [
+   {
+    "title": "",
+    "words": "",
+    "lines": [
+     "*Repair* installs the app again and leaves your notes alone.",
+     "*Remove* takes the app off the tablet. It asks first."
+    ],
+    "big": false,
+    "warn": false
+   },
+   {
+    "title": "What it takes on the tablet",
+    "words": "",
+    "lines": [
+     "*The app itself:* 17 MB.",
+     "*What it has fetched and saved:* 161 MB.",
+     "*Your notes and settings:* less than 1 MB."
     ],
     "big": false,
     "warn": false
@@ -1652,7 +1722,7 @@
   "screen": "place",
   "title": "Where is InkBoard for?",
   "lead": "InkBoard shows the weather and warnings for one place.",
-  "note": "The place is sent to a place lookup and stored on the tablet only",
+  "note": "The place is sent to a place lookup, then stored on the tablet. InkBoard asks its weather and warning services about it.",
   "actions": [
    {
     "key": "skip",
@@ -1689,7 +1759,7 @@
   "screen": "place",
   "title": "Where is InkBoard for?",
   "lead": "InkBoard shows the weather and warnings for one place.",
-  "note": "The place is sent to a place lookup and stored on the tablet only",
+  "note": "The place is sent to a place lookup, then stored on the tablet. InkBoard asks its weather and warning services about it.",
   "actions": [
    {
     "key": "skip",
@@ -1745,7 +1815,7 @@
   "screen": "place",
   "title": "Where is InkBoard for?",
   "lead": "InkBoard shows the weather and warnings for one place.",
-  "note": "The place is sent to a place lookup and stored on the tablet only",
+  "note": "The place is sent to a place lookup, then stored on the tablet. InkBoard asks its weather and warning services about it.",
   "actions": [
    {
     "key": "skip",
@@ -1781,7 +1851,7 @@
   "page": 0,
   "screen": "plain",
   "title": "Prepare the tablet",
-  "lead": "The apps run inside AppLoad, a community project that is not made by reMarkable. This is done once.",
+  "lead": "The apps run inside AppLoad, a community project that is not made by reMarkable. This is done once, then again after each reMarkable update.",
   "note": "",
   "actions": [
    {
@@ -1815,6 +1885,15 @@
     "lines": [
      "Your documents and your reMarkable account.",
      "If a step fails, InkFoundry puts the normal reMarkable screen back."
+    ],
+    "big": false,
+    "warn": false
+   },
+   {
+    "title": "Worth knowing first",
+    "words": "",
+    "lines": [
+     "Each step has been tried against a stand-in for the tablet, not yet on a real one without xovi and AppLoad."
     ],
     "big": false,
     "warn": false
@@ -2005,7 +2084,7 @@
   "serial": 0,
   "page": 0,
   "screen": "plain",
-  "title": "Remove everything InkFoundry installed?",
+  "title": "Remove all the apps, AppLoad and xovi?",
   "lead": "The normal reMarkable screen stays; your documents are not touched.",
   "note": "",
   "actions": [
@@ -2028,7 +2107,8 @@
     "words": "",
     "lines": [
      "*Goes:* 1 app, AppLoad, xovi and the service that starts them.",
-     "*Stays:* the notes you made in the apps, developer mode and access over Wi-Fi."
+     "*Goes as well:* anything you put in xovi's folder yourself, such as apps and extensions that did not come from InkFoundry.",
+     "*Stays:* your notes and settings, what the apps have saved, developer mode, access over Wi-Fi and this computer's key."
     ],
     "big": false,
     "warn": false
@@ -2047,8 +2127,8 @@
   "serial": 0,
   "page": 0,
   "screen": "verdict",
-  "title": "The tablet is as it was",
-  "lead": "The notes you made in the apps are still there. So are developer mode and access over Wi-Fi.",
+  "title": "The apps, AppLoad and xovi were removed",
+  "lead": "The normal reMarkable screen is running. Your notes and settings are still there, with what the apps have saved. So are developer mode, access over Wi-Fi and this computer's key.",
   "note": "",
   "actions": [
    {
@@ -2107,7 +2187,7 @@
   "screen": "apps",
   "title": "1 update is ready",
   "lead": "",
-  "note": "2 apps: 134 MB to download, 147 MB on the tablet",
+  "note": "2 apps: 134 MB to download. The apps themselves take 147 MB; 44 GB stay free.",
   "actions": [
    {
     "key": "tablet",
@@ -2159,7 +2239,7 @@
      "line": "An illustrated encyclopaedia",
      "icon": "data:image/png;base64,iVBORw0=",
      "state": [
-      "17 MB",
+      "17 MB, grows with use",
       "not installed"
      ],
      "standing": "absent",
@@ -2172,7 +2252,7 @@
      "icon": "data:image/png;base64,iVBORw0=",
      "state": [
       "1.0.3 → 9.0.0",
-      "130 MB · update"
+      "24 MB · update"
      ],
      "standing": "update",
      "on": true,
@@ -2200,7 +2280,7 @@
      "line": "A nature field guide",
      "icon": "data:image/png;base64,iVBORw0=",
      "state": [
-      "1.1.0 · 63 MB",
+      "1.1.0 · 24 MB",
       "up to date"
      ],
      "standing": "installed",
@@ -2229,7 +2309,7 @@
   "page": 0,
   "screen": "plain",
   "title": "Remove InkGem?",
-  "lead": "The app goes. Your notes and settings stay on the tablet, so they are there if you install it again.",
+  "lead": "The app goes. Your notes, your settings and what it has saved stay on the tablet, so they are there if you install it again.",
   "note": "",
   "actions": [
    {
@@ -2247,7 +2327,7 @@
   "setup": false,
   "tick": {
    "name": "notes",
-   "label": "Delete my notes and settings for InkGem as well",
+   "label": "Delete my notes, my settings and all that was saved for InkGem as well",
    "on": false,
    "warning": ""
   },
@@ -2265,7 +2345,7 @@
   "page": 0,
   "screen": "verdict",
   "title": "InkGem was removed",
-  "lead": "Your notes and settings are still on the tablet.",
+  "lead": "Your notes, your settings and what was saved are still on the tablet.",
   "note": "",
   "actions": [
    {
@@ -2306,7 +2386,7 @@
   "page": 0,
   "screen": "verdict",
   "title": "2 apps were removed",
-  "lead": "Your notes and settings are still on the tablet.",
+  "lead": "Your notes, your settings and what was saved are still on the tablet.",
   "note": "",
   "actions": [
    {
@@ -2400,7 +2480,7 @@
      "line": "An illustrated encyclopaedia",
      "icon": "data:image/png;base64,iVBORw0=",
      "state": [
-      "1.1.1 · 17 MB",
+      "1.1.1 · 24 MB",
       "up to date"
      ],
      "standing": "installed",
@@ -2429,7 +2509,7 @@
      "line": "A cabinet of gemstones",
      "icon": "data:image/png;base64,iVBORw0=",
      "state": [
-      "1.3.1 · 51 MB",
+      "1.3.1 · 24 MB",
       "up to date"
      ],
      "standing": "installed",
@@ -2446,7 +2526,7 @@
      "line": "A nature field guide",
      "icon": "data:image/png;base64,iVBORw0=",
      "state": [
-      "9.0.0",
+      "9.0.0 · 24 MB",
       "newer than published"
      ],
      "standing": "installed",
@@ -2518,7 +2598,7 @@
   "page": 0,
   "screen": "plain",
   "title": "Remove 2 apps?",
-  "lead": "These apps go. Your notes and settings stay on the tablet, so they are there if you install them again.",
+  "lead": "These apps go. Your notes, your settings and what they have saved stay on the tablet, so they are there if you install them again.",
   "note": "",
   "actions": [
    {
@@ -2544,7 +2624,7 @@
   ],
   "tick": {
    "name": "notes",
-   "label": "Delete my notes and settings for 2 apps as well",
+   "label": "Delete my notes, my settings and all that was saved for 2 apps as well",
    "on": false,
    "warning": ""
   },
@@ -2626,6 +2706,15 @@
     "lines": [
      "Your documents and your reMarkable account.",
      "If a step fails, InkFoundry puts the normal reMarkable screen back."
+    ],
+    "big": false,
+    "warn": false
+   },
+   {
+    "title": "Worth knowing first",
+    "words": "",
+    "lines": [
+     "Each step has been tried against a stand-in for the tablet, not yet on a real one without xovi and AppLoad."
     ],
     "big": false,
     "warn": false
@@ -3255,7 +3344,7 @@
    },
    {
     "title": "Put the tablet back",
-    "words": "Removes the apps, AppLoad and xovi. Notes stay.",
+    "words": "Removes all the apps, AppLoad and xovi. Your notes and what the apps saved stay.",
     "action": {
      "key": "putback",
      "label": "Put back…",
@@ -3417,7 +3506,7 @@
   "page": 0,
   "screen": "verdict",
   "title": "This tablet's software is not covered yet",
-  "lead": "The tablet runs 3.30.0.1. InkFoundry has been tested with 3.29 only, so it changed nothing. Support for other versions arrives here by itself: open InkFoundry again later.",
+  "lead": "The tablet runs 3.30.0.1. InkFoundry has been tested with 3.29 only, so it changed nothing. If another version has been tried since, InkFoundry learns of it by itself: open it again later.",
   "note": "",
   "actions": [
    {

@@ -49,8 +49,11 @@ file travels twice.
 **An open app is never closed.** InkFoundry names it and waits, since something may be half written in it. The user
 has to walk to the tablet.
 
-**Notes are kept unless asked for twice.** Removing an app leaves what was written in it on the tablet, where it
-takes room until somebody deletes it.
+**Notes are kept unless asked for twice.** Removing an app leaves what was written and saved in it on the tablet,
+where it takes room until somebody deletes it.
+
+**Some room is always left.** No install fills the tablet: the user's documents and what the apps save need room too.
+A nearly full tablet may refuse an app that would just have fitted.
 
 **Never an older app over a newer one.** What the tablet holds stays, even when the list knows only an earlier
 version.
@@ -85,6 +88,9 @@ job then fails on purpose, so that the publisher hears of it.
 
 **Protected by HTTPS and checksums, not signed.** A damaged or swapped file is refused. Whoever controlled the
 list's own site could still change it.
+
+**A size is measured on the tablet, not taken from the list.** What an app saves as it is used can be many times the
+app itself. An app that is not there has only its published size, so one that grows says so beside it.
 
 **One list to install, update and remove.** What is ticked is what the buttons act on. Only updates start ticked, so
 nothing is removed that nobody chose.

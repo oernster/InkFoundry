@@ -2,6 +2,7 @@ package application
 
 import (
 	"context"
+	"errors"
 	"maps"
 	"slices"
 
@@ -36,5 +37,19 @@ func OnTablet(ctx context.Context, l *Link) ([]domain.App, error) {
 // ListApps lists the catalogue's apps against what the tablet holds (FR-060, FR-080).
 func ListApps(ctx context.Context, l *Link, apps []domain.App) (domain.Selection, error) {
 	have, err := ask(ctx, l, func(t Tablet) (map[string]string, error) { return t.Installed(ctx) })
-	return domain.Select(apps, have), err
+	if err != nil {
+		return domain.Selection{}, err
+	}
+	takes, err := Footprints(ctx, l)
+	return domain.Select(apps, have).Taking(takes), err
+}
+
+// Footprints measures what the apps take on the tablet, with all they have saved (FR-136). A size is
+// not worth the list: while the tablet still answers, a measurement that fails only leaves it out.
+func Footprints(ctx context.Context, l *Link) (map[string]domain.Footprint, error) {
+	takes, err := ask(ctx, l, func(t Tablet) (map[string]domain.Footprint, error) { return t.Footprints(ctx) })
+	if err != nil && ctx.Err() == nil && !errors.Is(err, ErrLost) {
+		return nil, nil
+	}
+	return takes, err
 }

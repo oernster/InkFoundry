@@ -112,7 +112,7 @@ func Problem(err error) Verdict {
 	case errors.As(err, &untested):
 		v.Title, v.ShowLog = "This tablet's software is not covered yet", false
 		v.Lead = fmt.Sprintf("The tablet runs %s. InkFoundry has been tested with %s only, so it changed nothing. "+
-			"Support for other versions arrives here by itself: open InkFoundry again later.",
+			"If another version has been tried since, InkFoundry learns of it by itself: open it again later.",
 			untested.Software, strings.Join(untested.Covered, ", "))
 	case errors.Is(err, ErrLost), errors.Is(err, ErrNoAnswer):
 		v.Title = "The tablet has gone quiet"
@@ -185,9 +185,9 @@ func removedWords(err error) string {
 
 func removedVerdict(results []Result, notes bool) Verdict {
 	v, missed := counted(results)
-	v.Lead = "Your notes and settings are still on the tablet."
+	v.Lead = "Your notes, your settings and what was saved are still on the tablet."
 	if notes {
-		v.Lead = "Your notes and settings for what was removed were deleted as well."
+		v.Lead = "Your notes, your settings and all that was saved for what was removed were deleted as well."
 	}
 	switch {
 	case len(results) == 1 && missed == 1:
@@ -209,7 +209,7 @@ func putBackAllVerdict(err error) Verdict {
 		return Verdict{Title: "The tablet was not put back completely", Lead: sentence(Words(err)) + " You can try again.", ShowLog: true}
 	}
 	return Verdict{
-		Good: true, Title: "The tablet is as it was",
-		Lead: "The notes you made in the apps are still there. So are developer mode and access over Wi-Fi.",
+		Good: true, Title: "The apps, AppLoad and xovi were removed",
+		Lead: "The normal reMarkable screen is running. Your notes and settings are still there, with what the apps have saved. So are developer mode, access over Wi-Fi and this computer's key.",
 	}
 }

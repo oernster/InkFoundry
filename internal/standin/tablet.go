@@ -52,6 +52,8 @@ type Tablet struct {
 	Notes    map[string]string
 	Settings map[string]string
 	OpenApps map[string]bool
+	// Takes is what an app takes, by its id; one that is not named takes Usual.
+	Takes map[string]domain.Footprint
 
 	// Fails and Hangs name steps that end badly or never.
 	Fails map[application.Step]bool
@@ -83,7 +85,7 @@ func NewTablet(clock *Clock) *Tablet {
 		WiFiPrinted: "3: wlan0: <UP>\n    inet 192.168.1.50/24 brd 192.168.1.255 scope global wlan0",
 		Free:        45_000_000_000,
 		Apps:        map[string]map[string]string{}, HeldApps: map[string]map[string]string{},
-		Notes: map[string]string{}, Settings: map[string]string{}, OpenApps: map[string]bool{},
+		Notes: map[string]string{}, Settings: map[string]string{}, OpenApps: map[string]bool{}, Takes: map[string]domain.Footprint{},
 		Fails: map[application.Step]bool{}, Hangs: map[application.Step]bool{},
 		Before: map[string]func() error{}, After: map[string]func() error{},
 		sent: map[application.Part]string{}, steps: map[string]*running{},
@@ -322,6 +324,22 @@ func (c *conn) Installed(ctx context.Context) (map[string]string, error) {
 			have[id] = versionOf(files)
 		}
 		return have
+	})
+}
+
+// Usual is what an app takes on the stand-in.
+var Usual = domain.Footprint{App: 20_000_000, Saved: 3_000_000, Own: 40_000}
+
+func (c *conn) Footprints(ctx context.Context) (map[string]domain.Footprint, error) {
+	return read(ctx, c, "Footprints", func(d *Tablet) map[string]domain.Footprint {
+		takes := map[string]domain.Footprint{}
+		for id := range d.Apps {
+			takes[id] = Usual
+			if own, named := d.Takes[id]; named {
+				takes[id] = own
+			}
+		}
+		return takes
 	})
 }
 

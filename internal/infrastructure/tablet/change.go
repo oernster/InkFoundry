@@ -127,7 +127,7 @@ func (c *conn) onApp(ctx context.Context, id, command string) error {
 		return err
 	}
 	return c.do(ctx, fill(command, "id", id, "apps", c.layout.apps(), "app", c.layout.apps(id), "held", c.layout.held(id), "holding", c.layout.held(),
-		"notes", path.Join(c.layout.home, ".config", id), "cache", path.Join(c.layout.home, ".cache", id)))
+		"notes", c.layout.notes(id), "cache", c.layout.saved(id)))
 }
 
 // WriteSettings never replaces settings that are there (FR-093).

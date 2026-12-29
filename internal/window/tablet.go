@@ -20,7 +20,7 @@ func (s *Session) tablet(ctx context.Context) screen {
 		Facts: []Fact{
 			{Name: "Address", Value: s.link.Address() + ", over Wi-Fi"},
 			{Name: "Software", Value: facts.Software},
-			{Name: "Free room", Value: application.Size(facts.Free)},
+			{Name: "Free room", Value: application.Spare(facts.Free)},
 			{Name: "AppLoad", Value: words, Action: button},
 			{Name: "Wi-Fi access", Value: "On"},
 		},
@@ -42,7 +42,7 @@ func (s *Session) tablet(ctx context.Context) screen {
 	}
 	if facts.Preparation.Installed {
 		scene.Boxes = append(scene.Boxes, Box{
-			Title: "Put the tablet back", Words: "Removes the apps, AppLoad and xovi. Notes stay.", Action: &putBack,
+			Title: "Put the tablet back", Words: "Removes all the apps, AppLoad and xovi. Your notes and what the apps saved stay.", Action: &putBack,
 		})
 	}
 	return s.follow(ctx, scene, nil, ways...)
@@ -104,7 +104,8 @@ func (s *Session) offerForgetHere(identities []string, title, lead string) scree
 	}
 }
 
-// putBack removes everything InkFoundry installed once the user agrees (FR-085).
+// putBack removes the apps with xovi's whole folder once the user agrees (FR-085). What somebody else put in
+// that folder goes with it, so that is said.
 func (s *Session) putBack(ctx context.Context) screen {
 	held, err := read(ctx, s, application.OnTablet)
 	if err != nil {
@@ -122,11 +123,12 @@ func (s *Session) putBack(ctx context.Context) screen {
 		return s.ended(ctx, verdict, s.quit(), way{goAhead("again", "Try again"), s.putBack})
 	}
 	return s.offer(ctx, Scene{
-		Screen: screenPlain, Title: "Remove everything InkFoundry installed?",
+		Screen: screenPlain, Title: "Remove all the apps, AppLoad and xovi?",
 		Lead: "The normal reMarkable screen stays; your documents are not touched.",
 		Boxes: []Box{{Lines: []string{
 			"*Goes:* " + count(len(held), "app") + ", AppLoad, xovi and the service that starts them.",
-			"*Stays:* the notes you made in the apps, developer mode and access over Wi-Fi.",
+			"*Goes as well:* anything you put in xovi's folder yourself, such as apps and extensions that did not come from InkFoundry.",
+			"*Stays:* your notes and settings, what the apps have saved, developer mode, access over Wi-Fi and this computer's key.",
 		}}},
 	}, way{action("cancel", "Cancel"), s.tablet}, way{risky("putback", "Remove everything"), putting})
 }

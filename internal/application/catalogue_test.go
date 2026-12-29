@@ -55,6 +55,32 @@ func TestAFifteenthApp(t *testing.T) {
 	same(t, "the first is out of date", shown.Rows()[0].State, domain.UpdateReady)
 }
 
+// TestSizesThatCannotBeMeasured keeps a size from costing the list (FR-136).
+func TestSizesThatCannotBeMeasured(t *testing.T) {
+	t.Parallel()
+	apps := []domain.App{app("inkgem", "1.3.1")}
+	for name, at := range map[string]struct {
+		method string
+		fault  error
+		want   error
+		total  int64
+	}{
+		"nothing wrong":     {"", nil, nil, standin.Usual.Total()},
+		"a size":            {"Footprints", errBroken, nil, 0},
+		"a lost connection": {"Footprints", application.ErrLost, application.ErrLost, 0},
+		"the apps":          {"Installed", errBroken, errBroken, 0},
+	} {
+		w := newWorld()
+		w.tablet.Give("inkgem", "1.3.0")
+		w.tablet.Before[at.method] = always(at.fault)
+		shown, err := application.ListApps(t.Context(), w.link(t), apps)
+		fails(t, name, err, at.want)
+		if at.want == nil {
+			same(t, name, shown.Rows()[0].Takes.Total(), at.total)
+		}
+	}
+}
+
 func TestACatalogueThatIsNotWhole(t *testing.T) {
 	t.Parallel()
 	c, err := application.LoadCatalogue(t.Context(), standin.Catalogue{Published: published(app("../xovi", "1.0.0"))})

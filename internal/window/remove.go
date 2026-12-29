@@ -18,12 +18,12 @@ func (s *Session) remove(apps []domain.App, cancelled, back screen) screen {
 		scene := func() Scene {
 			shown := Scene{
 				Screen: screenPlain, Title: "Remove " + named(apps) + "?",
-				Lead:    "The app goes. Your notes and settings stay on the tablet, so they are there if you install it again.",
-				Tick:    &Tick{Name: "notes", On: notes, Label: "Delete my notes and settings for " + named(apps) + " as well"},
+				Lead:    "The app goes. Your notes, your settings and what it has saved stay on the tablet, so they are there if you install it again.",
+				Tick:    &Tick{Name: "notes", On: notes, Label: "Delete my notes, my settings and all that was saved for " + named(apps) + " as well"},
 				Actions: []Action{action("cancel", "Cancel"), risky("remove", "Remove "+named(apps))},
 			}
 			if len(apps) > 1 {
-				shown.Lead = "These apps go. Your notes and settings stay on the tablet, so they are there if you install them again."
+				shown.Lead = "These apps go. Your notes, your settings and what they have saved stay on the tablet, so they are there if you install them again."
 				shown.Boxes = []Box{{Words: names(apps)}}
 			}
 			return shown

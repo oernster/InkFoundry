@@ -2,6 +2,7 @@ package window
 
 import (
 	"context"
+	"strings"
 	"testing"
 
 	"inkfoundry/internal/application"
@@ -91,6 +92,29 @@ func TestEveryFailureIsSaid(t *testing.T) {
 			v.see(said).says("It broke.").offers("Close", "Try again")
 		})
 	}
+}
+
+// TestAppsThatCannotBeMeasured are listed without a size, never with a wrong one (FR-136).
+func TestAppsThatCannotBeMeasured(t *testing.T) {
+	t.Parallel()
+	v := returning(t)
+	v.tablet.Give("inkgem", "1.3.0")
+	v.tablet.Give("inkquirer", "1.1.2")
+	v.tablet.Before["Footprints"] = always(errBroken)
+	v.begin().see("1 update is ready")
+	same(t, "an app with an update", strings.Join(v.row("inkgem").State, ", "), "1.3.0 → 1.3.1, update")
+	same(t, "an app up to date", strings.Join(v.row("inkquirer").State, ", "), "1.1.2, up to date")
+	v.more("inkgem").see("InkGem 1.3.0")
+	same(t, "the boxes under More", len(v.now.Boxes), 1)
+}
+
+// TestALinkLostWithoutTheInternet is said while the apps are measured as well.
+func TestALinkLostWithoutTheInternet(t *testing.T) {
+	t.Parallel()
+	v := returning(t)
+	v.session.Catalogue = standin.Catalogue{Err: errBroken}
+	v.tablet.Before["Footprints"] = always(application.ErrLost)
+	v.begin().see("The tablet has gone quiet")
 }
 
 type brokenPlaces struct{}

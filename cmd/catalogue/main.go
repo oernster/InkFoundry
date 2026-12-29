@@ -59,6 +59,7 @@ type sources struct {
 		Repository string `json:"repository"`
 		Line       string `json:"line"`
 		NeedsPlace bool   `json:"needsPlace"`
+		Grows      bool   `json:"grows"`
 	} `json:"apps"`
 }
 
@@ -177,7 +178,7 @@ func (p publisher) publish(ctx context.Context, text []byte) ([]byte, error) {
 		if app.Line = one.Line; app.Line == "" {
 			return nil, fmt.Errorf("%s: the sources say nothing about it", one.ID)
 		}
-		app.NeedsPlace = one.NeedsPlace
+		app.NeedsPlace, app.Grows = one.NeedsPlace, one.Grows
 		c.Apps = append(c.Apps, app)
 		p.say(fmt.Sprintf("%s %s: %d bytes to fetch, %d on the tablet", app.Name, app.Version, app.Package.Size, app.Room))
 	}

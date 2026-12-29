@@ -23,7 +23,7 @@ Site: [ernster.dev/InkFoundry](https://ernster.dev/InkFoundry/)
 ## Who it is for
 
 - Anyone with a reMarkable Paper Pro and a computer with Windows, macOS or Linux who wants the
-  apps without building them or typing commands.
+  apps without building them. Only Linux needs a command, to install InkFoundry itself.
 - Anyone who already prepared a tablet by hand. What is there is accepted as it is.
 
 ## Who it is not for
@@ -54,7 +54,9 @@ Site: [ernster.dev/InkFoundry](https://ernster.dev/InkFoundry/)
   On macOS it is dragged to Applications. On Linux it is a Flatpak.
 - **Updates itself.** When a newer InkFoundry is out, one press downloads it, checks it,
   puts it in place and opens it. On macOS and Linux it opens the download page instead.
-- **Removes** one app or several at once. Notes are kept unless you ask twice.
+- **Removes** one app or several at once. Notes and what the apps saved are kept unless you ask twice.
+- **Says what room it takes.** The size of an app on the tablet counts what it has saved. Before an install
+  it says how much room stays free; it never takes the last 100 MB.
 - **Asks where InkBoard is for**, by town or postcode, then writes its settings.
 - **Finds new apps.** Check for updates names those added to the list as well.
 
@@ -66,7 +68,10 @@ Site: [ernster.dev/InkFoundry](https://ernster.dev/InkFoundry/)
 - It prepares software 3.29 only. On another version it changes nothing and says so.
 - The list of apps is protected by HTTPS and is not signed.
 - It is not signed for Windows, which may therefore warn before the first run.
-- It sends no name, no account and no usage figures. It contacts the list of apps,
+- It cannot put back everything: developer mode stays on. Put back removes xovi's whole folder, with
+  anything you put there yourself.
+- It sends no name, no account and no usage figures. GitHub, where the files are, counts how often each is
+  downloaded. It contacts the list of apps,
   the places the files are published and your tablet. When the tablet's address has
   changed, it asks the addresses of your own network which of them is the tablet. For
   InkBoard it also sends the place you type to a lookup.

@@ -30,12 +30,23 @@ func StateOf(installed string, present bool, published string) State {
 	return UpToDate
 }
 
+// Footprint is what an app takes on the tablet, in bytes, as it was measured there.
+type Footprint struct {
+	// App is the app itself. Saved is what it fetched and kept since. Own is the user's notes and settings.
+	App, Saved, Own int64
+}
+
+// Total is all of it; nought when nothing was measured.
+func (f Footprint) Total() int64 { return f.App + f.Saved + f.Own }
+
 // Row is one line of the list of apps.
 type Row struct {
 	App    App
 	Have   string
 	State  State
 	Ticked bool
+	// Takes is empty for an app that is not on the tablet or could not be measured.
+	Takes Footprint
 }
 
 // Selection is the list of apps with its boxes. It is never changed: each
@@ -57,6 +68,15 @@ func Select(apps []App, installed map[string]string) Selection {
 	return Selection{rows: rows}
 }
 
+// Taking is the selection with what each app takes on the tablet, by its id.
+func (s Selection) Taking(takes map[string]Footprint) Selection {
+	rows := s.Rows()
+	for i, r := range rows {
+		rows[i].Takes = takes[r.App.ID]
+	}
+	return Selection{rows: rows}
+}
+
 // Keeping is the selection with the boxes of an earlier one, save that an update which was not there
 // before starts ticked (FR-105).
 func (s Selection) Keeping(before Selection) Selection {
@@ -72,13 +92,13 @@ func (s Selection) Keeping(before Selection) Selection {
 
 // Against is the same tablet against a newer list of apps.
 func (s Selection) Against(apps []App) Selection {
-	have := map[string]string{}
+	have, takes := map[string]string{}, map[string]Footprint{}
 	for _, r := range s.rows {
 		if r.State != NotInstalled {
-			have[r.App.ID] = r.Have
+			have[r.App.ID], takes[r.App.ID] = r.Have, r.Takes
 		}
 	}
-	return Select(apps, have).Keeping(s)
+	return Select(apps, have).Taking(takes).Keeping(s)
 }
 
 // Count is how many apps stand so.
@@ -142,6 +162,18 @@ func (s Selection) ToInstall() []App {
 		}
 	}
 	return apps
+}
+
+// Leaves is what stays free of the tablet's free bytes once the ticked apps are in place: an update
+// gives back what the app before it took.
+func (s Selection) Leaves(free int64) int64 {
+	_, room := Totals(s.ToInstall())
+	for _, r := range s.rows {
+		if r.Ticked && r.State == UpdateReady {
+			free += r.Takes.App
+		}
+	}
+	return free - room
 }
 
 // Totals are the bytes to download and the bytes needed on the tablet for some

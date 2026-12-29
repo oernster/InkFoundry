@@ -33,6 +33,9 @@ type App struct {
 	Room int64
 	// NeedsPlace is true of an app that must be told where it is (FR-090).
 	NeedsPlace bool
+	// Grows is true of an app that saves much of what it fetches, so that its own size is only the
+	// start of what it takes (FR-136).
+	Grows bool
 }
 
 // PrepSet is the preparation that suits some versions of the tablet's software.

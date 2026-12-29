@@ -113,10 +113,7 @@ func room(ctx context.Context, l *Link, apps []domain.App) error {
 	if err != nil {
 		return err
 	}
-	if _, needed := domain.Totals(apps); needed > free {
-		return NoRoom{Needed: needed, Free: free}
-	}
-	return nil
+	return Fits(free, apps)
 }
 
 // fetch downloads one package and checks it (FR-067, FR-068). An app that waits for a

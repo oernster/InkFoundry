@@ -45,7 +45,15 @@ func (l layout) apps(names ...string) string {
 func (l layout) held(names ...string) string {
 	return path.Join(append([]string{l.home, ".inkfoundry"}, names...)...)
 }
-func (l layout) settings(id string) string { return path.Join(l.home, ".config", id, "settings.json") }
+
+// notes is where the apps keep the user's notes and settings; saved is what they fetched and kept.
+func (l layout) notes(names ...string) string {
+	return path.Join(append([]string{l.home, ".config"}, names...)...)
+}
+func (l layout) saved(names ...string) string {
+	return path.Join(append([]string{l.home, ".cache"}, names...)...)
+}
+func (l layout) settings(id string) string { return l.notes(id, "settings.json") }
 func (l layout) keys() string              { return path.Join(l.home, ".ssh", "authorized_keys") }
 
 // header names the folders for steps.sh.

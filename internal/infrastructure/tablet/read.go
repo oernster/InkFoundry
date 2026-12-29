@@ -28,7 +28,7 @@ func (c *conn) line(ctx context.Context, command string) (string, error) {
 	return strings.TrimSpace(said), err
 }
 
-// blockSize is the unit df counts in with -k.
+// blockSize is the unit df and du count in with -k.
 const blockSize = 1024
 
 // FreeRoom reads the fourth column of df's last line.
@@ -122,6 +122,30 @@ done`, "apps", c.layout.apps()))
 		have[id] = manifest.Version
 	}
 	return have, nil
+}
+
+// Footprints has du add up an app's three folders. Each line holds their sizes, then the app's id; a
+// line of any other form is of an app that was not measured.
+func (c *conn) Footprints(ctx context.Context) (map[string]domain.Footprint, error) {
+	said, err := c.ask(ctx, fill(`
+for m in {apps}/*/`+pack.Manifest+`; do
+    [ -f "$m" ] || continue
+    d=${m%/*}
+    id=${d##*/}
+    for f in "$d" {saved}/"$id" {notes}/"$id"; do
+        if [ -d "$f" ]; then du -sk "$f" 2>/dev/null | cut -f 1; else echo 0; fi
+    done | tr '\n' ' '
+    echo "$id"
+done`, "apps", c.layout.apps(), "saved", c.layout.saved(), "notes", c.layout.notes()))
+	takes := map[string]domain.Footprint{}
+	for line := range strings.Lines(said) {
+		var f domain.Footprint
+		var id, more string
+		if n, _ := fmt.Sscan(line, &f.App, &f.Saved, &f.Own, &id, &more); n == 4 {
+			takes[id] = domain.Footprint{App: f.App * blockSize, Saved: f.Saved * blockSize, Own: f.Own * blockSize}
+		}
+	}
+	return takes, err
 }
 
 // Open looks for a process that runs the app's own program.

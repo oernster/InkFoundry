@@ -2,6 +2,7 @@ package window
 
 import (
 	"context"
+	"errors"
 	"fmt"
 
 	"inkfoundry/internal/application"
@@ -46,7 +47,7 @@ func (s *Session) choose(selection domain.Selection, facts application.Facts, ne
 		ways := []way{{action("tablet", "Tablet"), s.tablet}, {action(relisting, ""), s.relisted(&selection)}}
 		scene := func() Scene {
 			shown := Scene{
-				Screen: screenApps, Title: title, Note: totalsNote(selection, "Tick an app to install or remove it"),
+				Screen: screenApps, Title: title, Note: totalsNote(selection, facts.Free, "Tick an app to install or remove it"),
 				Actions: []Action{ways[0].Action},
 			}
 			shown.Actions = append(shown.Actions, removeTicked(selection)...)
@@ -123,8 +124,9 @@ func chooseTitle(selection domain.Selection) string {
 	}
 }
 
-// totalsNote says what the ticked apps take (FR-065), with idle for when no box is ticked.
-func totalsNote(selection domain.Selection, idle string) string {
+// totalsNote says what the ticked apps take (FR-065) and what that leaves free (FR-137), with idle for
+// when no box is ticked.
+func totalsNote(selection domain.Selection, free int64, idle string) string {
 	chosen := selection.ToInstall()
 	if len(chosen) == 0 {
 		if going := selection.ToRemove(); len(going) > 0 {
@@ -133,7 +135,17 @@ func totalsNote(selection domain.Selection, idle string) string {
 		return idle
 	}
 	download, room := domain.Totals(chosen)
-	return fmt.Sprintf("%s: %s to download, %s on the tablet", count(len(chosen), "app"), application.Size(download), application.Size(room))
+	short := application.NoRoom{}
+	if errors.As(application.Fits(free, chosen), &short) {
+		return fmt.Sprintf("%s: not enough room on the tablet, %s are missing.", count(len(chosen), "app"), application.Size(short.Short()))
+	}
+	left := selection.Leaves(free)
+	note := fmt.Sprintf("%s: %s to download. The apps themselves take %s; %s stay free.",
+		count(len(chosen), "app"), application.Size(download), application.Size(room), application.Spare(left))
+	if application.IsLittle(left) {
+		note += " That is little: an app that saves what you read needs room for anything new."
+	}
+	return note
 }
 
 func count(n int, thing string) string {
@@ -143,25 +155,39 @@ func count(n int, thing string) string {
 	return fmt.Sprintf("%d %ss", n, thing)
 }
 
-// appRow words one app. Its size is the room it takes on the tablet, the same on every row; the
-// foot says what is downloaded. The published list cannot tell the size of a newer version (FR-060).
+// appRow words one app. Its size is all it takes on the tablet, as it was measured there (FR-136).
+// One that is not there has only its published size, which for some is no more than the start.
 func appRow(r domain.Row) Row {
 	row := Row{ID: r.App.ID, Name: r.App.Name, Line: r.App.Line, Icon: r.App.Icon, On: r.Ticked, Standing: standsInstalled}
-	size := application.Size(r.App.Room)
 	switch r.State {
 	case domain.NotInstalled:
+		size := application.Size(r.App.Room)
+		if r.App.Grows {
+			size += ", grows with use"
+		}
 		row.State, row.Standing = []string{size, "not installed"}, standsAbsent
 		return row
 	case domain.UpToDate:
-		row.State = []string{r.Have + " · " + size, "up to date"}
+		row.State = []string{held(r), "up to date"}
 	case domain.UpdateReady:
-		row.State, row.Standing = []string{r.Have + " → " + r.App.Version, size + " · update"}, standsUpdate
+		row.State, row.Standing = []string{r.Have + " → " + r.App.Version, "update"}, standsUpdate
+		if r.Takes.Total() > 0 {
+			row.State[1] = application.Size(r.Takes.Total()) + " · update"
+		}
 	case domain.NewerOnTablet:
-		row.State = []string{r.Have, "newer than published"}
+		row.State = []string{held(r), "newer than published"}
 	}
 	more := action("more "+r.App.ID, "More")
 	row.More = &more
 	return row
+}
+
+// held is the version on the tablet with what the app takes there, if that could be measured.
+func held(r domain.Row) string {
+	if r.Takes.Total() == 0 {
+		return r.Have
+	}
+	return r.Have + " · " + application.Size(r.Takes.Total())
 }
 
 // preparedRow words the row of the tablet's preparation, with a button when it needs one.
@@ -200,7 +226,11 @@ func (s *Session) readied(facts application.Facts, back screen) screen {
 // (FR-101).
 func (s *Session) offline(again screen) screen {
 	return func(ctx context.Context) screen {
-		held, err := read(ctx, s, application.OnTablet)
+		apps, err := read(ctx, s, application.OnTablet)
+		if err != nil {
+			return s.unread(err)
+		}
+		takes, err := read(ctx, s, application.Footprints)
 		if err != nil {
 			return s.unread(err)
 		}
@@ -209,19 +239,19 @@ func (s *Session) offline(again screen) screen {
 			return s.unread(err)
 		}
 		versions := map[string]string{}
-		for _, app := range held {
+		for _, app := range apps {
 			versions[app.ID] = app.Version
 		}
-		return s.held(domain.Select(held, versions), facts, again)
+		return s.unlisted(domain.Select(apps, versions).Taking(takes), facts, again)
 	}
 }
 
-// held is the list of what is on the tablet, for want of the published one.
-func (s *Session) held(selection domain.Selection, facts application.Facts, again screen) screen {
+// unlisted is the list of what is on the tablet, for want of the published one.
+func (s *Session) unlisted(selection domain.Selection, facts application.Facts, again screen) screen {
 	return func(ctx context.Context) screen {
 		s.tell(selection)
 		// The boxes as they stand when it is come back to.
-		here := func(context.Context) screen { return s.held(selection, facts, again) }
+		here := func(context.Context) screen { return s.unlisted(selection, facts, again) }
 		ways := []way{
 			{action("tablet", "Tablet"), s.tablet}, {goAhead("again", "Try again"), again},
 			{action("ready", ""), s.readied(facts, s.apps)}, s.removal(&selection, here), {action(relisting, ""), again},
@@ -237,11 +267,11 @@ func (s *Session) held(selection domain.Selection, facts application.Facts, agai
 			s.preparedRow(shown.List, facts)
 			for _, r := range selection.Rows() {
 				row := appRow(r)
-				row.State = []string{r.Have}
+				row.State = []string{held(r)}
 				shown.List.Rows = append(shown.List.Rows, row)
 			}
 			if len(shown.List.Rows) > 0 {
-				shown.Note = totalsNote(selection, "Tick an app to remove it")
+				shown.Note = totalsNote(selection, facts.Free, "Tick an app to remove it")
 			}
 			return shown
 		}
@@ -275,6 +305,13 @@ func (s *Session) oneApp(r domain.Row, back screen) screen {
 			ways = append(ways, way{goAhead("repair", "Repair"), s.install([]domain.App{r.App}, application.Settings{})})
 		}
 		scene.Boxes = []Box{{Lines: words}}
+		if r.Takes.Total() > 0 {
+			scene.Boxes = append(scene.Boxes, Box{Title: "What it takes on the tablet", Lines: []string{
+				"*The app itself:* " + application.Taken(r.Takes.App) + ".",
+				"*What it has fetched and saved:* " + application.Taken(r.Takes.Saved) + ".",
+				"*Your notes and settings:* " + application.Taken(r.Takes.Own) + ".",
+			}})
+		}
 		return s.offer(ctx, scene, ways...)
 	}
 }

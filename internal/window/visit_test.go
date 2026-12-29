@@ -165,13 +165,15 @@ func published() domain.Catalogue {
 	}
 	board := app("inkboard", "InkBoard", "A dashboard", "1.1.2", 6, 11)
 	board.NeedsPlace = true
+	vault := app("curiovault", "CurioVault", "An illustrated encyclopaedia", "1.1.1", 11, 17)
+	vault.Grows = true
 	return domain.Catalogue{
 		Format:     domain.CatalogueFormat,
 		InkFoundry: domain.Release{Version: "1.0.0", Page: "https://example.com/inkfoundry"},
 		Sets:       []domain.PrepSet{{Software: []string{"3.29"}, Xovi: file("xovi/19", 1), AppLoad: file("appload/0.6.0", 1)}},
 		Apps: []domain.App{
 			app("inkquirer", "The Inkquirer", "A newspaper", "1.1.2", 7, 12), board,
-			app("curiovault", "CurioVault", "An illustrated encyclopaedia", "1.1.1", 11, 17),
+			vault,
 			app("inkcosmos", "InkCosmos", "A tour of the universe", "1.0.3", 123, 130),
 			app("inkgem", "InkGem", "A cabinet of gemstones", "1.3.1", 40, 51),
 			app("wildfolio", "WildFolio", "A nature field guide", "1.1.0", 56, 63),
