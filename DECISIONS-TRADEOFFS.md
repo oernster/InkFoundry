@@ -11,8 +11,8 @@ recorded in their
 each part. Nobody needs a terminal, Git or the source. It has to know about things that go wrong only once in a
 tablet's life.
 
-**Windows only, for one tablet.** It refuses any tablet but the reMarkable Paper Pro. A narrow promise can be
-tested; owners on macOS and Linux build the apps with the scripts instead.
+**Windows first, for one tablet.** It refuses any tablet but the reMarkable Paper Pro. A narrow promise can be
+tested. It is also built for macOS from the same source; owners on Linux build the apps with the scripts instead.
 
 **Developer mode is turned on by hand.** Turning it on erases the tablet, so InkFoundry shows how, begins with
 backing up and will not go on until the user says it is done. It cannot check that the backup was made.
@@ -61,7 +61,7 @@ version.
 recorded, so a stranger at its address is refused. Nobody can begin without the cable.
 
 **The password once, then a key.** The password is held in memory only. The key is the computer's own, sealed for
-the Windows account, so another account or computer has to be introduced to the tablet afresh.
+the user's account, so another account or computer has to be introduced to the tablet afresh.
 
 **The tablet is looked for, never typed in.** When its address has changed, InkFoundry asks the addresses of the
 computer's own networks which of them it is. A network owner may see those questions; a very large network is
@@ -107,6 +107,13 @@ uninstall. Somebody who wants them gone has to say so.
 **Not signed for Windows.** A certificate costs money every year for a free program. Windows may warn before the
 first run.
 
+**On macOS a signed disk image in place of a setup program.** Dragging an app to Applications is what a Mac
+user expects, so nothing had to be written for it. A new version is fetched by hand, since an app that changes
+itself loses its signature.
+
+**On macOS the key opens with a secret from the keychain.** Only the key's file is InkFoundry's own. A locked or
+lost keychain means giving the tablet's password again.
+
 ## Privacy
 
 **No account, name or usage figure is sent.** InkFoundry asks for the list and the files. InkBoard's place
@@ -121,7 +128,7 @@ never sent by itself.
 work on both sides, with a test that they agree.
 
 **Go with a web page for a window, no C code.** One language covers the tablet, the network and Windows. It relies
-on the WebView2 runtime that Windows brings.
+on the browser each system brings; on macOS the window itself needs that system's own compiler.
 
 **A stand-in tablet that refuses what a real one would.** Every step can be made to fail, which nobody would do to
 their own tablet. It proves only what is known of the real one, so the documents say what has not been tried.

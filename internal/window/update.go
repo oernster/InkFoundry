@@ -160,7 +160,7 @@ func (s *Session) learn(seen glanced) {
 		now := s.known.Against(seen.list.Apps)
 		s.known = &now
 	}
-	release, newer := seen.list.NewerThan(s.Version)
+	release, newer := s.newerIn(*seen.list)
 	_, err := domain.Compare(s.Version, release.Version)
 	s.found = nil
 	switch {

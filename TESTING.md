@@ -15,9 +15,10 @@ command is PowerShell, run from the repository root.
 2. The page's build: eslint, the type checker, then the bundle the program carries.
 3. gofmt must list nothing.
 4. `go vet`, then again with the tags of the program that ships.
-5. staticcheck must report nothing.
-6. The whole Go suite, never from cache.
-7. Coverage: no statement of the layers below may be left unrun.
+5. `go vet` for macOS, which has everything but the window compile for it.
+6. staticcheck must report nothing.
+7. The whole Go suite, never from cache.
+8. Coverage: no statement of the layers below may be left unrun.
 
 It ends with `PASS`. Trust the exit code, not the text:
 
@@ -62,8 +63,8 @@ The gate counts the unrun statements rather than reading the total, which rounds
   repair, uninstall, a folder that holds somebody's file, a damaged setup, the version
   Windows lists. An InkFoundry that is open is played by the test program, with a small
   window outside the screen that closes when asked or refuses to.
-- **The key and the log.** The key is sealed and read back through Windows; no password
-  reaches a file or the log.
+- **The key and the log.** The key is sealed and read back through Windows. The encryption
+  used on macOS is proved with a stand-in for the keychain. No password reaches a file or the log.
 - **The commands.** `cmd/package` and `cmd/catalogue` against made-up repositories and
   a made-up GitHub, with everything that must be refused.
 - **The page.** Each kind of screen, the keyboard, the screens that read themselves, the list
@@ -73,6 +74,7 @@ The gate counts the unrun statements rather than reading the total, which rounds
 ## What the tests never do
 
 - Reach a real tablet or the internet.
+- Run on macOS: its keychain, its window and `builddmg.sh` are tried by hand on a Mac.
 - Open a window on the screen or a browser.
 - Read or change the real `%LOCALAPPDATA%\InkFoundry`, an installed InkFoundry or its
   entry in Windows.

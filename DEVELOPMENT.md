@@ -1,7 +1,8 @@
 # Development
 
 How to build InkFoundry from source, make the apps' packages, publish the list of
-apps and cut a release. Every command is PowerShell, run from the repository root.
+apps and cut a release. Every command is PowerShell, run from the repository root; only the macOS
+build runs on a Mac.
 
 ## Tools
 
@@ -39,6 +40,44 @@ In order, it:
 
 Both results ship. People download `build/bin/InkFoundrySetup.exe`. An installed
 InkFoundry fetches `build/bin/InkFoundry.exe` to update itself. `build/` is ignored by git.
+
+## Building for macOS
+
+On a Mac with Apple Silicon, with Go and Homebrew installed:
+
+```bash
+./builddmg.sh
+```
+
+It makes `build/bin/InkFoundry.dmg`: a window with InkFoundry beside the Applications folder, to
+drag it across. In order, it:
+
+1. Looks for everything that can be missing: the tools, a Developer ID to sign with and the
+   credential for Apple's check. Homebrew fetches Node.js and create-dmg when they are missing.
+2. Builds the page and the app, with the version from `VERSION`.
+3. Tells macOS what the app is called and why it wants the local network, which macOS asks the
+   user about.
+4. Signs the app, has Apple check it and attaches the answer.
+5. Makes the disk image, then signs it and has it checked in the same way.
+
+The credential is kept once, in the keychain; the command asks for what it needs, which is an
+app-specific password rather than the one of the Apple account:
+
+```bash
+xcrun notarytool store-credentials InkFoundry
+```
+
+For a trial on the same Mac neither is needed. Never release the result:
+
+```bash
+ALLOW_UNNOTARIZED=1 ./builddmg.sh
+```
+
+It runs no tests: those are `test.ps1`'s, which also holds everything but the window to compile
+for macOS. **The app has not yet run on a Mac.**
+
+On macOS the key is encrypted with a secret in the user's keychain, what InkFoundry knows is in
+`~/Library/Application Support/InkFoundry` and a newer version is fetched by hand.
 
 ## Looking at a screen without a tablet
 

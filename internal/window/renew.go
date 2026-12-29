@@ -40,12 +40,22 @@ func (s *Session) heed(seen glanced) {
 	s.learn(seen)
 }
 
+// newerIn gives the InkFoundry on the list when it is newer than this one. Where the user puts it in
+// place, the file to replace this one with is of no use, so it is left out.
+func (s *Session) newerIn(list domain.Catalogue) (domain.Release, bool) {
+	release, newer := list.NewerThan(s.Version)
+	if s.ByHand {
+		release.Program = domain.File{}
+	}
+	return release, newer
+}
+
 // renewal is the offer of a newer InkFoundry (FR-086), nil when there is none or it was made.
 func (s *Session) renewal(then screen) screen {
 	if s.catalogue == nil || s.toldNewer {
 		return nil
 	}
-	release, newer := s.catalogue.NewerThan(s.Version)
+	release, newer := s.newerIn(*s.catalogue)
 	if !newer {
 		return nil
 	}
@@ -58,6 +68,9 @@ func (s *Session) newer(release domain.Release, then screen) screen {
 	if release.ReplacesItself() {
 		lead = "InkFoundry downloads it (" + application.Size(release.Program.Size) + "), puts it in place of this one and opens again. " +
 			"It keeps your tablet and its key."
+	}
+	if s.ByHand {
+		lead = "Download it, close this one, then drag the new one to Applications in its place. It keeps your tablet and its key."
 	}
 	return func(ctx context.Context) screen {
 		return s.offer(ctx, Scene{

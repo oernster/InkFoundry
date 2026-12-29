@@ -34,7 +34,7 @@ removal, InkBoard's place and InkFoundry's own setup on the computer.
 
 Won't this time:
 
-- macOS and Linux. The Windows parts are kept apart so they can follow.
+- Linux. The parts that belong to one system are kept apart so it can follow.
 - Any tablet other than the reMarkable Paper Pro.
 - Turning on developer mode for the user. It is done on the tablet, by hand.
 - Backing up or restoring the reMarkable's own documents. The guide says how.
@@ -120,11 +120,12 @@ The computer does every download. The tablet needs no internet access.
 | An open app's file cannot be overwritten | the deploy scripts |
 | The tablet sleeps within seconds unless held awake | measured for the apps |
 
-Windows 10 or 11 on x64 with the WebView2 runtime.
+Windows 10 or 11 on x64 with the WebView2 runtime. macOS 12 or later on Apple Silicon, added
+2026-12-29 at Oliver's request and not yet tried on a Mac.
 
 ### 2.4 Constraints
 
-- Go and Wails v2 with no CGO; the layering held by structural tests.
+- Go and Wails v2 with no CGO, save what Wails itself needs on macOS; the layering held by structural tests.
 - The preparation method follows remagic (MIT), credited in About. The files
   come from their authors' releases: xovi (LGPL-3.0), its extensions and
   AppLoad (GPL-3.0). InkFoundry is GPL-3.0.
@@ -218,8 +219,10 @@ folder.
 Verified by: `internal/infrastructure/tablet/keys_test.go::TestOtherKeysStay`
 
 **FR-022 The key is protected.** The key store shall encrypt the private key
-with the Windows data protection of the signed-in user.
-Verified by: `internal/infrastructure/keystore/keystore_windows_test.go::TestTheKeyIsNotReadable`
+for the signed-in user: with the data protection of Windows, else with a secret in the
+keychain of macOS.
+Verified by: `internal/infrastructure/keystore/keystore_windows_test.go::TestTheKeyIsNotReadable`,
+`internal/infrastructure/keystore/vault_test.go::TestAVaultSealsAKey`; the keychain by hand
 
 **FR-023 The key is proved.** When the public key has been added, the key
 service shall open a new connection with the key alone before it reports
@@ -467,6 +470,15 @@ Verified by: `internal/application/renew_test.go::TestInkFoundryReplacesItself`,
 `internal/window/renew_test.go::TestInkFoundryUpdatesItself`,
 `internal/infrastructure/program/program_test.go::TestAProgramReplacesItselfWhileItRuns`
 
+**FR-130 On macOS the user replaces it.** Where InkFoundry runs on macOS, it shall say when a
+newer InkFoundry is published and open its download page in place of FR-089.
+Verified by: `internal/window/renew_test.go::TestAnInkFoundryThatIsReplacedByHand`
+
+**FR-131 The disk image.** When `builddmg.sh` ends well, it shall leave one disk image that
+shows InkFoundry beside the Applications folder, signed and accepted by Apple. If anything it
+needs is missing, then it shall say what before it builds.
+Verified by: by hand, on a Mac
+
 **FR-109 An update of InkFoundry that fails.** If the new program cannot be fetched,
 checked or put in place, then InkFoundry shall leave its own file as it was, say why
 and offer the download page.
@@ -688,7 +700,7 @@ addresses of the computer's own networks. It sends no account, name or usage fig
 place.
 
 **NFR-USER-001 Per user.** Neither InkFoundry nor setup shall ask for administrator
-rights. InkFoundry shall write only under `%LOCALAPPDATA%\InkFoundry`, its own file when
+rights. On Windows InkFoundry shall write only under `%LOCALAPPDATA%\InkFoundry`, its own file when
 the user asked for an update (FR-089) and its version in Windows (FR-127). Setup shall
 write only what section 5 lists.
 
@@ -728,6 +740,9 @@ community projects, not reMarkable's.
 | The entry in Windows' list of installed apps | `HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\InkFoundry` | until uninstalled |
 | Shortcuts | the account's Start menu and desktop | until uninstalled or cleared |
 | Setup's log and its window's files | `%TEMP%\InkFoundrySetup` | until Windows or the user clears it |
+
+On macOS what stands under `%LOCALAPPDATA%\InkFoundry` is in `~/Library/Application Support/InkFoundry`,
+the secret that opens the key is in the login keychain and there is no setup.
 
 ## 6. Risks
 

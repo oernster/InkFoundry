@@ -1,3 +1,5 @@
+//go:build windows
+
 // Command installer is InkFoundry's setup program. It carries InkFoundry inside it and installs,
 // updates, repairs and uninstalls it for one Windows user.
 //

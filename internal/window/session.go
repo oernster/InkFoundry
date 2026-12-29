@@ -23,6 +23,8 @@ type Parts struct {
 	LogFile string
 	// Version is the InkFoundry that is running.
 	Version string
+	// ByHand is true where the user puts a newer InkFoundry in place, never InkFoundry itself.
+	ByHand bool
 	// Fault is what already went wrong before the window opened; nil when nothing did.
 	Fault error
 	// Idle waits as long as a tablet may be held awake with nobody doing anything.

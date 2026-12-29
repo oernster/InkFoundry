@@ -29,7 +29,9 @@ Site: [ernster.dev/InkFoundry](https://ernster.dev/InkFoundry/)
 ## Who it is not for
 
 - Owners of any other reMarkable tablet: it refuses to change one.
-- Anyone on macOS or Linux. Each app has scripts of its own for those.
+- Anyone on Linux. Each app has scripts of its own for it.
+- Anyone on macOS who wants a download. InkFoundry can be
+  [built for Apple Silicon](DEVELOPMENT.md#building-for-macos), which has not yet run on a Mac.
 - Anyone who does not want developer mode: the apps need it and turning it on
   **erases the tablet**. InkFoundry shows how to back up first.
 

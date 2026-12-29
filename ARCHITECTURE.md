@@ -42,10 +42,10 @@ internal/infrastructure/
     tablet           the tablet over SSH, with its own shell
     web              downloads over HTTPS
     machine          the clock and the local networks
-    program          InkFoundry's own file, replaced by a newer one
-    setup            the program folder, the shortcuts and the entry in Windows
+    program          InkFoundry's own file, replaced by a newer one on Windows
+    setup            the program folder, the shortcuts and the entry in Windows; nothing elsewhere
     home             the program's name and the folder of what it knows
-    keystore         this computer's key, sealed for the Windows account
+    keystore         this computer's key, sealed for the user's account
     tablets          the tablets this computer has met
     pack             making and opening an app's package
     catalogue        the list of apps as JSON, read and written
@@ -82,6 +82,7 @@ Dependencies point inwards. Only the two `main.go` join the window to the infras
 | Losing the cable | A cable that no longer answers means trying Wi-Fi: pulling it out is what people do once Wi-Fi works. |
 | Waiting for a sleeping tablet | After 5 seconds without an answer the window says that it waits. The user can wake the tablet or give up the question. |
 | Replacing InkFoundry while it runs | Windows lets nobody write to a program that runs, though it may be renamed. The old file steps aside, the new one waits for it to end, then deletes it. |
+| Replacing InkFoundry on macOS | It is one file of a signed app, so replacing it would break the signature. The download page is opened instead. |
 | Listing the right version in Windows | An installed InkFoundry corrects its own entry when it starts, so an update stays one file. |
 
 [DECISIONS-TRADEOFFS.md](DECISIONS-TRADEOFFS.md) records the choices behind the design and what each costs;

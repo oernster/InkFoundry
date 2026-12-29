@@ -2,13 +2,10 @@ package keystore
 
 import (
 	"bytes"
-	"errors"
 	"unsafe"
 
 	"golang.org/x/sys/windows"
 )
-
-var errEmpty = errors.New("there is nothing to protect or to open")
 
 // seal encrypts data with the Windows data protection of the signed-in user.
 func seal(data []byte) ([]byte, error) {
