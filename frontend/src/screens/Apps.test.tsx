@@ -75,8 +75,8 @@ test('the facts about the tablet have their buttons', async () => {
   expect(program.asked).toEqual(['choose 1 ready []'])
 })
 
-test('what a refresh brought is said beside the title', async () => {
+test('what a check brought is said beside the title', async () => {
   await opened('refreshed')
   expect(screen.getByRole('status').textContent).toBe(scenes.refreshed.list!.news)
-  expect(button('Refresh')).toBeTruthy()
+  expect(button('Check for updates')).toBeTruthy()
 })

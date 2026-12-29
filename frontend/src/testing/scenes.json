@@ -11,11 +11,6 @@
     "key": "tablet",
     "label": "Tablet",
     "kind": ""
-   },
-   {
-    "key": "refresh",
-    "label": "Refresh",
-    "kind": ""
    }
   ],
   "wait": false,
@@ -101,7 +96,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "Apps: none on the tablet",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "appschosen": {
@@ -115,11 +112,6 @@
    {
     "key": "tablet",
     "label": "Tablet",
-    "kind": ""
-   },
-   {
-    "key": "refresh",
-    "label": "Refresh",
     "kind": ""
    },
    {
@@ -211,7 +203,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "Apps: none on the tablet",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "appsreturn": {
@@ -225,11 +219,6 @@
    {
     "key": "tablet",
     "label": "Tablet",
-    "kind": ""
-   },
-   {
-    "key": "refresh",
-    "label": "Refresh",
     "kind": ""
    },
    {
@@ -346,7 +335,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "Apps: 2 updates ready",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "asleep": {
@@ -373,7 +364,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "broken": {
@@ -403,8 +396,58 @@
   "update": {
    "running": "1.0.0",
    "state": "unknown",
-   "words": "could not check for a newer one",
-   "button": "Check for updates"
+   "words": "could not check for updates",
+   "apps": "",
+   "check": "Check for updates",
+   "renew": ""
+  }
+ },
+ "checkedearly": {
+  "serial": 0,
+  "page": 0,
+  "screen": "welcome",
+  "title": "Welcome",
+  "lead": "InkFoundry puts the PaperDev apps on your reMarkable Paper Pro. The tablet has to be in developer mode first. Is it?",
+  "note": "",
+  "actions": [
+   {
+    "key": "close",
+    "label": "Close",
+    "kind": ""
+   }
+  ],
+  "wait": false,
+  "choices": [
+   {
+    "title": "Developer mode is on",
+    "words": "Connect the tablet and go on.",
+    "action": {
+     "key": "on",
+     "label": "Developer mode is on",
+     "kind": "primary"
+    },
+    "big": false,
+    "warn": false
+   },
+   {
+    "title": "It is new or I am not sure",
+    "words": "We will go through it together, starting with keeping your documents safe.",
+    "action": {
+     "key": "unsure",
+     "label": "It is new or I am not sure",
+     "kind": "primary"
+    },
+    "big": false,
+    "warn": false
+   }
+  ],
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "apps": "Apps: checked on their list, once the tablet is connected",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "connect": {
@@ -435,7 +478,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "connected": {
@@ -479,7 +524,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "finding": {
@@ -504,8 +551,10 @@
   "update": {
    "running": "1.0.0",
    "state": "checking",
-   "words": "checking for a newer one",
-   "button": ""
+   "words": "checking for updates",
+   "apps": "",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "forget": {
@@ -532,7 +581,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "Apps: none on the tablet",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "forgethere": {
@@ -559,7 +610,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "Apps: none on the tablet",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "forgotten": {
@@ -590,7 +643,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "gonequiet": {
@@ -621,7 +676,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "Apps: none on the tablet",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "guide1": {
@@ -659,7 +716,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "guide2": {
@@ -697,7 +756,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "guide3": {
@@ -734,7 +795,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "guide4": {
@@ -771,7 +834,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "guide5": {
@@ -807,7 +872,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "guide6": {
@@ -844,7 +911,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "guide7": {
@@ -881,7 +950,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "guide8": {
@@ -917,7 +988,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "installing": {
@@ -953,7 +1026,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "keylost": {
@@ -980,7 +1055,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "newer": {
@@ -1011,7 +1088,9 @@
    "running": "1.0.0",
    "state": "newer",
    "words": "1.1.0 is available",
-   "button": "Update to 1.1.0"
+   "apps": "",
+   "check": "Check for updates",
+   "renew": "Update to 1.1.0"
   }
  },
  "newerheld": {
@@ -1025,11 +1104,6 @@
    {
     "key": "tablet",
     "label": "Tablet",
-    "kind": ""
-   },
-   {
-    "key": "refresh",
-    "label": "Refresh",
     "kind": ""
    }
   ],
@@ -1109,14 +1183,16 @@
      "on": false
     }
    ],
-   "news": "",
+   "news": "Just checked. There are no new apps.",
    "prepared": "Needed by every app. Running on this tablet."
   },
   "update": {
    "running": "1.0.0",
    "state": "newer",
    "words": "1.1.0 is available",
-   "button": "Update to 1.1.0"
+   "apps": "Apps: none on the tablet",
+   "check": "Check for updates",
+   "renew": "Update to 1.1.0"
   }
  },
  "noanswer": {
@@ -1152,7 +1228,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "noroom": {
@@ -1183,7 +1261,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "notfound": {
@@ -1215,7 +1295,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "notrenewed": {
@@ -1246,7 +1328,9 @@
    "running": "1.0.0",
    "state": "newer",
    "words": "1.1.0 is available",
-   "button": "Update to 1.1.0"
+   "apps": "",
+   "check": "Check for updates",
+   "renew": "Update to 1.1.0"
   }
  },
  "nowifi": {
@@ -1273,7 +1357,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "offline": {
@@ -1321,8 +1407,10 @@
   "update": {
    "running": "1.0.0",
    "state": "unknown",
-   "words": "could not check for a newer one",
-   "button": "Check for updates"
+   "words": "could not check for updates",
+   "apps": "",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "oneapp": {
@@ -1367,7 +1455,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "Apps: 2 updates ready",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "openapp": {
@@ -1404,7 +1494,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "password": {
@@ -1444,7 +1536,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "place": {
@@ -1478,7 +1572,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "Apps: none on the tablet",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "placefound": {
@@ -1531,7 +1627,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "Apps: none on the tablet",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "placenotfound": {
@@ -1565,7 +1663,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "Apps: none on the tablet",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "prepare": {
@@ -1615,7 +1715,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "prepared": {
@@ -1673,7 +1775,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "preparefailed": {
@@ -1731,7 +1835,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "preparing": {
@@ -1777,7 +1883,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "putback": {
@@ -1816,7 +1924,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "Apps: all up to date",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "putbackdone": {
@@ -1847,7 +1957,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "Apps: all up to date",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "puttingback": {
@@ -1867,16 +1979,18 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "Apps: all up to date",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "refreshed": {
   "serial": 0,
   "page": 0,
   "screen": "apps",
-  "title": "Choose your apps",
+  "title": "1 update is ready",
   "lead": "",
-  "note": "Tick an app to install or remove it",
+  "note": "2 apps: 134 MB to download, 147 MB on the tablet",
   "actions": [
    {
     "key": "tablet",
@@ -1884,9 +1998,14 @@
     "kind": ""
    },
    {
-    "key": "refresh",
-    "label": "Refresh",
-    "kind": ""
+    "key": "remove",
+    "label": "Remove InkCosmos",
+    "kind": "danger"
+   },
+   {
+    "key": "install",
+    "label": "Install",
+    "kind": "primary"
    }
   ],
   "wait": false,
@@ -1926,7 +2045,7 @@
       "not installed"
      ],
      "standing": "absent",
-     "on": false
+     "on": true
     },
     {
      "id": "inkcosmos",
@@ -1934,11 +2053,16 @@
      "line": "A tour of the universe",
      "icon": "data:image/png;base64,iVBORw0=",
      "state": [
-      "130 MB",
-      "not installed"
+      "1.0.3 → 9.0.0",
+      "130 MB · update"
      ],
-     "standing": "absent",
-     "on": false
+     "standing": "update",
+     "on": true,
+     "more": {
+      "key": "more inkcosmos",
+      "label": "More",
+      "kind": ""
+     }
     },
     {
      "id": "inkgem",
@@ -1958,11 +2082,16 @@
      "line": "A nature field guide",
      "icon": "data:image/png;base64,iVBORw0=",
      "state": [
-      "63 MB",
-      "not installed"
+      "1.1.0 · 63 MB",
+      "up to date"
      ],
-     "standing": "absent",
-     "on": false
+     "standing": "installed",
+     "on": false,
+     "more": {
+      "key": "more wildfolio",
+      "label": "More",
+      "kind": ""
+     }
     }
    ],
    "news": "New on the list: InkGem, WildFolio.",
@@ -1972,7 +2101,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "Apps: 1 update ready",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "remove": {
@@ -2005,7 +2136,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "Apps: all up to date",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "removed": {
@@ -2043,7 +2176,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "removedseveral": {
@@ -2086,7 +2221,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "removelist": {
@@ -2100,11 +2237,6 @@
    {
     "key": "tablet",
     "label": "Tablet",
-    "kind": ""
-   },
-   {
-    "key": "refresh",
-    "label": "Refresh",
     "kind": ""
    },
    {
@@ -2211,7 +2343,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "Apps: all up to date",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "removenotes": {
@@ -2251,7 +2385,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "Apps: all up to date",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "removeseveral": {
@@ -2292,7 +2428,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "Apps: all up to date",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "renewing": {
@@ -2318,7 +2456,9 @@
    "running": "1.0.0",
    "state": "underway",
    "words": "updating",
-   "button": ""
+   "apps": "",
+   "check": "",
+   "renew": ""
   }
  },
  "repair": {
@@ -2372,7 +2512,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "reset": {
@@ -2412,7 +2554,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "started": {
@@ -2443,7 +2587,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "Apps: none on the tablet",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "stranger": {
@@ -2479,7 +2625,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "tablet": {
@@ -2547,7 +2695,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "Apps: none on the tablet",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "tabletnew": {
@@ -2614,7 +2764,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "undoing": {
@@ -2656,7 +2808,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "untested": {
@@ -2687,7 +2841,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "verdict": {
@@ -2730,7 +2886,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "verdictpart": {
@@ -2778,7 +2936,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "waiting": {
@@ -2804,7 +2964,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "Apps: none on the tablet",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "welcome": {
@@ -2850,7 +3012,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "wifisilent": {
@@ -2881,7 +3045,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "wifiworks": {
@@ -2914,7 +3080,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "wrongdevice": {
@@ -2945,7 +3113,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "",
+   "check": "Check for updates",
+   "renew": ""
   }
  },
  "wrongpassword": {
@@ -2985,7 +3155,9 @@
    "running": "1.0.0",
    "state": "latest",
    "words": "the latest version",
-   "button": "Check for updates"
+   "apps": "",
+   "check": "Check for updates",
+   "renew": ""
   }
  }
 }

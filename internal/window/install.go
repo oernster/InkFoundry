@@ -115,6 +115,7 @@ func (s *Session) installing(apps []domain.App, settings application.Settings) s
 		defer stop()
 		w := &watcher{session: s, ctx: ctx, apps: apps, stop: stop, far: map[string]far{}}
 		w.show("")
+		s.unknow()
 		verdict := s.Installer.Install(going, s.link, apps, settings, w)
 		back := way{goAhead("apps", "Back to the apps"), s.apps}
 		rest := missed(apps, verdict)

@@ -39,14 +39,18 @@ type Scene struct {
 	Update Update `json:"update"`
 }
 
-// Update is how InkFoundry itself stands to the published one (FR-116).
+// Update is how InkFoundry and the apps on the tablet stand to the published ones (FR-116).
 type Update struct {
 	Running string `json:"running"`
 	// State is one of the update states; Words says it, empty before the first look.
 	State string `json:"state"`
 	Words string `json:"words"`
-	// Button checks, else updates when State is newer; empty while neither can be asked for.
-	Button string `json:"button"`
+	// Apps says how the apps stand, empty until that can be told.
+	Apps string `json:"apps"`
+	// Check is the button that looks again and Renew the one that updates InkFoundry; each is
+	// empty while it cannot be asked for.
+	Check string `json:"check"`
+	Renew string `json:"renew"`
 }
 
 // Action is a button. The page hands its key back when it is pressed.
@@ -106,7 +110,7 @@ type Tick struct {
 // List is the list of apps.
 type List struct {
 	Rows []Row `json:"rows,omitempty"`
-	// News is what a refresh brought, said beside the title.
+	// News is what a check brought, said beside the title.
 	News string `json:"news"`
 	// Prepared is what the row of the tablet's preparation says.
 	Prepared string `json:"prepared"`

@@ -455,8 +455,8 @@ stay.
 Verified by: `internal/application/remove_test.go::TestPuttingTheTabletBack`; by hand on a tablet
 
 **FR-086 A newer InkFoundry.** When the catalogue names a newer InkFoundry, the
-window shall name both versions and offer the update once a visit, then again after
-each Refresh. It shall do so before a tablet is connected too.
+window shall name both versions and offer the update once a visit. It shall do so
+before a tablet is connected too. One that a check finds is named in the header (FR-116).
 Verified by: `internal/domain/catalogue_test.go::TestANewerInkFoundry`,
 `internal/window/renew_test.go::TestSomebodyWithoutATabletIsTold`
 
@@ -530,14 +530,16 @@ builds, with the apps in the order of the alphabet.
 Verified by: `cmd/catalogue/main_test.go::TestWrittenFromWhatIsPublished`,
 `cmd/catalogue/main_test.go::TestListedByTheAlphabet`
 
-**FR-105 Looking for new apps.** When the user presses "Refresh" on the Apps
-screen, the window shall fetch the catalogue again, read the tablet again and
-name the apps that were not on the list before.
-Verified by: `internal/window/refresh_test.go::TestRefreshing`
+**FR-105 A check on the Apps screen.** When a check is asked for on the Apps screen, the
+window shall fetch the catalogue again, read the tablet again and name the apps that
+were not on the list before. Ticked boxes shall stay ticked; an update that was not there
+before shall start ticked.
+Verified by: `internal/window/refresh_test.go::TestACheckOnTheListOfApps`,
+`internal/domain/selection_test.go::TestANewerList`
 
-**FR-106 A refresh that fails.** If that fetch fails, then the window shall say
-so and go on with the catalogue it had.
-Verified by: `internal/window/refresh_test.go::TestARefreshThatFails`
+**FR-106 A check there that fails.** If that fetch fails, then the window shall leave the
+Apps screen as it is and say in the header that it could not check.
+Verified by: `internal/window/refresh_test.go::TestACheckThatFails`
 
 **FR-107 The list follows the releases.** When a release has changed, the
 catalogue command shall fetch and check only the files that the catalogue does
@@ -586,10 +588,16 @@ Verified by: `frontend/src/useAutoScroll.test.tsx`
 
 **FR-116 The version in view.** The window shall show on every screen the version that
 runs, whether it is the latest and a button "Check for updates". When that button is
-pressed, the window shall look again and say what came of it. While a newer version is
-known, the button shall update to it instead.
+pressed, the window shall look for a newer InkFoundry and for newer versions of the apps
+on the tablet, then say what came of both. While a newer InkFoundry is known, a button
+beside its version shall update to it.
 Verified by: `internal/window/update_test.go::TestCheckingForUpdates`,
-`internal/window/update_test.go::TestUpdatingFromAnyScreen`
+`internal/window/update_test.go::TestUpdatingFromAnyScreen`,
+`internal/window/refresh_test.go::TestACheckElsewhere`
+
+**FR-120 A check with no tablet.** If a check is asked for before the apps on the tablet
+are known, then the window shall say that the apps are checked once it is connected.
+Verified by: `internal/window/refresh_test.go::TestACheckWithNoTablet`
 
 **FR-117 A check that fails.** If the check cannot reach the catalogue, then the window
 shall say that it could not check, never that the version is the latest.

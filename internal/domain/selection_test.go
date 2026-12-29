@@ -59,6 +59,20 @@ func TestBoxesStartFromTheTablet(t *testing.T) {
 	}
 }
 
+// TestANewerList is FR-105: the boxes stay, save for an update that was not there before.
+func TestANewerList(t *testing.T) {
+	t.Parallel()
+	apps := fourApps()
+	apps[2].Version = "1.3.0"
+	apps = append(apps, App{ID: "added", Version: "1.0.0"})
+	now := sample().Tick("older", false).Tick("fresh", true).Against(apps)
+	expect(t, "ticked", ticked(now), "fresh", "same")
+	if n := now.Count(UpdateReady); n != 2 {
+		t.Errorf("%d updates are ready", n)
+	}
+	expect(t, "with nothing before", ticked(sample().Keeping(Selection{})), "older")
+}
+
 func TestAllAndNone(t *testing.T) {
 	t.Parallel()
 	expect(t, "all", ticked(sample().All()), "fresh", "older", "same", "ahead")

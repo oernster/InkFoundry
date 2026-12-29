@@ -9,34 +9,37 @@ import (
 	"inkfoundry/internal/standin"
 )
 
-// stands waits for what the header says of InkFoundry itself.
-func (v *visit) stands(state, words, button string) *visit {
+// stands waits for what the header says of InkFoundry itself. The button that checks is always there,
+// save during an update.
+func (v *visit) stands(state, words, renew string) *visit {
 	v.t.Helper()
 	v.until("the header saying "+state, func(s Scene) bool { return s.Update.State == state })
-	same(v.t, "the header", v.now.Update, Update{Running: v.session.Version, State: state, Words: words, Button: button})
+	check := checkWords
+	if state == updateUnderWay {
+		check = ""
+	}
+	v.now.Update.Apps = ""
+	same(v.t, "the header", v.now.Update, Update{Running: v.session.Version, State: state, Words: words, Check: check, Renew: renew})
 	return v
 }
 
-// TestCheckingForUpdates is FR-116: a check is always answered, on the page that is shown.
+// TestCheckingForUpdates is FR-116: a check is always answered.
 func TestCheckingForUpdates(t *testing.T) {
 	t.Parallel()
 	v := returning(t)
-	same(t, "before anything is known", v.session.Scene().Update.Button, "Check for updates")
-	v.begin().stands("checking", "checking for a newer one", "").see("Choose your apps")
+	same(t, "before anything is known", v.session.Scene().Update.Check, "Check for updates")
+	v.begin().stands("checking", "checking for updates", "").see("Choose your apps")
 	same(t, "the header", v.now.Update.Words, "the latest version")
+
+	v.check().stands("checking", "checking for updates", "").stands("latest", "the latest version", "").news(nothingNew)
 	page := v.now.Page
 
-	v.session.Check(t.Context())
-	v.stands("checking", "checking for a newer one", "").stands("latest", "the latest version", "Check for updates")
-
 	v.session.Catalogue = standin.Catalogue{Err: errBroken}
-	v.session.Check(t.Context())
-	v.stands("unknown", "could not check for a newer one", "Check for updates")
+	v.check().stands("unknown", "could not check for updates", "")
+	same(t, "the page was left alone", v.now.Page, page)
 
 	v.session.Catalogue = newer(true)
-	v.session.Check(t.Context())
-	v.stands("newer", "1.1.0 is available", "Update to 1.1.0").keep("newerheld")
-	same(t, "the page was left alone", v.now.Page, page)
+	v.check().stands("newer", "1.1.0 is available", "Update to 1.1.0").see("One moment").news(nothingNew).keep("newerheld")
 }
 
 // TestUpdatingFromAnyScreen is FR-116: the update is taken there and the page kept as it was.
@@ -45,8 +48,7 @@ func TestUpdatingFromAnyScreen(t *testing.T) {
 	v := returning(t)
 	v.begin().see("Choose your apps").tick("inkgem", true)
 	v.session.Catalogue = newer(true)
-	v.session.Check(t.Context())
-	v.stands("newer", "1.1.0 is available", "Update to 1.1.0")
+	v.check().stands("newer", "1.1.0 is available", "Update to 1.1.0").see("One moment").news(nothingNew)
 	v.downloads.Altered[newer(true).Published.InkFoundry.Program.URL] = true
 	// A check meanwhile changes nothing.
 	v.downloads.Fetching = func(string) { v.session.Check(t.Context()) }

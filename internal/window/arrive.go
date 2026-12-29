@@ -133,6 +133,7 @@ func (s *Session) leadTo(route domain.Route) screen {
 // published gives the catalogue, fetched the first time it is needed. When it cannot, it gives the
 // screen that says so (FR-101).
 func (s *Session) published(ctx context.Context, again screen) (domain.Catalogue, screen) {
+	s.adopt()
 	if s.catalogue == nil {
 		if err := s.fetch(ctx); err != nil {
 			return domain.Catalogue{}, s.offline(again)

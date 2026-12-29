@@ -14,12 +14,12 @@ import (
 const EveryApp = ""
 
 // apps reads the tablet and shows the list (FR-060).
-func (s *Session) apps(context.Context) screen { return s.list("") }
+func (s *Session) apps(context.Context) screen { return s.list("", domain.Selection{}) }
 
-// list is that screen with what a refresh brought, if there was one.
-func (s *Session) list(news string) screen {
+// list is that screen with what a check brought (if there was one) and with the boxes as they were before.
+func (s *Session) list(news string, before domain.Selection) screen {
 	return func(ctx context.Context) screen {
-		catalogue, instead := s.published(ctx, s.list(news))
+		catalogue, instead := s.published(ctx, s.list(news, before))
 		if instead != nil {
 			return instead
 		}
@@ -33,20 +33,21 @@ func (s *Session) list(news string) screen {
 		if err != nil {
 			return s.unread(err)
 		}
-		return s.choose(selection, facts, news)
+		return s.choose(selection.Keeping(before), facts, news)
 	}
 }
 
 func (s *Session) choose(selection domain.Selection, facts application.Facts, news string) screen {
 	return func(ctx context.Context) screen {
+		s.tell(selection)
 		// The boxes as they stand when it is come back to.
 		here := func(context.Context) screen { return s.choose(selection, facts, news) }
 		title := chooseTitle(selection)
-		ways := []way{{action("tablet", "Tablet"), s.tablet}, {action("refresh", "Refresh"), s.refresh}}
+		ways := []way{{action("tablet", "Tablet"), s.tablet}, {action(relisting, ""), s.relisted(&selection)}}
 		scene := func() Scene {
 			shown := Scene{
 				Screen: screenApps, Title: title, Note: totalsNote(selection, "Tick an app to install or remove it"),
-				Actions: []Action{ways[0].Action, ways[1].Action},
+				Actions: []Action{ways[0].Action},
 			}
 			shown.Actions = append(shown.Actions, removeTicked(selection)...)
 			if len(selection.ToInstall()) > 0 {
@@ -112,19 +113,14 @@ func ticking(selection domain.Selection, name string, on bool) domain.Selection 
 }
 
 func chooseTitle(selection domain.Selection) string {
-	ready := 0
-	for _, r := range selection.Rows() {
-		if r.State == domain.UpdateReady {
-			ready++
-		}
-	}
-	switch ready {
+	switch ready := selection.Count(domain.UpdateReady); ready {
 	case 0:
 		return "Choose your apps"
 	case 1:
 		return "1 update is ready"
+	default:
+		return fmt.Sprintf("%d updates are ready", ready)
 	}
-	return fmt.Sprintf("%d updates are ready", ready)
 }
 
 // totalsNote says what the ticked apps take (FR-065), with idle for when no box is ticked.
@@ -223,11 +219,12 @@ func (s *Session) offline(again screen) screen {
 // held is the list of what is on the tablet, for want of the published one.
 func (s *Session) held(selection domain.Selection, facts application.Facts, again screen) screen {
 	return func(ctx context.Context) screen {
+		s.tell(selection)
 		// The boxes as they stand when it is come back to.
 		here := func(context.Context) screen { return s.held(selection, facts, again) }
 		ways := []way{
 			{action("tablet", "Tablet"), s.tablet}, {goAhead("again", "Try again"), again},
-			{action("ready", ""), s.readied(facts, s.apps)}, s.removal(&selection, here),
+			{action("ready", ""), s.readied(facts, s.apps)}, s.removal(&selection, here), {action(relisting, ""), again},
 		}
 		scene := func() Scene {
 			shown := Scene{

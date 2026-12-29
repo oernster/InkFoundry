@@ -27,8 +27,8 @@ func TestAFirstVisit(t *testing.T) {
 		return s.Progress != nil && strings.HasPrefix(s.Progress.Status, string(application.StageTable))
 	}).keep("preparing").offers()
 	v.see("The tablet is ready").keep("prepared").press("Choose apps")
-	v.see("Choose your apps").keep("apps").offers("Tablet", "Refresh")
-	v.tick("inkboard", true).tick("inkgem", true).keep("appschosen").offers("Tablet", "Refresh", "Install")
+	v.see("Choose your apps").keep("apps").offers("Tablet")
+	v.tick("inkboard", true).tick("inkgem", true).keep("appschosen").offers("Tablet", "Install")
 	same(t, "the total", v.now.Note, "2 apps: 46 MB to download, 62 MB on the tablet")
 	v.press("Install").see("Where is InkBoard for?").keep("place").enter("Look up", "Nowhere")
 	v.see("Looking up the place").see("Where is InkBoard for?").keep("placenotfound").enter("Look up", "Springfield")
@@ -135,7 +135,7 @@ func TestATabletUpdatedSince(t *testing.T) {
 	v.tablet.Software, v.tablet.Hooked = "3.29.2.0", false
 	v.tablet.Give("inkgem", "1.3.1")
 	v.begin().see("The tablet's software has been updated").says("3.29.1.0", "3.29.2.0").keep("repair").press("Not now")
-	v.see("Choose your apps").offers("Tablet", "Refresh", "Prepare…").press("Prepare…")
+	v.see("Choose your apps").offers("Tablet", "Prepare…").press("Prepare…")
 	v.see("The tablet's software has been updated").press("Prepare it again").see("The tablet is ready").press("Choose apps")
 	v.see("Choose your apps").says("Running on this tablet")
 }

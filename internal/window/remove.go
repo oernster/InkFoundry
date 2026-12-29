@@ -60,6 +60,7 @@ func (s *Session) removing(apps []domain.App, agreed application.Removal) screen
 	return func(ctx context.Context) screen {
 		w := &remover{session: s, ctx: ctx, apps: apps, gone: map[string]bool{}}
 		w.show("")
+		s.unknow()
 		verdict, err := s.Installer.Remove(ctx, s.link, apps, agreed, w)
 		if err != nil {
 			return s.trouble(err, s.apps)

@@ -9,18 +9,16 @@ import (
 	"inkfoundry/internal/domain"
 )
 
-// This file reads the published list of apps again while InkFoundry stays open (FR-105).
+// This file reads the published list of apps, the first time and while InkFoundry stays open (FR-105).
 
-// refresh fetches the list once more and says what it brought. When it cannot be fetched, the one
-// already there stays in use.
-func (s *Session) refresh(ctx context.Context) screen {
-	before := s.catalogue
-	// Whoever asks what is new is told of a newer InkFoundry again.
-	s.toldNewer = false
-	if err := s.fetch(ctx); err != nil {
-		return s.list("The list could not be fetched just now, so this is the one from before. Press Refresh to try again.")
+// relisted shows the list that a check brought and says what is new on it. The tablet is read again;
+// the boxes are read when the time comes.
+func (s *Session) relisted(selection *domain.Selection) screen {
+	return func(context.Context) screen {
+		before := s.catalogue.Apps
+		s.adopt()
+		return s.list(news(before, s.catalogue.Apps), *selection)
 	}
-	return s.list(news(before.Apps, s.catalogue.Apps))
 }
 
 // fetch gets the published list. A list that is not whole changes nothing.
@@ -45,7 +43,7 @@ func news(before, now []domain.App) string {
 		}
 	}
 	if len(added) == 0 {
-		return "This is the latest list. There are no new apps."
+		return "Just checked. There are no new apps."
 	}
 	return "New on the list: " + strings.Join(added, ", ") + "."
 }

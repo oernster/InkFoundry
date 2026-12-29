@@ -14,17 +14,17 @@ func TestRemovingWhatIsTicked(t *testing.T) {
 	v.tablet.Give("inkgem", "1.3.1")
 	v.tablet.Give("curiovault", "1.1.1")
 	v.tablet.Give("wildfolio", "9.0.0")
-	v.begin().see("Choose your apps").offers("Tablet", "Refresh")
+	v.begin().see("Choose your apps").offers("Tablet")
 	same(t, "a box starts clear", v.row("inkgem").On || v.row("curiovault").On || v.row("wildfolio").On, false)
-	v.tick("inkgem", true).offers("Tablet", "Refresh", "Remove InkGem").tick("wildfolio", true).says("2 apps ticked").offers("Tablet", "Refresh", "Remove 2 apps").keep("removelist")
+	v.tick("inkgem", true).offers("Tablet", "Remove InkGem").tick("wildfolio", true).says("2 apps ticked").offers("Tablet", "Remove 2 apps").keep("removelist")
 	v.press("Remove 2 apps").see("Remove 2 apps?").says("InkGem and WildFolio").keep("removeseveral").press("Cancel")
-	v.see("Choose your apps").offers("Tablet", "Refresh", "Remove 2 apps")
-	v.tick("inkcosmos", true).says("1 app: ").offers("Tablet", "Refresh", "Remove 2 apps", "Install")
+	v.see("Choose your apps").offers("Tablet", "Remove 2 apps")
+	v.tick("inkcosmos", true).says("1 app: ").offers("Tablet", "Remove 2 apps", "Install")
 	v.press("Remove 2 apps").see("Remove 2 apps?").press("Remove 2 apps")
 	v.see("2 apps were removed").offers("Close", "Back to the apps").keep("removedseveral")
 	same(t, "what is left", strings.Join(installed(v), " "), "curiovault")
 	same(t, "a note", v.tablet.Notes["inkgem"], "a note in inkgem")
-	v.press("Back to the apps").see("Choose your apps").offers("Tablet", "Refresh")
+	v.press("Back to the apps").see("Choose your apps").offers("Tablet")
 }
 
 // TestRemovingSeveralWithTheirNotes asks twice, as for one app (FR-084).

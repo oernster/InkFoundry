@@ -27,8 +27,8 @@ func TestALaterVisit(t *testing.T) {
 	}
 	same(t, "an app with an update is ticked", v.row("inkgem").On, true)
 	same(t, "any other is clear", v.row("inkboard").On || v.row("inkquirer").On || v.row("wildfolio").On, false)
-	v.offers("Tablet", "Refresh", "Remove 2 apps", "Update 2 apps").tick("inkboard", true).offers("Tablet", "Refresh", "Remove 2 apps", "Install").tick(EveryApp, false).says("Tick an app to install or remove it").offers("Tablet", "Refresh")
-	v.tick("wildfolio", true).says("1 app ticked").offers("Tablet", "Refresh", "Remove WildFolio")
+	v.offers("Tablet", "Remove 2 apps", "Update 2 apps").tick("inkboard", true).offers("Tablet", "Remove 2 apps", "Install").tick(EveryApp, false).says("Tick an app to install or remove it").offers("Tablet")
+	v.tick("wildfolio", true).says("1 app ticked").offers("Tablet", "Remove WildFolio")
 	v.tick(EveryApp, false).tick("curiovault", true).more("inkgem").see("InkGem 1.3.0").keep("oneapp").offers("Back", "Remove", "Repair").press("Back")
 	v.see("2 updates are ready")
 	same(t, "the boxes are as they were left", v.row("curiovault").On && !v.row("inkgem").On, true)

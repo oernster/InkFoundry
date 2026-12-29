@@ -57,6 +57,41 @@ func Select(apps []App, installed map[string]string) Selection {
 	return Selection{rows: rows}
 }
 
+// Keeping is the selection with the boxes of an earlier one, save that an update which was not there
+// before starts ticked (FR-105).
+func (s Selection) Keeping(before Selection) Selection {
+	was := map[string]Row{}
+	for _, r := range before.rows {
+		was[r.App.ID] = r
+	}
+	return s.with(func(r Row) bool {
+		b := was[r.App.ID]
+		return b.Ticked || r.State == UpdateReady && b.State != UpdateReady
+	})
+}
+
+// Against is the same tablet against a newer list of apps.
+func (s Selection) Against(apps []App) Selection {
+	have := map[string]string{}
+	for _, r := range s.rows {
+		if r.State != NotInstalled {
+			have[r.App.ID] = r.Have
+		}
+	}
+	return Select(apps, have).Keeping(s)
+}
+
+// Count is how many apps stand so.
+func (s Selection) Count(state State) int {
+	n := 0
+	for _, r := range s.rows {
+		if r.State == state {
+			n++
+		}
+	}
+	return n
+}
+
 // Rows are the lines of the list.
 func (s Selection) Rows() []Row { return slices.Clone(s.rows) }
 

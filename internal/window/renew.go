@@ -17,6 +17,7 @@ const glanceTime = 3 * time.Second
 
 // glance fetches the list beside the search for the tablet, unless it is there already.
 func (s *Session) glance(ctx context.Context) <-chan glanced {
+	s.adopt()
 	seen := make(chan glanced, 1)
 	if s.catalogue != nil {
 		seen <- glanced{list: s.catalogue}

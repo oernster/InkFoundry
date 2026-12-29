@@ -32,7 +32,9 @@ export interface Update {
   running: string
   state: string
   words: string
-  button: string
+  apps: string
+  check: string
+  renew: string
 }
 
 export interface Action {

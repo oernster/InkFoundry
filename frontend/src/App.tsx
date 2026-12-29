@@ -86,10 +86,12 @@ export function App() {
     foot = <Foot scene={scene} calls={calls} text={text} />
   }
   const update = scene?.update
-  const newer = update?.state === 'newer'
-  const askUpdate = () => {
+  const check = () => {
     setRefusal('')
-    if (!newer) return void api.checkForUpdates(setRefusal)
+    void api.checkForUpdates(setRefusal)
+  }
+  const renew = () => {
+    setRefusal('')
     setOver(null)
     void api.updateNow(setRefusal)
   }
@@ -103,14 +105,14 @@ export function App() {
           <div className="name">InkFoundry</div>
           <div className="sub">Your gateway to the PaperDev ecosystem.</div>
           {update && (
-            <div className={`version ${update.state}`} aria-live="polite">
-              Version {update.running}{update.words && ` · ${update.words}`}
+            <div className="version" aria-live="polite">
+              <span className={update.state}>Version {update.running}{update.words && ` · ${update.words}`}</span>
+              {update.renew && <button type="button" className="btn slim primary" onClick={renew}>{update.renew}</button>}
+              {update.apps && <div>{update.apps}</div>}
             </div>
           )}
         </div>
-        {update?.button && (
-          <button type="button" className={`btn ${newer ? 'primary' : ''}`} onClick={askUpdate}>{update.button}</button>
-        )}
+        {update?.check && <button type="button" className="btn" onClick={check}>{update.check}</button>}
         {!over && <button type="button" className="btn" onClick={() => void openAbout()}>About</button>}
         <button
           type="button"

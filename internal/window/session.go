@@ -46,8 +46,7 @@ type Session struct {
 	link *application.Link
 	// catalogue is the published one, once it has been fetched.
 	catalogue *domain.Catalogue
-	// toldNewer is true once a newer InkFoundry was offered. It is offered again only after a
-	// Refresh.
+	// toldNewer is true once a newer InkFoundry was offered or a check has said it in the header.
 	toldNewer bool
 
 	choices chan choice
@@ -60,11 +59,7 @@ type Session struct {
 	now  map[string]func()
 	// touched counts what the user did.
 	touched int
-	// update is what the header says of InkFoundry itself, found the newer one if there is one and
-	// occupied is true while a question belongs to work on the tablet.
-	update   Update
-	found    *domain.Release
-	occupied bool
+	header
 }
 
 // choice is what the user did on a page.
@@ -82,8 +77,8 @@ const ticked = "ticked"
 
 // NewSession is a visit that has not begun.
 func NewSession(p Parts) *Session {
-	update := Update{Running: p.Version, State: updateNone, Button: checkWords}
-	return &Session{Parts: p, choices: make(chan choice, queue), update: update,
+	update := Update{Running: p.Version, State: updateNone, Check: checkWords}
+	return &Session{Parts: p, choices: make(chan choice, queue), header: header{update: update},
 		scene: Scene{Screen: screenOpening, Actions: []Action{}, Update: update}}
 }
 
@@ -134,6 +129,7 @@ func (s *Session) drop() {
 	if s.link != nil {
 		s.link.Close()
 		s.link = nil
+		s.unknow()
 	}
 }
 
@@ -194,7 +190,7 @@ func (s *Session) MayClose() bool {
 // hand gives the scene to the page; s.mu is held, so scenes leave in the order they were made.
 func (s *Session) hand() {
 	s.scene.Serial++
-	s.scene.Update = s.update
+	s.scene.Update = s.heading()
 	s.Show(s.scene)
 }
 
@@ -242,6 +238,9 @@ func (s *Session) amend(change func(*Scene)) {
 // that box changed; a page without boxes passes nil.
 func (s *Session) ask(ctx context.Context, scene Scene, tick func(name string, on bool) Scene) (key, text string) {
 	s.turnTo(scene, nil)
+	if s.outdated() {
+		return relisting, ""
+	}
 	resting := s.rest(ctx)
 	defer resting.stop()
 	for {
