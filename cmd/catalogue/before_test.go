@@ -100,6 +100,33 @@ func TestAReleaseThatIsNotFinished(t *testing.T) {
 	}
 }
 
+// TestAReleaseWithoutItsFileIsNamed is FR-119: an app that has no release yet owes nothing.
+func TestAReleaseWithoutItsFileIsNamed(t *testing.T) {
+	t.Parallel()
+	g, sources := published(t)
+	g.release(t, "owner/InkFoundry", "v1.0.0", map[string][]byte{programName: []byte("a program")})
+	sources = strings.Replace(sources, `"apps": [`, `"apps": [{"id": "coming", "repository": "owner/Coming", "line": "Not yet."}, `, 1)
+	owed := func() string {
+		t.Helper()
+		p := newPublisher(t, g)
+		if _, err := p.publish(t.Context(), []byte(sources)); err != nil {
+			t.Fatal(err)
+		}
+		return p.owed.String()
+	}
+	if got := owed(); got != "" {
+		t.Errorf("with every file there, %q is owed", got)
+	}
+	g.release(t, "owner/Another", "v2.0.0", nil)
+	sources = strings.Replace(sources, "owner/Coming", "owner/Another", 1)
+	g.release(t, "owner/InkFoundry", "v1.1.0", nil)
+	want := "the release v1.1.0 of owner/InkFoundry carries no InkFoundry.exe\n" +
+		"the release v2.0.0 of owner/Another carries no coming-2.0.0.tar.gz\n"
+	if got := owed(); got != want {
+		t.Errorf("owed %q, want %q", got, want)
+	}
+}
+
 // TestTheProgramOfInkFoundry is FR-089 for the list: its file is stated, once it was fetched and checked.
 func TestTheProgramOfInkFoundry(t *testing.T) {
 	t.Parallel()

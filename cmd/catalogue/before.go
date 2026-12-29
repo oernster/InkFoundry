@@ -48,6 +48,13 @@ func (p publisher) checked(set domain.PrepSet) bool {
 	return slices.ContainsFunc(p.before.Sets, func(s domain.PrepSet) bool { return s.Xovi == set.Xovi && s.AppLoad == set.AppLoad })
 }
 
+// owes notes that a release lacks its file and says so.
+func (p publisher) owes(repository string, r release, file string) string {
+	words := fmt.Sprintf("the release %s of %s carries no %s", r.Tag, repository, file)
+	fmt.Fprintln(p.owed, words)
+	return words
+}
+
 // waiting settles an app without a package: the version already listed stays, else the app is left
 // out until it has one. One release that is not finished must not hold up the others.
 func (p publisher) waiting(id string, why error) (domain.App, bool) {

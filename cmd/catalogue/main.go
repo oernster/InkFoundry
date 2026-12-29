@@ -2,7 +2,10 @@
 // comes from the file that is published, fetched as a user would, never from a local build. A file
 // that the list already names is not fetched again: delete the list to have all of it checked anew.
 //
-//	go run ./cmd/catalogue -sources <sources.json> -out <catalogue.json>
+//	go run ./cmd/catalogue -sources <sources.json> -out <catalogue.json> -owed <owed.txt>
+//
+// A release without its file holds up nothing: the list is written all the same and the file at
+// -owed, when one is asked for, has a line for each such release. It is empty when none is owed.
 //
 // The sources name the repositories and what no package says of itself. The apps are listed in the
 // order of the alphabet, whatever order the sources have.
@@ -82,14 +85,15 @@ func (r release) version() string { return strings.TrimPrefix(r.Tag, "v") }
 func main() {
 	from := flag.String("sources", "sources.json", "the publisher's list of repositories")
 	out := flag.String("out", "catalogue.json", "the list to write")
+	owed := flag.String("owed", "", "where to name the releases that lack their file")
 	flag.Parse()
-	if err := run(*from, *out); err != nil {
+	if err := run(*from, *out, *owed); err != nil {
 		fmt.Fprintln(os.Stderr, "catalogue:", err)
 		os.Exit(1)
 	}
 }
 
-func run(from, out string) error {
+func run(from, out, owed string) error {
 	text, err := os.ReadFile(from)
 	if err != nil {
 		return err
@@ -106,10 +110,15 @@ func run(from, out string) error {
 	ctx, stop := context.WithTimeout(context.Background(), patience)
 	defer stop()
 	client := web.NewClient(web.Signed(server, os.Getenv(tokenName)))
-	p := publisher{client: client, downloads: web.Downloads{Client: client, Folder: folder}, say: say, before: before}
+	p := publisher{client: client, downloads: web.Downloads{Client: client, Folder: folder}, say: say, before: before, owed: &bytes.Buffer{}}
 	list, err := p.publish(ctx, text)
 	if err = errors.Join(err, p.downloads.Clear()); err != nil {
 		return err
+	}
+	if owed != "" {
+		if err := os.WriteFile(owed, p.owed.Bytes(), 0o644); err != nil {
+			return err
+		}
 	}
 	return os.WriteFile(out, list, 0o644)
 }
@@ -120,6 +129,8 @@ type publisher struct {
 	say       func(string)
 	// before is the list as it stands.
 	before domain.Catalogue
+	// owed gathers a line for each release that lacks its file.
+	owed *bytes.Buffer
 }
 
 // publish gives the text of the list (FR-104).
@@ -206,7 +217,7 @@ func (p publisher) own(ctx context.Context, repository string) (domain.Release, 
 		}
 		return own, err
 	}
-	p.say(fmt.Sprintf("the release %s carries no %s", r.Tag, programName))
+	p.say(p.owes(repository, r, programName))
 	if p.before.InkFoundry.ReplacesItself() {
 		return p.before.InkFoundry, nil
 	}
@@ -232,7 +243,7 @@ func (p publisher) app(ctx context.Context, id, repository string) (domain.App, 
 			return p.open(ctx, id, r.version(), file)
 		}
 	}
-	return domain.App{}, fmt.Errorf("%w: the release %s carries no %s", errNotYet, r.Tag, name)
+	return domain.App{}, fmt.Errorf("%w: %s", errNotYet, p.owes(repository, r, name))
 }
 
 func (p publisher) open(ctx context.Context, id, version string, file domain.File) (domain.App, error) {

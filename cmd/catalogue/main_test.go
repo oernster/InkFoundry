@@ -116,7 +116,7 @@ func published(t *testing.T) (github, string) {
 func newPublisher(t *testing.T, g github) publisher {
 	t.Helper()
 	client := web.NewClient(g)
-	return publisher{client: client, downloads: web.Downloads{Client: client, Folder: t.TempDir()}, say: func(string) {}}
+	return publisher{client: client, downloads: web.Downloads{Client: client, Folder: t.TempDir()}, say: func(string) {}, owed: &bytes.Buffer{}}
 }
 
 func publish(t *testing.T, g github, sources string) ([]byte, error) {

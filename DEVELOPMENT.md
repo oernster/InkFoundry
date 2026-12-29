@@ -67,7 +67,8 @@ go run ./cmd/package -out build/packages ../<the app's repository>
 
 It reads the version from the app's `VERSION`, refuses a build that says another or
 that is not made for the tablet, then opens the package again as InkFoundry would.
-Attach the file to the app's release on GitHub.
+Attach the file to the app's release on GitHub. Without it InkFoundry goes on offering the
+version before; the job below then fails and names the release.
 
 ## Publishing the list of apps
 
@@ -84,7 +85,7 @@ go run ./cmd/catalogue -sources ../paperdev.ink/inkfoundry/sources.json -out ../
 It asks for the latest release of InkFoundry and of each app. A file the list does not name yet, by
 address and checksum, is downloaded and checked; the others stand. Nothing is taken from a local build.
 An app whose release has no package keeps the version already listed, else it is left out; the
-command says so. Delete the list first to have every file checked anew.
+command says so. With `-owed <file>` it also names each such release in that file. Delete the list first to have every file checked anew.
 
 A new version of tablet software, xovi or AppLoad goes into `sources.json` only after a
 trial on a tablet.

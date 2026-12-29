@@ -549,6 +549,11 @@ package, then the catalogue command shall keep the version already listed, else
 leave the app out. It shall say which.
 Verified by: `cmd/catalogue/before_test.go::TestAReleaseThatIsNotFinished`
 
+**FR-119 A release without its file is reported.** If the latest release of an app or
+of InkFoundry lacks its file, then the catalogue command shall name that release in the
+file given for it, so that the publishing job fails once the list is served.
+Verified by: `cmd/catalogue/before_test.go::TestAReleaseWithoutItsFileIsNamed`
+
 ### 3.10 The window
 
 **FR-110 Work has its own screen.** When an operation starts, the window shall
