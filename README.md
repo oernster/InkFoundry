@@ -11,7 +11,7 @@ Your gateway to the PaperDev ecosystem.
 
 ---
 
-InkFoundry is a Windows program that puts the [PaperDev apps](https://paperdev.ink/)
+InkFoundry is a program for Windows and macOS that puts the [PaperDev apps](https://paperdev.ink/)
 on a reMarkable Paper Pro. It guides you through the first connection, by cable or over Wi-Fi,
 asks for the tablet's password once, prepares the tablet, installs the apps you
 tick and updates them over Wi-Fi.
@@ -22,16 +22,15 @@ Site: [ernster.dev/InkFoundry](https://ernster.dev/InkFoundry/)
 
 ## Who it is for
 
-- Anyone with a reMarkable Paper Pro and a Windows computer who wants the apps
-  without building them or typing commands.
+- Anyone with a reMarkable Paper Pro and a computer with Windows or macOS who wants the
+  apps without building them or typing commands.
 - Anyone who already prepared a tablet by hand. What is there is accepted as it is.
 
 ## Who it is not for
 
 - Owners of any other reMarkable tablet: it refuses to change one.
 - Anyone on Linux. Each app has scripts of its own for it.
-- Anyone on macOS who wants a download. InkFoundry can be
-  [built for Apple Silicon](DEVELOPMENT.md#building-for-macos), which opens on a Mac but has no confirmed install yet.
+- Anyone with an Intel Mac: the download for macOS is for Apple Silicon.
 - Anyone who does not want developer mode: the apps need it and turning it on
   **erases the tablet**. InkFoundry shows how to back up first.
 
@@ -40,7 +39,7 @@ Site: [ernster.dev/InkFoundry](https://ernster.dev/InkFoundry/)
 - **Guides.** From an untouched tablet to the first app, with a drawing of the
   screen to look for at each step.
 - **Connects.** The password is used once, over the cable or your Wi-Fi. It is never saved. The
-  computer then has a key of its own, encrypted for your Windows account.
+  computer then has a key of its own, encrypted for your account.
 - **Finds.** It reads the tablet's Wi-Fi address and looks for it again when it
   changes.
 - **Prepares.** It installs xovi and AppLoad, two community projects the apps run
@@ -51,10 +50,11 @@ Site: [ernster.dev/InkFoundry](https://ernster.dev/InkFoundry/)
   one press updates them all.
 - **Checks for updates.** The top of the window shows its version, whether that is the
   latest and how many apps have an update. Check for updates looks again for both.
-- **Installs like any Windows program**, for your account only: no administrator is
-  asked for. Windows lists it, where it can be repaired or uninstalled.
+- **Installs like any other program.** On Windows it is for your account only: no
+  administrator is asked for. Windows lists it, where it can be repaired or uninstalled.
+  On macOS it is dragged to Applications.
 - **Updates itself.** When a newer InkFoundry is out, one press downloads it, checks it,
-  puts it in place and opens it.
+  puts it in place and opens it. On macOS it opens the download page instead.
 - **Removes** one app or several at once. Notes are kept unless you ask twice.
 - **Asks where InkBoard is for**, by town or postcode, then writes its settings.
 - **Finds new apps.** Check for updates names those added to the list as well.
@@ -74,6 +74,8 @@ Site: [ernster.dev/InkFoundry](https://ernster.dev/InkFoundry/)
 
 ## Run it
 
+### Windows
+
 Download `InkFoundrySetup.exe` from the
 [latest release](https://github.com/oernster/InkFoundry/releases/latest) and run it.
 It puts InkFoundry in `%LOCALAPPDATA%\Programs\InkFoundry`, in the Start menu and on
@@ -88,6 +90,17 @@ What InkFoundry knows is in `%LOCALAPPDATA%\InkFoundry`: its key, the tablets it
 and `InkFoundry.log`. To be rid of it, press Tablet, then Forget, which takes the key off
 the tablet. Then uninstall InkFoundry in Windows' settings and tick the box that deletes
 what it knows.
+
+### macOS
+
+Download `InkFoundry.dmg` from the
+[latest release](https://github.com/oernster/InkFoundry/releases/latest), open it and drag
+InkFoundry to Applications. It needs macOS 12 or later on Apple Silicon. macOS may ask
+whether InkFoundry may reach your local network, which is where the tablet is: allow it.
+
+What InkFoundry knows is in `~/Library/Application Support/InkFoundry`; the secret that
+opens its key is in your keychain. To be rid of it, press Tablet, then Forget, then delete
+InkFoundry from Applications with that folder.
 
 ## Stack
 

@@ -74,7 +74,7 @@ ALLOW_UNNOTARIZED=1 ./builddmg.sh
 ```
 
 It runs no tests: those are `test.ps1`'s, which also holds everything but the window to compile
-for macOS. **The app opens on a Mac; an install from one is not yet confirmed.**
+for macOS.
 
 On macOS the key is encrypted with a secret in the user's keychain, what InkFoundry knows is in
 `~/Library/Application Support/InkFoundry` and a newer version is fetched by hand.

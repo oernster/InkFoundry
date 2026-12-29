@@ -43,14 +43,17 @@
 <section class="section">
   <div class="section-label">Install</div>
   <h1 class="section-title">How it goes.</h1>
-  <p class="section-sub">You need a Windows 10 or 11 computer, a reMarkable Paper Pro and its USB-C cable for the first visit. A tablet that already allows access over Wi-Fi needs no cable.</p>
+  <p class="section-sub">You need a computer with Windows 10 or 11 or a Mac with Apple Silicon and macOS 12 or later, a reMarkable Paper Pro and its USB-C cable for the first visit. A tablet that already allows access over Wi-Fi needs no cable.</p>
   <ol class="steps">
-    <li><strong>Download InkFoundrySetup.exe</strong> from the <a href="https://github.com/oernster/InkFoundry/releases/latest">latest release</a>.</li>
-    <li><strong>Run it and press Install.</strong> It installs for your Windows account only, so no administrator is
+    <li><strong>Download InkFoundry</strong> from the <a href="https://github.com/oernster/InkFoundry/releases/latest">latest release</a>:
+      InkFoundrySetup.exe for Windows, InkFoundry.dmg for macOS.</li>
+    <li><strong>On Windows, run it and press Install.</strong> It installs for your Windows account only, so no administrator is
       asked for. Then press Open InkFoundry. Windows may say that it protected your PC, as it does for a program it has not seen
       often: InkFoundry is not signed. Choose More info, then Run anyway:
       <a href="https://ernster.dev/windows-smartscreen.html">why that is</a>. The release page shows the file's SHA-256
       if you would like to compare it first.</li>
+    <li><strong>On macOS, open it and drag InkFoundry to Applications.</strong> Then open it from there. macOS may ask whether
+      InkFoundry may reach your local network, which is where the tablet is: allow it.</li>
     <li><strong>Say whether developer mode is on.</strong> If it is not, the guide begins with backing up your documents:
       turning developer mode on erases the tablet.</li>
     <li><strong>Connect the cable</strong> and wake the tablet. InkFoundry finds it by itself. If you already use the tablet over
@@ -81,7 +84,7 @@
     <div class="features-grid pairs">
       <div class="feat">
         <h3>For updates</h3>
-        <p>Run InkFoundry again. It finds the tablet over Wi-Fi and ticks the apps with a newer version, so one press updates them all. The top of the window says whether InkFoundry itself is the latest version and how many apps have an update; Check for updates looks again for both. When there is a newer InkFoundry, one press installs it.</p>
+        <p>Run InkFoundry again. It finds the tablet over Wi-Fi and ticks the apps with a newer version, so one press updates them all. The top of the window says whether InkFoundry itself is the latest version and how many apps have an update; Check for updates looks again for both. When there is a newer InkFoundry, one press installs it on Windows and opens the download page on macOS.</p>
       </div>
       <div class="feat">
         <h3>If the tablet does not answer</h3>
@@ -101,11 +104,11 @@
       </div>
       <div class="feat">
         <h3>On your computer</h3>
-        <p>The program is in <code class="inline">%LOCALAPPDATA%\Programs\InkFoundry</code>. Its key, encrypted for your Windows account, the tablets it knows and its log are in <code class="inline">%LOCALAPPDATA%\InkFoundry</code>. Forget this computer removes the key from the tablet as well.</p>
+        <p>On Windows the program is in <code class="inline">%LOCALAPPDATA%\Programs\InkFoundry</code>. Its key, encrypted for your Windows account, the tablets it knows and its log are in <code class="inline">%LOCALAPPDATA%\InkFoundry</code>. On macOS they are in <code class="inline">~/Library/Application Support/InkFoundry</code>, with the secret that opens the key in your keychain. Forget this computer removes the key from the tablet as well.</p>
       </div>
       <div class="feat">
         <h3>To repair or uninstall InkFoundry</h3>
-        <p>Find it under Installed apps in Windows' settings. Uninstalling leaves your tablet's apps as they are and keeps what InkFoundry knows of the tablet, unless you tick the box that deletes it.</p>
+        <p>On Windows, find it under Installed apps in the settings. On macOS, delete it from Applications. Either leaves your tablet's apps as they are and keeps what InkFoundry knows of the tablet, unless you tick the box for it on Windows or delete its folder on macOS.</p>
       </div>
       <div class="feat">
         <h3>If something goes wrong</h3>

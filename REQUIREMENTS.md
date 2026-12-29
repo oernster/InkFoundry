@@ -16,7 +16,7 @@ The rule every other one follows from:
 
 ### 1.1 Purpose
 
-InkFoundry is a Windows program that puts the PaperDev apps on a reMarkable
+InkFoundry is a program for Windows and macOS that puts the PaperDev apps on a reMarkable
 Paper Pro. It guides a newcomer from a stock tablet to a running app, then
 serves as the place to add, update, repair and remove apps. It replaces a
 process that needs Go, Git, a terminal and several repositories.
@@ -69,7 +69,7 @@ Won't this time:
 | xovi and AppLoad | InkFoundry installs them itself |
 | Choosing apps | a check box for each app |
 | Where apps come from | a small program that downloads the chosen apps only |
-| Delivery | a setup program for one Windows account; InkFoundry then updates itself when asked (2026-12-29; before that one file with nothing to install) |
+| Delivery | on macOS a disk image; on Windows a setup program for one account, after which InkFoundry updates itself when asked (2026-12-29; before that one file with nothing to install) |
 | Technology | Go and Wails v2, in the house setup style |
 
 ### 1.6 Proposed with the draft and approved with it
@@ -88,7 +88,7 @@ Won't this time:
 
 ```
 GitHub releases ----- packages -----+
-paperdev.ink -------- catalogue ----+--> InkFoundry (Windows) == SSH ==> tablet
+paperdev.ink -------- catalogue ----+--> InkFoundry ========== SSH ==> tablet
 xovi, AppLoad releases -- files ----+                        cable or Wi-Fi
 ```
 
@@ -122,7 +122,7 @@ The computer does every download. The tablet needs no internet access.
 | The tablet sleeps within seconds unless held awake | measured for the apps |
 
 Windows 10 or 11 on x64 with the WebView2 runtime. macOS 12 or later on Apple Silicon, added
-2026-12-29 at Oliver's request; it opens there, with no install from one confirmed yet.
+2026-12-29 at Oliver's request. It has connected a tablet over Wi-Fi from a Mac.
 
 ### 2.4 Constraints
 

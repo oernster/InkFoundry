@@ -12,7 +12,7 @@ each part. Nobody needs a terminal, Git or the source. It has to know about thin
 tablet's life.
 
 **Windows first, for one tablet.** It refuses any tablet but the reMarkable Paper Pro. A narrow promise can be
-tested. It is also built for macOS from the same source; owners on Linux build the apps with the scripts instead.
+tested. It is offered for macOS from the same source, on Apple Silicon only; owners on Linux build the apps with the scripts instead.
 
 **Developer mode is turned on by hand.** Turning it on erases the tablet, so InkFoundry shows how, begins with
 backing up and will not go on until the user says it is done. It cannot check that the backup was made.
