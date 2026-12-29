@@ -12,7 +12,7 @@ each part. Nobody needs a terminal, Git or the source. It has to know about thin
 tablet's life.
 
 **Windows first, for one tablet.** It refuses any tablet but the reMarkable Paper Pro. A narrow promise can be
-tested. It is offered for macOS from the same source, on Apple Silicon only; owners on Linux build the apps with the scripts instead.
+tested. It is offered for macOS from the same source, on Apple Silicon only. For Linux it builds as a Flatpak, which is not offered for download until it has been tried there.
 
 **Developer mode is turned on by hand.** Turning it on erases the tablet, so InkFoundry shows how, begins with
 backing up and will not go on until the user says it is done. It cannot check that the backup was made.
@@ -116,6 +116,12 @@ itself loses its signature.
 **On macOS the key opens with a secret from the keychain.** Only the key's file is InkFoundry's own. A locked or
 lost keychain means giving the tablet's password again.
 
+**On Linux a Flatpak.** One file runs on any distribution and sees none of the user's files. It brings a runtime
+far larger than the program. A new version is fetched by hand, since a Flatpak cannot write to itself.
+
+**On Linux the key opens with a secret from the desktop's keyring.** A desktop with no keyring keeps no key, which
+InkFoundry says. Keeping the secret in a file beside the key would have protected nothing.
+
 ## Privacy
 
 **No account, name or usage figure is sent.** InkFoundry asks for the list and the files. InkBoard's place
@@ -130,7 +136,7 @@ never sent by itself.
 work on both sides, with a test that they agree.
 
 **Go with a web page for a window, no C code.** One language covers the tablet, the network and Windows. It relies
-on the browser each system brings; on macOS the window itself needs that system's own compiler.
+on the browser each system brings; on macOS and Linux the window itself needs that system's own compiler.
 
 **A stand-in tablet that refuses what a real one would.** Every step can be made to fail, which nobody would do to
 their own tablet. It proves only what is known of the real one, so the documents say what has not been tried.

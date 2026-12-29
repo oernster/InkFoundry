@@ -51,3 +51,10 @@ NOTES.md
 # .idea/
 # .vscode/
 /InkFoundry.dmg
+# What build_flatpak.sh makes
+/InkFoundry.flatpak
+/dev.paperdev.inkfoundry.yml
+/packaging/
+/.flatpak-build/
+/.flatpak-repo/
+/.flatpak-builder/

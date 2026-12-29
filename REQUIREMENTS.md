@@ -34,7 +34,7 @@ removal, InkBoard's place and InkFoundry's own setup on the computer.
 
 Won't this time:
 
-- Linux. The parts that belong to one system are kept apart so it can follow.
+- A download for Linux. The Flatpak of FR-134 is offered once it has been tried on Linux.
 - Any tablet other than the reMarkable Paper Pro.
 - Turning on developer mode for the user. It is done on the tablet, by hand.
 - Backing up or restoring the reMarkable's own documents. The guide says how.
@@ -69,7 +69,7 @@ Won't this time:
 | xovi and AppLoad | InkFoundry installs them itself |
 | Choosing apps | a check box for each app |
 | Where apps come from | a small program that downloads the chosen apps only |
-| Delivery | on macOS a disk image; on Windows a setup program for one account, after which InkFoundry updates itself when asked (2026-12-29; before that one file with nothing to install) |
+| Delivery | on Linux a Flatpak; on macOS a disk image; on Windows a setup program for one account, after which InkFoundry updates itself when asked (2026-12-29; before that one file with nothing to install) |
 | Technology | Go and Wails v2, in the house setup style |
 
 ### 1.6 Proposed with the draft and approved with it
@@ -123,10 +123,11 @@ The computer does every download. The tablet needs no internet access.
 
 Windows 10 or 11 on x64 with the WebView2 runtime. macOS 12 or later on Apple Silicon, added
 2026-12-29 at Oliver's request. It has connected a tablet over Wi-Fi from a Mac.
+Linux with Flatpak and a desktop keyring, added 2026-12-29 at Oliver's request; not yet tried.
 
 ### 2.4 Constraints
 
-- Go and Wails v2 with no CGO, save what Wails itself needs on macOS; the layering held by structural tests.
+- Go and Wails v2 with no CGO, save what Wails itself needs on macOS and Linux; the layering held by structural tests.
 - The preparation method follows remagic (MIT), credited in About. The files
   come from their authors' releases: xovi (LGPL-3.0), its extensions and
   AppLoad (GPL-3.0). InkFoundry is GPL-3.0.
@@ -237,9 +238,10 @@ Verified by: `internal/infrastructure/tablet/keys_test.go::TestOtherKeysStay`
 
 **FR-022 The key is protected.** The key store shall encrypt the private key
 for the signed-in user: with the data protection of Windows, else with a secret in the
-keychain of macOS.
+keychain of macOS or in the keyring of a Linux desktop. If there is no keyring, then it shall say
+so and keep no key.
 Verified by: `internal/infrastructure/keystore/keystore_windows_test.go::TestTheKeyIsNotReadable`,
-`internal/infrastructure/keystore/vault_test.go::TestAVaultSealsAKey`; the keychain by hand
+`internal/infrastructure/keystore/vault_test.go::TestAVaultSealsAKey`; the keychain and the keyring by hand
 
 **FR-023 The key is proved.** When the public key has been added, the key
 service shall open a new connection with the key alone before it reports
@@ -486,14 +488,20 @@ Verified by: `internal/application/renew_test.go::TestInkFoundryReplacesItself`,
 `internal/window/renew_test.go::TestInkFoundryUpdatesItself`,
 `internal/infrastructure/program/program_test.go::TestAProgramReplacesItselfWhileItRuns`
 
-**FR-130 On macOS the user replaces it.** Where InkFoundry runs on macOS, it shall say when a
-newer InkFoundry is published and open its download page in place of FR-089.
+**FR-130 On macOS and Linux the user replaces it.** Where InkFoundry runs on macOS or Linux, it shall
+say when a newer InkFoundry is published, how it is put in place there and open its download page
+in place of FR-089.
 Verified by: `internal/window/renew_test.go::TestAnInkFoundryThatIsReplacedByHand`
 
 **FR-131 The disk image.** When `builddmg.sh` ends well, it shall leave one disk image that
 shows InkFoundry beside the Applications folder, signed and accepted by Apple. If anything it
 needs is missing, then it shall say what before it builds.
 Verified by: by hand, on a Mac
+
+**FR-134 The Flatpak.** When `build_flatpak.sh` ends well, it shall leave one bundle that installs
+InkFoundry for one account, with access to the network, the window and the keyring but to none of the
+user's files. If the computer does not run Linux, then it shall say so before it changes anything.
+Verified by: by hand, on Linux; not yet done
 
 **FR-109 An update of InkFoundry that fails.** If the new program cannot be fetched,
 checked or put in place, then InkFoundry shall leave its own file as it was, say why
@@ -759,7 +767,8 @@ community projects, not reMarkable's.
 | Setup's log and its window's files | `%TEMP%\InkFoundrySetup` | until Windows or the user clears it |
 
 On macOS what stands under `%LOCALAPPDATA%\InkFoundry` is in `~/Library/Application Support/InkFoundry`,
-the secret that opens the key is in the login keychain and there is no setup.
+the secret that opens the key is in the login keychain and there is no setup. In the Flatpak it is in
+`~/.var/app/dev.paperdev.inkfoundry/config/InkFoundry`, with the secret in the desktop's keyring.
 
 ## 6. Risks
 

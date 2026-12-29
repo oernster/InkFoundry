@@ -15,6 +15,20 @@ import (
 // glanceTime is how long the look at the list may hold up the first screen after the search.
 const glanceTime = 3 * time.Second
 
+// ByHandOn is what the user does with a newer InkFoundry on a system, by Go's name for it. It is
+// empty on Windows, where InkFoundry puts it in place itself. On macOS it is one file of a signed
+// app, which would no longer open; on Linux the program cannot write to its own package.
+func ByHandOn(system string) string {
+	switch system {
+	case "windows":
+		return ""
+	case "darwin":
+		return "Download it, close this one, then drag the new one to Applications in its place."
+	default:
+		return "Download it, close this one, then install the new one with: flatpak install --user InkFoundry.flatpak."
+	}
+}
+
 // glance fetches the list beside the search for the tablet, unless it is there already.
 func (s *Session) glance(ctx context.Context) <-chan glanced {
 	s.adopt()
@@ -44,7 +58,7 @@ func (s *Session) heed(seen glanced) {
 // place, the file to replace this one with is of no use, so it is left out.
 func (s *Session) newerIn(list domain.Catalogue) (domain.Release, bool) {
 	release, newer := list.NewerThan(s.Version)
-	if s.ByHand {
+	if s.ByHand != "" {
 		release.Program = domain.File{}
 	}
 	return release, newer
@@ -69,8 +83,8 @@ func (s *Session) newer(release domain.Release, then screen) screen {
 		lead = "InkFoundry downloads it (" + application.Size(release.Program.Size) + "), puts it in place of this one and opens again. " +
 			"It keeps your tablet and its key."
 	}
-	if s.ByHand {
-		lead = "Download it, close this one, then drag the new one to Applications in its place. It keeps your tablet and its key."
+	if s.ByHand != "" {
+		lead = s.ByHand + " It keeps your tablet and its key."
 	}
 	return func(ctx context.Context) screen {
 		return s.offer(ctx, Scene{

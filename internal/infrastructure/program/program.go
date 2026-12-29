@@ -10,7 +10,6 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
-	"runtime"
 	"strconv"
 	"strings"
 	"time"
@@ -24,10 +23,6 @@ const (
 	aside = ".old"
 	fresh = ".new"
 )
-
-// ReplacesItself tells whether InkFoundry may put a newer one in its place. On macOS it is one file
-// of a signed app, which would no longer open: there the user replaces the whole app.
-const ReplacesItself = runtime.GOOS == "windows"
 
 var errStillThere = errors.New("the InkFoundry before this one has not ended")
 

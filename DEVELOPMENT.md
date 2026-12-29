@@ -2,7 +2,7 @@
 
 How to build InkFoundry from source, make the apps' packages, publish the list of
 apps and cut a release. Every command is PowerShell, run from the repository root; only the macOS
-build runs on a Mac.
+build runs on a Mac and the Linux one on Linux.
 
 ## Tools
 
@@ -79,6 +79,38 @@ for macOS.
 On macOS the key is encrypted with a secret in the user's keychain, what InkFoundry knows is in
 `~/Library/Application Support/InkFoundry` and a newer version is fetched by hand.
 
+## Building for Linux
+
+On Linux:
+
+```bash
+./build_flatpak.sh
+```
+
+It makes `InkFoundry.flatpak` in the repository's root and installs it for you. Neither Go nor Node.js is needed
+on the computer: both come with the SDK. In order, it:
+
+1. Installs git, Flatpak and flatpak-builder with the system's package manager when they are missing, which
+   asks for your password. It fetches `reMarkablePro-common` beside this repository when that is missing.
+2. Fetches the GNOME runtime and its SDK from Flathub, for your account only. That is more than a
+   gigabyte the first time.
+3. Writes the desktop file, the description and the manifest.
+4. Builds the page and the program inside the sandbox, with the version from `VERSION`.
+5. Makes the bundle.
+
+Both repositories go into the sandbox side by side, as `go.mod` expects them. To uninstall it and delete what the
+build made, keeping what InkFoundry knows:
+
+```bash
+./cleanup_flatpak.sh
+```
+
+It runs no tests either; `test.ps1` holds everything but the window to compile for Linux. Neither script has been
+run on Linux yet: they were rehearsed with stand-ins for Flatpak's tools.
+
+In the Flatpak the key is encrypted with a secret in the desktop's keyring, what InkFoundry knows is in
+`~/.var/app/dev.paperdev.inkfoundry/config/InkFoundry` and a newer version is fetched by hand.
+
 ## Looking at a screen without a tablet
 
 The page can be shown with the scenes the tests keep:
@@ -139,7 +171,7 @@ trial on a tablet.
 ## The icon
 
 `assets/app-icon.png` is the master. `tools/genicons.py` makes `assets/app-icon.ico`
-from it; the result is committed, so a clone builds without Python.
+and the sizes for Linux in `assets/linux` from it; the results are committed, so a clone builds without Python.
 
 ## Versioning
 

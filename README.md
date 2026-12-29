@@ -29,7 +29,8 @@ Site: [ernster.dev/InkFoundry](https://ernster.dev/InkFoundry/)
 ## Who it is not for
 
 - Owners of any other reMarkable tablet: it refuses to change one.
-- Anyone on Linux. Each app has scripts of its own for it.
+- Anyone on Linux who wants a download: there is none yet. `build_flatpak.sh` builds a Flatpak from
+  the source; it has not been tried on a real Linux desktop. Each app has scripts of its own too.
 - Anyone with an Intel Mac: the download for macOS is for Apple Silicon.
 - Anyone who does not want developer mode: the apps need it and turning it on
   **erases the tablet**. InkFoundry shows how to back up first.
@@ -105,11 +106,11 @@ InkFoundry from Applications with that folder.
 
 | Part | What |
 |---|---|
-| Language | Go, with no C compiler needed |
+| Language | Go; on Windows no C compiler is needed |
 | Window | Wails v2 with a React and TypeScript page |
 | The tablet | SSH, from Go's own `x/crypto` library |
 | Tests | Go's `testing`, Vitest, gofmt, go vet, staticcheck, eslint |
-| Build | PowerShell: `build.ps1` and `test.ps1` |
+| Build | `build.ps1` and `test.ps1` in PowerShell; `builddmg.sh` for macOS, `build_flatpak.sh` for Linux |
 
 ## Build and test
 
@@ -156,6 +157,7 @@ A place for InkBoard is looked up at **Open-Meteo**, **postcodes.io** and
 The way of preparing the tablet follows **remagic** by Maxime (MIT).
 
 Built with **Wails** by Lea Anthony (MIT), Go's **crypto** and **sys** libraries
-(BSD-3-Clause), **go-ole** by Yasuhiro Matsumoto (MIT) and **React** by Meta (MIT).
+(BSD-3-Clause), **go-ole** by Yasuhiro Matsumoto (MIT), **go-keyring** by Zalando (MIT) and
+**React** by Meta (MIT).
 
 InkFoundry is not made or endorsed by reMarkable.

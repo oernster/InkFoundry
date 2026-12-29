@@ -37,9 +37,12 @@ if ($LASTEXITCODE -ne 0 -or $unformatted) { Write-Host "FAIL: not gofmt-clean: $
 Step 'go vet' { go vet ./... }
 # Without these tags Wails is only a stand-in, so what ships would not be compiled here at all.
 Step 'go vet of what ships' { go vet -tags 'desktop,production' . ./installer }
-# The window needs a Mac to compile (builddmg.sh); everything behind it is held to compile for one here.
-$env:GOOS, $env:GOARCH, $env:CGO_ENABLED = 'darwin', 'arm64', '0'
-try { Step 'go vet for macOS' { go vet ./... } } finally { Remove-Item env:GOOS, env:GOARCH, env:CGO_ENABLED }
+# The window needs a Mac (builddmg.sh) or Linux (build_flatpak.sh) to compile; everything behind it is
+# held to compile for both here.
+foreach ($other in @('macOS', 'darwin', 'arm64'), @('Linux', 'linux', 'amd64')) {
+    $env:GOOS, $env:GOARCH, $env:CGO_ENABLED = $other[1], $other[2], '0'
+    try { Step "go vet for $($other[0])" { go vet ./... } } finally { Remove-Item env:GOOS, env:GOARCH, env:CGO_ENABLED }
+}
 Step 'staticcheck' { go run honnef.co/go/tools/cmd/staticcheck@latest ./... }
 Step 'tests' { go test -count=1 ./... }
 

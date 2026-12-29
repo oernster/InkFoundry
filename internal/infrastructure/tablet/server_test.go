@@ -162,10 +162,11 @@ func (s *server) session(channel ssh.Channel, wants <-chan *ssh.Request) {
 			_ = r.Reply(false, nil)
 			continue
 		}
-		_ = r.Reply(true, nil)
+		// Noted before it is answered: a test may count the commands as soon as the answer is there.
 		s.mu.Lock()
 		s.commands = append(s.commands, what.Command)
 		s.mu.Unlock()
+		_ = r.Reply(true, nil)
 		command := exec.Command(s.shell, "-c", what.Command)
 		command.Dir = s.root
 		command.Env = append(os.Environ(), "FAKE="+inShell(s.root), "PATH="+inShell(filepath.Join(s.root, "bin"))+":/usr/bin:/bin")

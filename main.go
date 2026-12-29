@@ -10,6 +10,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"runtime"
 	"time"
 
 	"inkfoundry/frontend"
@@ -95,7 +96,7 @@ func newApp(folder, logFile string, fault error, log application.Log, own progra
 		Installer: application.Installer{Downloads: downloads, Log: log},
 		Renewer:   application.Renewer{Downloads: downloads, Program: own, Log: log},
 		Catalogue: web.Catalogue{Client: client, Address: catalogueAddress},
-		Places:    web.NewPlaces(client), Log: log, LogFile: logFile, Version: version, Fault: fault, ByHand: !program.ReplacesItself,
+		Places:    web.NewPlaces(client), Log: log, LogFile: logFile, Version: version, Fault: fault, ByHand: window.ByHandOn(runtime.GOOS),
 		Idle: func(ctx context.Context) error { return machine.Clock{}.Sleep(ctx, idleTime) },
 		Slow: func(ctx context.Context) error { return machine.Clock{}.Sleep(ctx, slowTime) },
 		Show: shown.Show, Open: shown.Browse, Quit: shown.Quit,

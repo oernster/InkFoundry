@@ -82,7 +82,7 @@ Dependencies point inwards. Only the two `main.go` join the window to the infras
 | Losing the cable | A cable that no longer answers means trying Wi-Fi: pulling it out is what people do once Wi-Fi works. |
 | Waiting for a sleeping tablet | After 5 seconds without an answer the window says that it waits. The user can wake the tablet or give up the question. |
 | Replacing InkFoundry while it runs | Windows lets nobody write to a program that runs, though it may be renamed. The old file steps aside, the new one waits for it to end, then deletes it. |
-| Replacing InkFoundry on macOS | It is one file of a signed app, so replacing it would break the signature. The download page is opened instead. |
+| Replacing InkFoundry on macOS or Linux | On macOS it is one file of a signed app, so replacing it would break the signature. On Linux a Flatpak cannot write to itself. The download page is opened instead. |
 | Listing the right version in Windows | An installed InkFoundry corrects its own entry when it starts, so an update stays one file. |
 
 [DECISIONS-TRADEOFFS.md](DECISIONS-TRADEOFFS.md) records the choices behind the design and what each costs;

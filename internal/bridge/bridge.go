@@ -14,6 +14,7 @@ import (
 	"github.com/wailsapp/wails/v2"
 	"github.com/wailsapp/wails/v2/pkg/options"
 	"github.com/wailsapp/wails/v2/pkg/options/assetserver"
+	"github.com/wailsapp/wails/v2/pkg/options/linux"
 	"github.com/wailsapp/wails/v2/pkg/options/windows"
 	"github.com/wailsapp/wails/v2/pkg/runtime"
 
@@ -80,6 +81,9 @@ func (w *Window) Open(page fs.FS, f Frame) error {
 			UniqueId: f.Instance, OnSecondInstanceLaunch: func(options.SecondInstanceData) { w.comeForward() },
 		},
 		Windows: &windows.Options{WebviewUserDataPath: f.Folder},
+		// The desktop finds the window's icon by this name, which is that of the package. Wails draws
+		// without the graphics card when it is told nothing of Linux; saying so keeps that.
+		Linux: &linux.Options{ProgramName: f.Instance, WebviewGpuPolicy: linux.WebviewGpuPolicyNever},
 	})
 }
 

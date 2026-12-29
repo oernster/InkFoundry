@@ -88,16 +88,19 @@ func TestAListThatStatesNoFile(t *testing.T) {
 // TestAnInkFoundryThatIsReplacedByHand is FR-130: the list states a file, which is left alone.
 func TestAnInkFoundryThatIsReplacedByHand(t *testing.T) {
 	t.Parallel()
-	v := returning(t)
-	v.session.ByHand, v.session.Catalogue = true, newer(true)
-	v.begin().see("A newer InkFoundry is ready").says("drag the new one to Applications").offers("Not now", "Open the download page")
-	v.press("Not now").see("Choose your apps")
-	if err := v.session.Renew(); err != nil {
-		t.Fatal(err)
+	same(t, "what a user of Windows does", ByHandOn("windows"), "")
+	for system, how := range map[string]string{"darwin": "drag the new one to Applications", "linux": "flatpak install --user"} {
+		v := returning(t)
+		v.session.ByHand, v.session.Catalogue = ByHandOn(system), newer(true)
+		v.begin().see("A newer InkFoundry is ready").says(how).offers("Not now", "Open the download page")
+		v.press("Not now").see("Choose your apps")
+		if err := v.session.Renew(); err != nil {
+			t.Fatal(err)
+		}
+		v.see("Choose your apps")
+		same(t, "what was opened", strings.Join(v.opened, " "), published().InkFoundry.Page)
+		same(t, "what was done to the program", len(v.program.Done), 0)
 	}
-	v.see("Choose your apps")
-	same(t, "what was opened", strings.Join(v.opened, " "), published().InkFoundry.Page)
-	same(t, "what was done to the program", len(v.program.Done), 0)
 }
 
 // faultyOnce is a source with a fault of its own the first time it is asked.
