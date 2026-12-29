@@ -151,9 +151,11 @@ properties. The site names versions only in its release history.
 1. Set `VERSION` and add the release to `docs/whats-new.html`.
 2. Run `./build.ps1`.
 3. Commit, tag `v<version>` and push.
-4. Create a GitHub release for the tag and attach `build/bin/InkFoundrySetup.exe`
-   and `build/bin/InkFoundry.exe`.
-5. The list of apps follows by itself. It is how running copies hear of the new version and
+4. Run `./builddmg.sh` on a Mac from the tagged commit.
+5. Create a GitHub release for the tag and attach `build/bin/InkFoundrySetup.exe`,
+   `build/bin/InkFoundry.exe` and `InkFoundry.dmg`. The buttons of `docs/download.html` fetch the
+   first and the last by those names from the newest release, so a release needs both.
+6. The list of apps follows by itself. It is how running copies hear of the new version and
    where they fetch it from, so the second file must keep the name `InkFoundry.exe`.
 
 ## The site

@@ -76,8 +76,8 @@ Site: [ernster.dev/InkFoundry](https://ernster.dev/InkFoundry/)
 
 ### Windows
 
-Download `InkFoundrySetup.exe` from the
-[latest release](https://github.com/oernster/InkFoundry/releases/latest) and run it.
+Download [InkFoundrySetup.exe](https://github.com/oernster/InkFoundry/releases/latest/download/InkFoundrySetup.exe)
+and run it.
 It puts InkFoundry in `%LOCALAPPDATA%\Programs\InkFoundry`, in the Start menu and on
 the desktop if you like. It needs Windows 10 or 11 on x64 with the WebView2 runtime,
 which Windows 11 includes.
@@ -93,8 +93,7 @@ what it knows.
 
 ### macOS
 
-Download `InkFoundry.dmg` from the
-[latest release](https://github.com/oernster/InkFoundry/releases/latest), open it and drag
+Download [InkFoundry.dmg](https://github.com/oernster/InkFoundry/releases/latest/download/InkFoundry.dmg), open it and drag
 InkFoundry to Applications. It needs macOS 12 or later on Apple Silicon. macOS may ask
 whether InkFoundry may reach your local network, which is where the tablet is: allow it.
 
