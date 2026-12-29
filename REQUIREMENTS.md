@@ -16,7 +16,7 @@ The rule every other one follows from:
 
 ### 1.1 Purpose
 
-InkFoundry is a program for Windows and macOS that puts the PaperDev apps on a reMarkable
+InkFoundry is a program for Windows, macOS and Linux that puts the PaperDev apps on a reMarkable
 Paper Pro. It guides a newcomer from a stock tablet to a running app, then
 serves as the place to add, update, repair and remove apps. It replaces a
 process that needs Go, Git, a terminal and several repositories.
@@ -34,7 +34,6 @@ removal, InkBoard's place and InkFoundry's own setup on the computer.
 
 Won't this time:
 
-- A download for Linux. The Flatpak of FR-134 is offered once it has been tried on Linux.
 - Any tablet other than the reMarkable Paper Pro.
 - Turning on developer mode for the user. It is done on the tablet, by hand.
 - Backing up or restoring the reMarkable's own documents. The guide says how.
@@ -69,7 +68,7 @@ Won't this time:
 | xovi and AppLoad | InkFoundry installs them itself |
 | Choosing apps | a check box for each app |
 | Where apps come from | a small program that downloads the chosen apps only |
-| Delivery | on Linux a Flatpak; on macOS a disk image; on Windows a setup program for one account, after which InkFoundry updates itself when asked (2026-12-29; before that one file with nothing to install) |
+| Delivery | on Windows a setup program for one account, after which InkFoundry updates itself when asked (2026-12-29; before that one file with nothing to install); on macOS a disk image; on Linux a Flatpak |
 | Technology | Go and Wails v2, in the house setup style |
 
 ### 1.6 Proposed with the draft and approved with it
@@ -123,7 +122,7 @@ The computer does every download. The tablet needs no internet access.
 
 Windows 10 or 11 on x64 with the WebView2 runtime. macOS 12 or later on Apple Silicon, added
 2026-12-29 at Oliver's request. It has connected a tablet over Wi-Fi from a Mac.
-Linux with Flatpak and a desktop keyring, added 2026-12-29 at Oliver's request; not yet tried.
+Linux with Flatpak and a desktop keyring, added 2026-12-29 at Oliver's request, who built it and found it working on Linux.
 
 ### 2.4 Constraints
 
@@ -501,7 +500,7 @@ Verified by: by hand, on a Mac
 **FR-134 The Flatpak.** When `build_flatpak.sh` ends well, it shall leave one bundle that installs
 InkFoundry for one account, with access to the network, the window and the keyring but to none of the
 user's files. If the computer does not run Linux, then it shall say so before it changes anything.
-Verified by: by hand, on Linux; not yet done
+Verified by: by hand, on Linux
 
 **FR-109 An update of InkFoundry that fails.** If the new program cannot be fetched,
 checked or put in place, then InkFoundry shall leave its own file as it was, say why

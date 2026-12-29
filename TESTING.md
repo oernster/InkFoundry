@@ -75,7 +75,7 @@ The gate counts the unrun statements rather than reading the total, which rounds
 
 - Reach a real tablet or the internet.
 - Run on macOS: its keychain, its window and `builddmg.sh` are tried by hand on a Mac.
-- Run on Linux: its keyring, its window and `build_flatpak.sh` are for trying by hand there.
+- Run on Linux: its keyring, its window and `build_flatpak.sh` are tried by hand there.
 - Open a window on the screen or a browser.
 - Read or change the real `%LOCALAPPDATA%\InkFoundry`, an installed InkFoundry or its
   entry in Windows.

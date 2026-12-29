@@ -25,7 +25,7 @@ func ByHandOn(system string) string {
 	case "darwin":
 		return "Download it, close this one, then drag the new one to Applications in its place."
 	default:
-		return "Download it, close this one, then install the new one with: flatpak install --user InkFoundry.flatpak."
+		return "Download it, close this one, then run flatpak install --user InkFoundry.flatpak in the folder it was saved to."
 	}
 }
 

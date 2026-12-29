@@ -105,8 +105,7 @@ build made, keeping what InkFoundry knows:
 ./cleanup_flatpak.sh
 ```
 
-It runs no tests either; `test.ps1` holds everything but the window to compile for Linux. Neither script has been
-run on Linux yet: they were rehearsed with stand-ins for Flatpak's tools.
+It runs no tests either; `test.ps1` holds everything but the window to compile for Linux.
 
 In the Flatpak the key is encrypted with a secret in the desktop's keyring, what InkFoundry knows is in
 `~/.var/app/dev.paperdev.inkfoundry/config/InkFoundry` and a newer version is fetched by hand.
@@ -183,10 +182,11 @@ properties. The site names versions only in its release history.
 1. Set `VERSION` and add the release to `docs/whats-new.html`.
 2. Run `./build.ps1`.
 3. Commit, tag `v<version>` and push.
-4. Run `./builddmg.sh` on a Mac from the tagged commit.
+4. Run `./builddmg.sh` on a Mac and `./build_flatpak.sh` on Linux, each from the tagged commit.
 5. Create a GitHub release for the tag and attach `build/bin/InkFoundrySetup.exe`,
-   `build/bin/InkFoundry.exe` and `InkFoundry.dmg`. The buttons of `docs/download.html` fetch the
-   first and the last by those names from the newest release, so a release needs both.
+   `build/bin/InkFoundry.exe`, `InkFoundry.dmg` and `InkFoundry.flatpak`. Keep it a draft until all
+   four are there: the buttons of `docs/download.html` fetch the setup program, the disk image and
+   the Flatpak by those names from the newest release.
 6. The list of apps follows by itself. It is how running copies hear of the new version and
    where they fetch it from, so the second file must keep the name `InkFoundry.exe`.
 
