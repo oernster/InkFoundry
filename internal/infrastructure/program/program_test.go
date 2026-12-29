@@ -9,6 +9,8 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	"inkfoundry/internal/infrastructure/home"
 )
 
 const (
@@ -19,10 +21,21 @@ const (
 	patience = 30 * time.Second
 	// lingering is how long the old program goes on after it opened the new one.
 	lingering = 300 * time.Millisecond
+	// newer, refuses and forgets end the file of a stand-in setup and say what it does.
+	newer   = "+newer"
+	refuses = "+refuses"
+	forgets = "+forgets"
 )
 
-// TestMain is also the program that the tests replace while it runs.
+// TestMain is also the program that the tests replace while it runs and the setup it is updated from.
 func TestMain(m *testing.M) {
+	if to, told := strings.CutPrefix(os.Args[len(os.Args)-1], home.HandOver); told {
+		if err := handOver(to); err != nil {
+			fmt.Println(err)
+			os.Exit(1)
+		}
+		return
+	}
 	next := os.Getenv(role)
 	if next == "" {
 		os.Exit(m.Run())
@@ -31,6 +44,24 @@ func TestMain(m *testing.M) {
 		fmt.Println(err)
 		os.Exit(1)
 	}
+}
+
+// handOver is a setup that carries itself as the newer program.
+func handOver(to string) error {
+	self, err := Running()
+	if err != nil {
+		return err
+	}
+	body, err := os.ReadFile(self.Path)
+	switch {
+	case err != nil:
+		return err
+	case strings.HasSuffix(string(body), refuses):
+		return errors.New("it is damaged")
+	case strings.HasSuffix(string(body), forgets):
+		return nil
+	}
+	return os.WriteFile(to, body, 0o700)
 }
 
 func play(next string) error {
@@ -88,7 +119,7 @@ func TestAProgramReplacesItselfWhileItRuns(t *testing.T) {
 	body := read(t, self.Path)
 	write(t, path, body)
 	// What follows its end changes nothing of what a program does.
-	write(t, next, body+"newer")
+	write(t, next, body+newer)
 	old := exec.Command(path)
 	old.Env = append(os.Environ(), role+"="+next)
 	if said, err := old.CombinedOutput(); err != nil {
@@ -100,7 +131,7 @@ func TestAProgramReplacesItselfWhileItRuns(t *testing.T) {
 			t.Fatalf("the diary says %q", read(t, filepath.Join(folder, diary)))
 		}
 	}
-	if read(t, path) != body+"newer" {
+	if read(t, path) != body+newer {
 		t.Error("the program in place is not the new one")
 	}
 	for _, left := range []string{aside, fresh} {
@@ -116,13 +147,25 @@ func TestAProgramReplacesItselfWhileItRuns(t *testing.T) {
 // TestAReplacementThatFails leaves the program as it was.
 func TestAReplacementThatFails(t *testing.T) {
 	t.Parallel()
-	folder := t.TempDir()
+	self, err := Running()
+	if err != nil {
+		t.Fatal(err)
+	}
+	folder, body := t.TempDir(), read(t, self.Path)
 	f, next := File{Path: filepath.Join(folder, "program.exe")}, filepath.Join(folder, "download")
 	write(t, f.Path, "old")
 	if err := f.Replace(next); err == nil {
 		t.Error("a download that is not there was put in place")
 	}
-	write(t, next, "new")
+	for setup, why := range map[string]string{
+		"no program": "did not hand over", body + refuses: "it is damaged", body + forgets: errNothing.Error(),
+	} {
+		write(t, next, setup)
+		if err := f.Replace(next); err == nil || !strings.Contains(err.Error(), why) || read(t, f.Path) != "old" {
+			t.Errorf("want %q, got %v", why, err)
+		}
+	}
+	write(t, next, body+newer)
 	// A folder that holds something cannot be cleared away for the old program to step aside.
 	if err := os.MkdirAll(filepath.Join(f.Path+aside, "kept"), 0o700); err != nil {
 		t.Fatal(err)

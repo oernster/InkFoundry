@@ -55,11 +55,11 @@ func (s *Session) heed(seen glanced) {
 }
 
 // newerIn gives the InkFoundry on the list when it is newer than this one. Where the user puts it in
-// place, the file to replace this one with is of no use, so it is left out.
+// place, the setup program is of no use, so it is left out.
 func (s *Session) newerIn(list domain.Catalogue) (domain.Release, bool) {
 	release, newer := list.NewerThan(s.Version)
 	if s.ByHand != "" {
-		release.Program = domain.File{}
+		release.Setup = domain.File{}
 	}
 	return release, newer
 }
@@ -80,7 +80,7 @@ func (s *Session) renewal(then screen) screen {
 func (s *Session) newer(release domain.Release, then screen) screen {
 	lead := "Download it and run it in place of this one. It keeps your tablet and its key."
 	if release.ReplacesItself() {
-		lead = "InkFoundry downloads it (" + application.Size(release.Program.Size) + "), puts it in place of this one and opens again. " +
+		lead = "InkFoundry downloads it (" + application.Size(release.Setup.Size) + "), puts it in place of this one and opens again. " +
 			"It keeps your tablet and its key."
 	}
 	if s.ByHand != "" {
@@ -117,13 +117,13 @@ func (s *Session) renew(release domain.Release, then screen) screen {
 	return func(ctx context.Context) screen {
 		going, stop := context.WithCancel(ctx)
 		defer stop()
-		size, said := release.Program.Size, ""
+		size, said := release.Setup.Size, ""
 		s.standing(updateUnderWay)
 		s.work(Scene{
 			Title: "Updating InkFoundry", Progress: &Progress{Status: "Asking for InkFoundry " + release.Version},
 			Actions: []Action{action("stop", "Stop")},
 		}, map[string]func(){"stop": stop})
-		err := s.Renewer.Renew(going, release.Program, func(got int64) {
+		err := s.Renewer.Renew(going, release.Setup, func(got int64) {
 			status := fmt.Sprintf("Downloading, %s of %s", application.Size(got), application.Size(size))
 			if status == said {
 				return

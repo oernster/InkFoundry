@@ -2,9 +2,9 @@
 #
 #   ./build.ps1
 #
-# Output, both of them files of a release:
-#   build/bin/InkFoundrySetup.exe  what people download; it carries InkFoundry inside it
-#   build/bin/InkFoundry.exe       what an installed InkFoundry fetches to update itself
+# Output:
+#   build/bin/InkFoundrySetup.exe  the file of a release: people download it and InkFoundry updates itself from it
+#   build/bin/InkFoundry.exe       the InkFoundry it carries, for trying a build
 #
 # The gate runs first and cannot be skipped: a gate that can be skipped is skipped on the day it
 # would have caught something. It also builds the page, which the program carries inside it.

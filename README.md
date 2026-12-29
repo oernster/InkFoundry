@@ -81,8 +81,7 @@ It puts InkFoundry in `%LOCALAPPDATA%\Programs\InkFoundry`, in the Start menu an
 the desktop if you like. It needs Windows 10 or 11 on x64 with the WebView2 runtime,
 which Windows 11 includes.
 
-The release also has `InkFoundry.exe`, which is what an installed InkFoundry fetches to
-update itself. If you ran an older version from that file, run the setup once: it finds
+If you ran an older version as the single file `InkFoundry.exe`, run the setup once: it finds
 your tablet and its key where they are; the file can then be deleted.
 
 What InkFoundry knows is in `%LOCALAPPDATA%\InkFoundry`: its key, the tablets it has met
@@ -135,8 +134,8 @@ flatpak uninstall --user --delete-data dev.paperdev.inkfoundry
 ./build.ps1
 ```
 
-That runs the whole gate, then writes `InkFoundrySetup.exe` and `InkFoundry.exe` to
-`build/bin`. The gate alone is `./test.ps1`.
+That runs the whole gate, then writes `InkFoundrySetup.exe` to `build/bin`, with the
+`InkFoundry.exe` it carries beside it. The gate alone is `./test.ps1`.
 
 ## Documents
 

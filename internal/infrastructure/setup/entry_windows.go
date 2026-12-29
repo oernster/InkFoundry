@@ -92,8 +92,8 @@ func size(folder string) uint32 {
 	return uint32(sum / kilobyte)
 }
 
-// Amend has Windows list the version that runs (FR-127). InkFoundry updates itself without setup,
-// so it says so when it next starts. A program at path that is not the installed one changes nothing.
+// Amend has Windows list the version that runs (FR-127). InkFoundry updates itself without setup's
+// window, so it says so when it next starts. A program at path that is not the installed one changes nothing.
 func Amend(path, version string) error { return amend(entries+home.Product, path, version) }
 
 func amend(entry, path, version string) error {

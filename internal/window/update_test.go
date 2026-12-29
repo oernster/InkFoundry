@@ -49,7 +49,7 @@ func TestUpdatingFromAnyScreen(t *testing.T) {
 	v.begin().see("Choose your apps").tick("inkgem", true)
 	v.session.Catalogue = newer(true)
 	v.check().stands("newer", "1.1.0 is available", "Update to 1.1.0").see("One moment").news(nothingNew)
-	v.downloads.Altered[newer(true).Published.InkFoundry.Program.URL] = true
+	v.downloads.Altered[newer(true).Published.InkFoundry.Setup.URL] = true
 	// A check meanwhile changes nothing.
 	v.downloads.Fetching = func(string) { v.session.Check(t.Context()) }
 	v.renew().stands("underway", "updating", "")

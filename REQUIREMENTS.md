@@ -481,11 +481,15 @@ Verified by: `internal/domain/catalogue_test.go::TestANewerInkFoundry`,
 `internal/window/renew_test.go::TestSomebodyWithoutATabletIsTold`
 
 **FR-089 InkFoundry updates itself.** When the user presses "Update now", InkFoundry
-shall download the new program, check it against its published SHA-256, put it in
-place of its own file and open it, then end.
+shall download the new setup program, check it against its published SHA-256, have it hand
+over the InkFoundry it carries without showing a window, put that in place of its own file
+and open it, then end. When the installed InkFoundry is updated so, the new setup program
+shall take the place of the copy that Windows opens (FR-124).
 Verified by: `internal/application/renew_test.go::TestInkFoundryReplacesItself`,
 `internal/window/renew_test.go::TestInkFoundryUpdatesItself`,
-`internal/infrastructure/program/program_test.go::TestAProgramReplacesItselfWhileItRuns`
+`internal/infrastructure/program/program_test.go::TestAProgramReplacesItselfWhileItRuns`,
+`internal/infrastructure/setup/setup_windows_test.go::TestHandingOver`,
+`installer/main_test.go::TestSetupIsAskedToHandOver`
 
 **FR-130 On macOS and Linux the user replaces it.** Where InkFoundry runs on macOS or Linux, it shall
 say when a newer InkFoundry is published, how it is put in place there and open its download page
@@ -502,8 +506,8 @@ InkFoundry for one account, with access to the network, the window and the keyri
 user's files. If the computer does not run Linux, then it shall say so before it changes anything.
 Verified by: by hand, on Linux
 
-**FR-109 An update of InkFoundry that fails.** If the new program cannot be fetched,
-checked or put in place, then InkFoundry shall leave its own file as it was, say why
+**FR-109 An update of InkFoundry that fails.** If the new setup program cannot be fetched
+or checked, hands over no InkFoundry or that one cannot be put in place, then InkFoundry shall leave its own file as it was, say why
 and offer the download page.
 Verified by: `internal/application/renew_test.go::TestARenewalThatFails`,
 `internal/infrastructure/program/program_test.go::TestAReplacementThatFails`
@@ -724,8 +728,8 @@ addresses of the computer's own networks. It sends no account, name or usage fig
 place.
 
 **NFR-USER-001 Per user.** Neither InkFoundry nor setup shall ask for administrator
-rights. On Windows InkFoundry shall write only under `%LOCALAPPDATA%\InkFoundry`, its own file when
-the user asked for an update (FR-089) and its version in Windows (FR-127). Setup shall
+rights. On Windows InkFoundry shall write only under `%LOCALAPPDATA%\InkFoundry`, its own file and the copy of setup
+beside it when the user asked for an update (FR-089) and its version in Windows (FR-127). Setup shall
 write only what section 5 lists.
 
 **NFR-SPEED-001 The window.** The window shall show its first screen within

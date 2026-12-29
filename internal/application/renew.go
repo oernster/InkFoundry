@@ -13,8 +13,9 @@ var ErrNotReopened = errors.New("the new InkFoundry is in place and could not be
 
 // Program is the file InkFoundry runs from.
 type Program interface {
-	// Replace puts the file at path in the program's place, whole or not at all. What runs goes on.
-	Replace(path string) error
+	// Replace puts the InkFoundry that the setup program at path carries in the program's place,
+	// whole or not at all. What runs goes on.
+	Replace(setup string) error
 	// Reopen starts what is in the program's place. It waits for this one to end.
 	Reopen() error
 }
@@ -26,7 +27,7 @@ type Renewer struct {
 	Log       Log
 }
 
-// Renew downloads the file, checks it, puts it in place and opens it (FR-089). Until it is in place
+// Renew downloads the setup program, checks it, puts its InkFoundry in place and opens that (FR-089). Until it is in place
 // nothing has changed; ctx ending is the user pressing Stop.
 func (r Renewer) Renew(ctx context.Context, file domain.File, progress func(got int64)) error {
 	err := r.renew(ctx, file, progress)

@@ -32,7 +32,7 @@ func TestACatalogueThatIsNotWhole(t *testing.T) {
 	t.Parallel()
 	for name, spoil := range map[string]func(*Catalogue){
 		"another form":              func(c *Catalogue) { c.Format = 2 },
-		"a program not checked":     func(c *Catalogue) { c.InkFoundry.Program = File{URL: "https://example.com/InkFoundry.exe", Size: 1} },
+		"a setup not checked":       func(c *Catalogue) { c.InkFoundry.Setup = File{URL: "https://example.com/InkFoundrySetup.exe", Size: 1} },
 		"no version of InkFoundry":  func(c *Catalogue) { c.InkFoundry.Version = "" },
 		"no page of InkFoundry":     func(c *Catalogue) { c.InkFoundry.Page = "" },
 		"no apps":                   func(c *Catalogue) { c.Apps = nil },

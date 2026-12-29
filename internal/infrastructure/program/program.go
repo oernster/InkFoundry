@@ -5,6 +5,7 @@
 package program
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"os"
@@ -15,6 +16,7 @@ import (
 	"time"
 
 	"inkfoundry/internal/infrastructure/files"
+	"inkfoundry/internal/infrastructure/home"
 )
 
 const (
@@ -22,9 +24,16 @@ const (
 	after = "--after="
 	aside = ".old"
 	fresh = ".new"
+	// opened is what Windows wants at the end of the name of a program it starts.
+	opened = ".exe"
+	// unpacking is how long setup may take to hand over the program it carries.
+	unpacking = time.Minute
 )
 
-var errStillThere = errors.New("the InkFoundry before this one has not ended")
+var (
+	errStillThere = errors.New("the InkFoundry before this one has not ended")
+	errNothing    = errors.New("the new setup handed over no InkFoundry")
+)
 
 // File is the file of a program.
 type File struct{ Path string }
@@ -42,21 +51,36 @@ func Running() (File, error) {
 	return File{Path: path}, nil
 }
 
-// Replace puts the file at path in the program's place. When it cannot, the old one is put back.
-func (f File) Replace(path string) error {
+// Replace puts the InkFoundry that a downloaded setup program carries in the program's place. When it
+// cannot, the old one is put back.
+func (f File) Replace(setup string) error {
 	if f.Path == "" {
 		return errors.New("InkFoundry does not know which file it runs from")
 	}
-	data, err := os.ReadFile(path)
-	if err != nil {
-		return fmt.Errorf("read the new InkFoundry: %w", err)
-	}
 	// It is written beside the old one first, so the swap itself is two renames.
-	if err := files.Write(f.Path+fresh, data); err != nil {
-		return err
+	err := unpack(setup, f.Path+fresh)
+	if err == nil {
+		err = f.swap()
 	}
-	if err := f.swap(); err != nil {
+	if err != nil {
 		return fmt.Errorf("replace %s: %w", f.Path, errors.Join(err, files.Delete(f.Path+fresh)))
+	}
+	return nil
+}
+
+// unpack has a setup program write the InkFoundry it carries to a file. Only setup knows how it
+// carries it, so nothing here depends on that.
+func unpack(setup, to string) error {
+	if err := os.Rename(setup, setup+opened); err != nil {
+		return fmt.Errorf("make the new setup ready: %w", err)
+	}
+	ctx, stop := context.WithTimeout(context.Background(), unpacking)
+	defer stop()
+	if said, err := exec.CommandContext(ctx, setup+opened, home.HandOver+to).CombinedOutput(); err != nil {
+		return fmt.Errorf("the new setup did not hand over InkFoundry: %w: %s", err, strings.TrimSpace(string(said)))
+	}
+	if about, err := os.Stat(to); err != nil || about.Size() == 0 {
+		return errors.Join(errNothing, err)
 	}
 	return nil
 }

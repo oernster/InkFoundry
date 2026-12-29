@@ -23,7 +23,7 @@ import (
 
 const (
 	// kept is the copy of setup that stands beside InkFoundry, for Windows to open.
-	kept = home.Product + "Setup.exe"
+	kept = home.Setup
 	// letGo is how long a file may still be held by a program that has just ended; step is how
 	// often it is tried again.
 	letGo = 10 * time.Second
@@ -99,7 +99,22 @@ func (c Computer) Look() (application.Present, error) {
 }
 
 // PutProgram puts the InkFoundry that setup carries in place.
-func (c Computer) PutProgram() error {
+func (c Computer) PutProgram() error { return c.unpack(c.program()) }
+
+// HandOver writes the InkFoundry that setup carries where one that updates itself wants it (FR-089).
+// When that is the installed one, this setup becomes the copy that Windows opens: the one there would
+// repair InkFoundry back to its own version.
+func (c Computer) HandOver(to string) error {
+	if err := c.unpack(to); err != nil {
+		return err
+	}
+	if !strings.EqualFold(filepath.Dir(to), c.Folder) {
+		return nil
+	}
+	return c.KeepSetup()
+}
+
+func (c Computer) unpack(to string) error {
 	if c.Program == "" {
 		return errors.New("this setup carries no InkFoundry: it was built without one")
 	}
@@ -112,7 +127,7 @@ func (c Computer) PutProgram() error {
 	if err != nil {
 		return fmt.Errorf("unpack InkFoundry: %w", err)
 	}
-	return patiently(func() error { return files.Write(c.program(), program) })
+	return patiently(func() error { return files.Write(to, program) })
 }
 
 // KeepSetup keeps a copy of this setup beside InkFoundry.

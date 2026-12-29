@@ -35,7 +35,9 @@ type set struct {
 type release struct {
 	Version string `json:"version"`
 	Page    string `json:"page"`
-	Program file   `json:"program,omitzero"`
+	// Setup has a name of its own. An InkFoundry from before 1.11.0 looks for program, which it puts
+	// in place as it is: finding none it opens the download page.
+	Setup file `json:"setup,omitzero"`
 }
 
 type whole struct {
@@ -54,7 +56,7 @@ func Read(text []byte) (domain.Catalogue, error) {
 		return domain.Catalogue{}, fmt.Errorf("the catalogue cannot be read: %w", err)
 	}
 	c := domain.Catalogue{Format: w.Format, InkFoundry: domain.Release{
-		Version: w.InkFoundry.Version, Page: w.InkFoundry.Page, Program: domain.File(w.InkFoundry.Program)}}
+		Version: w.InkFoundry.Version, Page: w.InkFoundry.Page, Setup: domain.File(w.InkFoundry.Setup)}}
 	for _, s := range w.Preparation {
 		c.Sets = append(c.Sets, domain.PrepSet{Software: s.Software, Xovi: domain.File(s.Xovi), AppLoad: domain.File(s.AppLoad)})
 	}
@@ -74,7 +76,7 @@ func Write(c domain.Catalogue) ([]byte, error) {
 		return nil, err
 	}
 	w := whole{Format: c.Format, InkFoundry: release{
-		Version: c.InkFoundry.Version, Page: c.InkFoundry.Page, Program: file(c.InkFoundry.Program)}}
+		Version: c.InkFoundry.Version, Page: c.InkFoundry.Page, Setup: file(c.InkFoundry.Setup)}}
 	for _, s := range c.Sets {
 		w.Preparation = append(w.Preparation, set{Software: s.Software, Xovi: file(s.Xovi), AppLoad: file(s.AppLoad)})
 	}

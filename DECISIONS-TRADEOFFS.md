@@ -100,8 +100,10 @@ larger than a plain one, since it carries the whole program.
 **Setup asks InkFoundry to close and never ends it.** It may be changing a tablet. Setup gives up rather than
 force it.
 
-**It updates itself when told to, with one checked file.** The user presses the button. The copy of setup it keeps
-grows older than the program; an old one then points to the newest instead of repairing with an older InkFoundry.
+**It updates itself when told to, from the setup program people download.** The user presses the button. A release
+then needs one file for Windows, not a second one that only running copies fetch. The new setup hands over the
+program it carries and becomes the copy that Windows opens. The cost: InkFoundry runs a program it has just
+fetched, which is why its checksum is checked first.
 
 **What it knows stands apart from the program.** The key and the tablets outlive an update, a repair and an
 uninstall. Somebody who wants them gone has to say so.

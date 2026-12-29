@@ -165,6 +165,33 @@ func TestNobodyElsesFileGoes(t *testing.T) {
 	}
 }
 
+// TestHandingOver is FR-089: an InkFoundry that updates itself gets the program from a newer setup,
+// which then takes the place of the one kept beside it. One that runs from elsewhere keeps none.
+func TestHandingOver(t *testing.T) {
+	t.Parallel()
+	c := computer(t)
+	write(t, filepath.Join(c.Folder, kept), "the setup before")
+	for folder, installed := range map[string]bool{c.Folder: true, t.TempDir(): false} {
+		to := filepath.Join(folder, home.Program+".new")
+		if err := c.HandOver(to); err != nil {
+			t.Fatal(err)
+		}
+		holds(t, to, "the program")
+		if copied := filepath.Join(folder, kept); installed {
+			holds(t, copied, "the setup")
+		} else if !gone(copied) {
+			t.Errorf("a setup was left in %s", folder)
+		}
+	}
+	if !gone(c.program()) {
+		t.Error("setup put the program in place itself")
+	}
+	c.Program = ""
+	if err := c.HandOver(c.program()); err == nil {
+		t.Error("a setup with no program handed one over")
+	}
+}
+
 func TestADamagedSetup(t *testing.T) {
 	t.Parallel()
 	c := computer(t)

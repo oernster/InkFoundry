@@ -17,7 +17,7 @@ func newer(replaces bool) standin.Catalogue {
 	c := published()
 	c.InkFoundry.Version = "1.1.0"
 	if replaces {
-		c.InkFoundry.Program = file("inkfoundry/1.1.0", programSize)
+		c.InkFoundry.Setup = file("inkfoundry/1.1.0", programSize)
 	}
 	return standin.Catalogue{Published: c}
 }
@@ -29,7 +29,7 @@ func TestInkFoundryUpdatesItself(t *testing.T) {
 	v.session.Catalogue = newer(true)
 	v.begin().see("A newer InkFoundry is ready").keep("newer").offers("Not now", "Update now").press("Update now")
 	v.see("Updating InkFoundry").until("the download", func(s Scene) bool { return s.Progress != nil && s.Progress.Percent == 100 }).keep("renewing").closes()
-	want := []string{"replaced by " + newer(true).Published.InkFoundry.Program.URL, "reopened"}
+	want := []string{"replaced by " + newer(true).Published.InkFoundry.Setup.URL, "reopened"}
 	if !slices.Equal(v.program.Done, want) {
 		t.Errorf("done: %q, want %q", v.program.Done, want)
 	}
@@ -48,7 +48,7 @@ func TestAnUpdateThatFails(t *testing.T) {
 	t.Parallel()
 	v := returning(t)
 	v.session.Catalogue = newer(true)
-	v.downloads.Altered[newer(true).Published.InkFoundry.Program.URL] = true
+	v.downloads.Altered[newer(true).Published.InkFoundry.Setup.URL] = true
 	v.begin().see("A newer InkFoundry is ready").press("Update now").see("InkFoundry was not updated").keep("notrenewed")
 	v.says("Nothing was changed").offers("Go on without it", "Open the download page").press("Open the download page").see("Choose your apps")
 	same(t, "what was opened", strings.Join(v.opened, " "), published().InkFoundry.Page)

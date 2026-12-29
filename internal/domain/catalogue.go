@@ -48,12 +48,12 @@ type PrepSet struct {
 type Release struct {
 	Version string
 	Page    string
-	// Program is the file InkFoundry replaces itself with; empty in a list that does not state it.
-	Program File
+	// Setup is the setup program InkFoundry updates itself from; empty in a list that does not state it.
+	Setup File
 }
 
 // ReplacesItself tells whether the release names a file to update with (FR-089).
-func (r Release) ReplacesItself() bool { return r.Program != File{} }
+func (r Release) ReplacesItself() bool { return r.Setup != File{} }
 
 // Catalogue is what can be put on a tablet.
 type Catalogue struct {
@@ -107,7 +107,7 @@ func (r Release) check() error {
 		return err
 	}
 	if r.ReplacesItself() {
-		if err := r.Program.check(); err != nil {
+		if err := r.Setup.check(); err != nil {
 			return err
 		}
 	}

@@ -12,8 +12,13 @@ import (
 const (
 	// Product names the program, its folders and its entry in Windows.
 	Product = "InkFoundry"
-	// Program is the file name of a released InkFoundry. Running copies fetch their updates by it.
+	// Program is the file name of an installed InkFoundry.
 	Program = Product + ".exe"
+	// Setup is the file name of a released setup program. An installed InkFoundry is updated from it.
+	Setup = Product + "Setup.exe"
+	// HandOver, with a path after it, tells setup to write the InkFoundry it carries there and to end
+	// without a window. A newer setup is told so by an older InkFoundry, so it must never change.
+	HandOver = "-hand-over="
 )
 
 // Folder is the one folder InkFoundry writes in, private to the user. It always gives one, with

@@ -41,8 +41,8 @@ const (
 	releases  = "https://" + server + "/repos/%s/releases/latest"
 	tokenName = "GITHUB_TOKEN"
 	sumPrefix = "sha256:"
-	// programName is the file of InkFoundry's own releases.
-	programName = home.Program
+	// setupName is the file of InkFoundry's own releases.
+	setupName = home.Setup
 )
 
 // sources is what the publisher writes by hand.
@@ -200,7 +200,7 @@ func (p publisher) latest(ctx context.Context, repository string) (release, erro
 	return r, nil
 }
 
-// own is InkFoundry's latest release with the file it updates itself with (FR-089). A release that
+// own is InkFoundry's latest release with the setup program it updates itself from (FR-089). A release that
 // does not hold it yet leaves the one already listed (FR-108).
 func (p publisher) own(ctx context.Context, repository string) (domain.Release, error) {
 	r, err := p.latest(ctx, repository)
@@ -209,16 +209,16 @@ func (p publisher) own(ctx context.Context, repository string) (domain.Release, 
 	}
 	own := domain.Release{Version: r.version(), Page: r.Page}
 	for _, a := range r.Assets {
-		if a.Name != programName {
+		if a.Name != setupName {
 			continue
 		}
-		own.Program = domain.File{URL: a.URL, SHA256: strings.TrimPrefix(a.Digest, sumPrefix), Size: a.Size}
-		if own.Program != p.before.InkFoundry.Program {
-			_, err = p.fetch(ctx, own.Program)
+		own.Setup = domain.File{URL: a.URL, SHA256: strings.TrimPrefix(a.Digest, sumPrefix), Size: a.Size}
+		if own.Setup != p.before.InkFoundry.Setup {
+			_, err = p.fetch(ctx, own.Setup)
 		}
 		return own, err
 	}
-	p.say(p.owes(repository, r, programName))
+	p.say(p.owes(repository, r, setupName))
 	if p.before.InkFoundry.ReplacesItself() {
 		return p.before.InkFoundry, nil
 	}

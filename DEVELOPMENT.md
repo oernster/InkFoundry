@@ -38,8 +38,9 @@ In order, it:
    committed empty, which a test holds.
 5. Refuses either file when it is larger than 30 MB.
 
-Both results ship. People download `build/bin/InkFoundrySetup.exe`. An installed
-InkFoundry fetches `build/bin/InkFoundry.exe` to update itself. `build/` is ignored by git.
+Only `build/bin/InkFoundrySetup.exe` ships. People download it; an installed InkFoundry fetches
+it as well and updates itself with the InkFoundry inside it. `build/bin/InkFoundry.exe` is the
+same InkFoundry on its own, for trying a build. `build/` is ignored by git.
 
 ## Building for macOS
 
@@ -184,11 +185,11 @@ properties. The site names versions only in its release history.
 3. Commit, tag `v<version>` and push.
 4. Run `./builddmg.sh` on a Mac and `./build_flatpak.sh` on Linux, each from the tagged commit.
 5. Create a GitHub release for the tag and attach `build/bin/InkFoundrySetup.exe`,
-   `build/bin/InkFoundry.exe`, `InkFoundry.dmg` and `InkFoundry.flatpak`. Keep it a draft until all
-   four are there: the buttons of `docs/download.html` fetch the setup program, the disk image and
+   `InkFoundry.dmg` and `InkFoundry.flatpak`. Keep it a draft until all
+   three are there: the buttons of `docs/download.html` fetch the setup program, the disk image and
    the Flatpak by those names from the newest release.
 6. The list of apps follows by itself. It is how running copies hear of the new version and
-   where they fetch it from, so the second file must keep the name `InkFoundry.exe`.
+   where they fetch it from, so the setup program must keep the name `InkFoundrySetup.exe`.
 
 ## The site
 

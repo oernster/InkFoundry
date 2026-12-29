@@ -14,7 +14,7 @@ func sample() domain.Catalogue {
 	}
 	return domain.Catalogue{
 		Format:     domain.CatalogueFormat,
-		InkFoundry: domain.Release{Version: "1.0.0", Page: "https://example.com/inkfoundry", Program: file("InkFoundry.exe")},
+		InkFoundry: domain.Release{Version: "1.0.0", Page: "https://example.com/inkfoundry", Setup: file("InkFoundrySetup.exe")},
 		Sets:       []domain.PrepSet{{Software: []string{"3.29"}, Xovi: file("xovi"), AppLoad: file("appload")}},
 		Apps: []domain.App{{ID: "sample", Name: "Sample", Line: "A sample.", Version: "1.2.3", Icon: "data:image/png;base64,iVBORw0=",
 			Package: file("sample"), Room: 12, NeedsPlace: true}},
@@ -32,17 +32,27 @@ func TestWhatIsWrittenIsRead(t *testing.T) {
 	}
 }
 
-// TestAListWithoutTheProgram is one written before InkFoundry could update itself.
-func TestAListWithoutTheProgram(t *testing.T) {
+// TestAListWithoutTheSetup is one written before a release had it.
+func TestAListWithoutTheSetup(t *testing.T) {
 	t.Parallel()
 	c := sample()
-	c.InkFoundry.Program = domain.File{}
+	c.InkFoundry.Setup = domain.File{}
 	text, err := Write(c)
-	if err != nil || strings.Contains(string(text), `"program"`) {
+	if err != nil || strings.Contains(string(text), `"setup"`) {
 		t.Fatalf("got %v and %s", err, text)
 	}
 	if got, err := Read(text); err != nil || got.InkFoundry.ReplacesItself() {
 		t.Errorf("got %+v, %v", got.InkFoundry, err)
+	}
+}
+
+// TestAnOlderInkFoundryIsNotMisled holds the list to a name of its own for the setup program: one from
+// before 1.11.0 puts what it finds under program in its own place.
+func TestAnOlderInkFoundryIsNotMisled(t *testing.T) {
+	t.Parallel()
+	text, err := Write(sample())
+	if err != nil || strings.Contains(string(text), `"program"`) || !strings.Contains(string(text), `"setup"`) {
+		t.Errorf("got %v and %s", err, text)
 	}
 }
 

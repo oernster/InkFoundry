@@ -10,9 +10,11 @@ package main
 import (
 	_ "embed"
 	"errors"
+	"fmt"
 	"os"
 	"path/filepath"
 	"slices"
+	"strings"
 	"time"
 
 	"inkfoundry/frontend"
@@ -66,6 +68,9 @@ func main() {
 	log.Line(name + " " + version + " started")
 	computer, fault := setup.This()
 	computer.Publisher, computer.Program, computer.Patience = publisher, payload, patience
+	if to, told := handOver(os.Args[1:]); told {
+		os.Exit(handedOver(errors.Join(fault, computer.HandOver(to)), log))
+	}
 	shown := newWindow(computer, slices.Contains(os.Args[1:], setup.Removal), logFile, fault, log)
 	err = shown.Open(frontend.Page, bridge.Frame{
 		Title: home.Product + " Setup", Width: windowWidth, Height: windowHeight, MinWidth: windowMinWidth, MinHeight: windowMinHeight,
@@ -77,6 +82,27 @@ func main() {
 	log.Line(name + " ended")
 	// What could not be closed cannot be told anywhere either: the log was the place for it.
 	_ = log.Close()
+}
+
+// handOver is where an InkFoundry that updates itself wants the program, if that is why setup runs.
+func handOver(arguments []string) (to string, told bool) {
+	for _, a := range arguments {
+		if to, told = strings.CutPrefix(a, home.HandOver); told {
+			return to, true
+		}
+	}
+	return "", false
+}
+
+// handedOver tells the InkFoundry that asked how it went: by the exit code, with the reason in words.
+func handedOver(err error, log application.Log) (code int) {
+	if err == nil {
+		log.Line("InkFoundry was handed over to the one that updates itself")
+		return 0
+	}
+	log.Line("InkFoundry was not handed over: " + err.Error())
+	fmt.Println(err)
+	return 1
 }
 
 func newWindow(computer setup.Computer, removal bool, logFile string, fault error, log application.Log) *bridge.Window {

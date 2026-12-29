@@ -104,7 +104,7 @@ func TestAReleaseThatIsNotFinished(t *testing.T) {
 func TestAReleaseWithoutItsFileIsNamed(t *testing.T) {
 	t.Parallel()
 	g, sources := published(t)
-	g.release(t, "owner/InkFoundry", "v1.0.0", map[string][]byte{programName: []byte("a program")})
+	g.release(t, "owner/InkFoundry", "v1.0.0", map[string][]byte{setupName: []byte("a setup")})
 	sources = strings.Replace(sources, `"apps": [`, `"apps": [{"id": "coming", "repository": "owner/Coming", "line": "Not yet."}, `, 1)
 	owed := func() string {
 		t.Helper()
@@ -120,25 +120,25 @@ func TestAReleaseWithoutItsFileIsNamed(t *testing.T) {
 	g.release(t, "owner/Another", "v2.0.0", nil)
 	sources = strings.Replace(sources, "owner/Coming", "owner/Another", 1)
 	g.release(t, "owner/InkFoundry", "v1.1.0", nil)
-	want := "the release v1.1.0 of owner/InkFoundry carries no InkFoundry.exe\n" +
+	want := "the release v1.1.0 of owner/InkFoundry carries no InkFoundrySetup.exe\n" +
 		"the release v2.0.0 of owner/Another carries no coming-2.0.0.tar.gz\n"
 	if got := owed(); got != want {
 		t.Errorf("owed %q, want %q", got, want)
 	}
 }
 
-// TestTheProgramOfInkFoundry is FR-089 for the list: its file is stated, once it was fetched and checked.
-func TestTheProgramOfInkFoundry(t *testing.T) {
+// TestTheSetupOfInkFoundry is FR-089 for the list: its file is stated, once it was fetched and checked.
+func TestTheSetupOfInkFoundry(t *testing.T) {
 	t.Parallel()
 	g, sources := published(t)
-	body := []byte("a program")
-	g.release(t, "owner/InkFoundry", "v1.1.0", map[string][]byte{programName: body})
+	body := []byte("a setup")
+	g.release(t, "owner/InkFoundry", "v1.1.0", map[string][]byte{setupName: body})
 	before := first(t, g, sources)
 	c, err := catalogue.Read(before)
-	if err != nil || c.InkFoundry.Program.SHA256 != sum(body) || c.InkFoundry.Program.Size != int64(len(body)) {
+	if err != nil || c.InkFoundry.Setup.SHA256 != sum(body) || c.InkFoundry.Setup.Size != int64(len(body)) {
 		t.Fatalf("got %+v, %v", c.InkFoundry, err)
 	}
-	address := c.InkFoundry.Program.URL
+	address := c.InkFoundry.Setup.URL
 	delete(g, address)
 	if text, _, err := again(t, g, sources, before); err != nil || !bytes.Equal(text, before) {
 		t.Errorf("the same file was fetched again: %v", err)
@@ -151,6 +151,6 @@ func TestTheProgramOfInkFoundry(t *testing.T) {
 	g.release(t, "owner/InkFoundry", "v1.2.0", nil)
 	text, _, err := again(t, g, sources, before)
 	if err != nil || !bytes.Equal(text, before) {
-		t.Errorf("a release without its program was listed: %v", err)
+		t.Errorf("a release without its setup was listed: %v", err)
 	}
 }

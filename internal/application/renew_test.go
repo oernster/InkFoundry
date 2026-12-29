@@ -12,7 +12,7 @@ import (
 	"inkfoundry/internal/standin"
 )
 
-var newProgram = domain.File{URL: "https://example.com/InkFoundry.exe", SHA256: strings.Repeat("c3", 32), Size: 9}
+var newProgram = domain.File{URL: "https://example.com/InkFoundrySetup.exe", SHA256: strings.Repeat("c3", 32), Size: 9}
 
 func renewer() (application.Renewer, *standin.Downloads, *standin.Program, *standin.Log) {
 	downloads := &standin.Downloads{Altered: map[string]bool{}, Fail: map[string]error{}}
