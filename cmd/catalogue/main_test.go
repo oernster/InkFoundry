@@ -51,7 +51,7 @@ func (g github) release(t *testing.T, repository, tag string, assets map[string]
 	if err != nil {
 		t.Fatal(err)
 	}
-	g[fmt.Sprintf(releases, repository)] = text
+	g[web.LatestAddress(repository)] = text
 }
 
 const side = 300
@@ -190,8 +190,8 @@ func TestWhatIsNotWritten(t *testing.T) {
 		spoil    func(github)
 		from, to string
 	}{
-		"no InkFoundry yet":      {spoil: func(g github) { delete(g, fmt.Sprintf(releases, "owner/InkFoundry")) }},
-		"an app with no release": {spoil: func(g github) { delete(g, fmt.Sprintf(releases, "owner/Sample")) }},
+		"no InkFoundry yet":      {spoil: func(g github) { delete(g, web.LatestAddress("owner/InkFoundry")) }},
+		"an app with no release": {spoil: func(g github) { delete(g, web.LatestAddress("owner/Sample")) }},
 		"a release with no file": {spoil: func(g github) { g.release(t, "owner/Sample", "v1.2.3", nil) }},
 		"a file of an older one": {spoil: func(g github) {
 			g.release(t, "owner/Sample", "v1.2.4", map[string][]byte{file: packed(t, manifest, icon)})

@@ -64,6 +64,8 @@ type Catalogue struct {
 	InkFoundry Release
 	Sets       []PrepSet
 	Apps       []App
+	// Unasked is true when nobody could say whether a newer InkFoundry than InkFoundry is out.
+	Unasked bool
 }
 
 var (
@@ -81,7 +83,7 @@ func (c Catalogue) Check() error {
 	if c.Format != CatalogueFormat {
 		return fmt.Errorf("the catalogue is of form %d; this InkFoundry reads form %d", c.Format, CatalogueFormat)
 	}
-	if err := c.InkFoundry.check(); err != nil {
+	if err := c.InkFoundry.Check(); err != nil {
 		return fmt.Errorf("InkFoundry's own entry: %w", err)
 	}
 	for i, s := range c.Sets {
@@ -105,7 +107,8 @@ func (c Catalogue) Check() error {
 	return nil
 }
 
-func (r Release) check() error {
+// Check refuses a release that is not whole.
+func (r Release) Check() error {
 	if _, err := versionParts(r.Version); err != nil {
 		return err
 	}

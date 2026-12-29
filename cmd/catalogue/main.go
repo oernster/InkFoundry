@@ -22,7 +22,6 @@ import (
 	"os"
 	"path/filepath"
 	"sort"
-	"strings"
 	"time"
 
 	"inkfoundry/internal/domain"
@@ -34,13 +33,8 @@ import (
 
 const (
 	// patience is how long the whole may take: some hundreds of megabytes are fetched.
-	patience = 30 * time.Minute
-	// maxAnswer bounds what GitHub says of one release.
-	maxAnswer = 4 << 20
-	server    = "api.github.com"
-	releases  = "https://" + server + "/repos/%s/releases/latest"
+	patience  = 30 * time.Minute
 	tokenName = "GITHUB_TOKEN"
-	sumPrefix = "sha256:"
 	// setupName is the file of InkFoundry's own releases.
 	setupName = home.Setup
 )
@@ -70,20 +64,6 @@ type pinned struct {
 	Size   int64  `json:"size"`
 }
 
-// release is what GitHub says of a repository's latest.
-type release struct {
-	Tag    string `json:"tag_name"`
-	Page   string `json:"html_url"`
-	Assets []struct {
-		Name   string `json:"name"`
-		Size   int64  `json:"size"`
-		Digest string `json:"digest"`
-		URL    string `json:"browser_download_url"`
-	} `json:"assets"`
-}
-
-func (r release) version() string { return strings.TrimPrefix(r.Tag, "v") }
-
 func main() {
 	from := flag.String("sources", "sources.json", "the publisher's list of repositories")
 	out := flag.String("out", "catalogue.json", "the list to write")
@@ -111,7 +91,7 @@ func run(from, out, owed string) error {
 	}
 	ctx, stop := context.WithTimeout(context.Background(), patience)
 	defer stop()
-	client := web.NewClient(web.Signed(server, os.Getenv(tokenName)))
+	client := web.NewClient(web.Signed(web.ReleaseServer, os.Getenv(tokenName)))
 	p := publisher{client: client, downloads: web.Downloads{Client: client, Folder: folder}, say: say, before: before, owed: &bytes.Buffer{}}
 	list, err := p.publish(ctx, text)
 	if err = errors.Join(err, p.downloads.Clear()); err != nil {
@@ -189,31 +169,15 @@ func (p publisher) publish(ctx context.Context, text []byte) ([]byte, error) {
 	return list, err
 }
 
-func (p publisher) latest(ctx context.Context, repository string) (release, error) {
-	text, err := p.client.Read(ctx, fmt.Sprintf(releases, repository), maxAnswer)
-	if err != nil {
-		return release{}, err
-	}
-	var r release
-	if err := json.Unmarshal(text, &r); err != nil {
-		return release{}, fmt.Errorf("read the latest release of %s: %w", repository, err)
-	}
-	return r, nil
-}
-
 // own is InkFoundry's latest release with the setup program it updates itself from (FR-089). A release that
 // does not hold it yet leaves the one already listed (FR-108).
 func (p publisher) own(ctx context.Context, repository string) (domain.Release, error) {
-	r, err := p.latest(ctx, repository)
+	r, err := web.Latest(ctx, p.client, repository)
 	if err != nil {
 		return domain.Release{}, err
 	}
-	own := domain.Release{Version: r.version(), Page: r.Page}
-	for _, a := range r.Assets {
-		if a.Name != setupName {
-			continue
-		}
-		own.Setup = domain.File{URL: a.URL, SHA256: strings.TrimPrefix(a.Digest, sumPrefix), Size: a.Size}
+	own := r.Own(setupName)
+	if own.ReplacesItself() {
 		if own.Setup != p.before.InkFoundry.Setup {
 			_, err = p.fetch(ctx, own.Setup)
 		}
@@ -228,24 +192,22 @@ func (p publisher) own(ctx context.Context, repository string) (domain.Release, 
 
 // app reads an app from the package its latest release carries.
 func (p publisher) app(ctx context.Context, id, repository string) (domain.App, error) {
-	r, err := p.latest(ctx, repository)
+	r, err := web.Latest(ctx, p.client, repository)
 	if errors.Is(err, web.ErrMissing) {
 		return domain.App{}, fmt.Errorf("%w: %s has no release", errNotYet, repository)
 	}
 	if err != nil {
 		return domain.App{}, err
 	}
-	name := pack.FileName(id, r.version())
-	for _, a := range r.Assets {
-		if a.Name == name {
-			file := domain.File{URL: a.URL, SHA256: strings.TrimPrefix(a.Digest, sumPrefix), Size: a.Size}
-			if was, had := p.listed(id); had && was.Version == r.version() && was.Package == file {
-				return was, nil
-			}
-			return p.open(ctx, id, r.version(), file)
-		}
+	name := pack.FileName(id, r.Version())
+	file, there := r.File(name)
+	if !there {
+		return domain.App{}, fmt.Errorf("%w: %s", errNotYet, p.owes(repository, r, name))
 	}
-	return domain.App{}, fmt.Errorf("%w: %s", errNotYet, p.owes(repository, r, name))
+	if was, had := p.listed(id); had && was.Version == r.Version() && was.Package == file {
+		return was, nil
+	}
+	return p.open(ctx, id, r.Version(), file)
 }
 
 func (p publisher) open(ctx context.Context, id, version string, file domain.File) (domain.App, error) {

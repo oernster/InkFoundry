@@ -42,6 +42,23 @@ func TestCheckingForUpdates(t *testing.T) {
 	v.check().stands("newer", "1.1.0 is available", "Update to 1.1.0").see("One moment").news(nothingNew).keep("newerheld")
 }
 
+// TestANewestReleaseNobodyCouldName is FR-139: the header never calls this one the latest then, while the
+// apps were compared all the same.
+func TestANewestReleaseNobodyCouldName(t *testing.T) {
+	t.Parallel()
+	v := returning(t)
+	unasked := published()
+	unasked.Unasked = true
+	v.session.Catalogue = standin.Catalogue{Published: unasked}
+	v.begin().see("Choose your apps").keep("unasked")
+	same(t, "the header", v.now.Update, Update{Running: "1.0.0", State: "unasked", Words: "could not check for a newer version",
+		Apps: "Apps: none on the tablet", Check: checkWords})
+
+	unasked.InkFoundry = newer(true).Published.InkFoundry
+	v.session.Catalogue = standin.Catalogue{Published: unasked}
+	v.check().stands("newer", "1.1.0 is available", "Update to 1.1.0")
+}
+
 // TestUpdatingFromAnyScreen is FR-116: the update is taken there and the page kept as it was.
 func TestUpdatingFromAnyScreen(t *testing.T) {
 	t.Parallel()

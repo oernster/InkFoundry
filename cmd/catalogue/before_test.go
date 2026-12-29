@@ -2,13 +2,13 @@ package main
 
 import (
 	"bytes"
-	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
 
 	"inkfoundry/internal/infrastructure/catalogue"
+	"inkfoundry/internal/infrastructure/web"
 )
 
 // again publishes over a list written before, with only the servers that are left.
@@ -94,7 +94,7 @@ func TestAReleaseThatIsNotFinished(t *testing.T) {
 	if words := strings.Join(said, "\n"); !strings.Contains(words, "coming is left out") || !strings.Contains(words, "sample stays at 1.2.3") {
 		t.Errorf("said %q", words)
 	}
-	delete(g, fmt.Sprintf(releases, "owner/InkFoundry"))
+	delete(g, web.LatestAddress("owner/InkFoundry"))
 	if _, _, err := again(t, g, sources, before); err == nil {
 		t.Error("a list was written without InkFoundry's own release")
 	}

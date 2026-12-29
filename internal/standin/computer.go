@@ -254,6 +254,15 @@ type Catalogue struct {
 // Fetch gives it.
 func (c Catalogue) Fetch(context.Context) (domain.Catalogue, error) { return c.Published, c.Err }
 
+// Releases is InkFoundry's own newest release or the reason it cannot be asked for.
+type Releases struct {
+	Published domain.Release
+	Err       error
+}
+
+// Newest gives it.
+func (r Releases) Newest(context.Context) (domain.Release, error) { return r.Published, r.Err }
+
 // Places answers a lookup by what was typed.
 type Places map[string][]application.Place
 

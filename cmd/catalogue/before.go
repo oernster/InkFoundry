@@ -9,6 +9,7 @@ import (
 
 	"inkfoundry/internal/domain"
 	"inkfoundry/internal/infrastructure/catalogue"
+	"inkfoundry/internal/infrastructure/web"
 )
 
 // This file is what the list already states. A file it names was fetched and checked when it was
@@ -49,7 +50,7 @@ func (p publisher) checked(set domain.PrepSet) bool {
 }
 
 // owes notes that a release lacks its file and says so.
-func (p publisher) owes(repository string, r release, file string) string {
+func (p publisher) owes(repository string, r web.Published, file string) string {
 	words := fmt.Sprintf("the release %s of %s carries no %s", r.Tag, repository, file)
 	fmt.Fprintln(p.owed, words)
 	return words

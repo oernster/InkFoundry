@@ -3544,6 +3544,109 @@
    "renew": ""
   }
  },
+ "unasked": {
+  "serial": 0,
+  "page": 0,
+  "screen": "apps",
+  "title": "Choose your apps",
+  "lead": "",
+  "note": "Tick an app to install or remove it",
+  "actions": [
+   {
+    "key": "tablet",
+    "label": "Tablet",
+    "kind": ""
+   }
+  ],
+  "wait": "",
+  "setup": false,
+  "list": {
+   "rows": [
+    {
+     "id": "inkquirer",
+     "name": "The Inkquirer",
+     "line": "A newspaper",
+     "icon": "data:image/png;base64,iVBORw0=",
+     "state": [
+      "12 MB",
+      "not installed"
+     ],
+     "standing": "absent",
+     "on": false
+    },
+    {
+     "id": "inkboard",
+     "name": "InkBoard",
+     "line": "A dashboard",
+     "icon": "data:image/png;base64,iVBORw0=",
+     "state": [
+      "11 MB",
+      "not installed"
+     ],
+     "standing": "absent",
+     "on": false
+    },
+    {
+     "id": "curiovault",
+     "name": "CurioVault",
+     "line": "An illustrated encyclopaedia",
+     "icon": "data:image/png;base64,iVBORw0=",
+     "state": [
+      "17 MB, grows with use",
+      "not installed"
+     ],
+     "standing": "absent",
+     "on": false
+    },
+    {
+     "id": "inkcosmos",
+     "name": "InkCosmos",
+     "line": "A tour of the universe",
+     "icon": "data:image/png;base64,iVBORw0=",
+     "state": [
+      "130 MB",
+      "not installed"
+     ],
+     "standing": "absent",
+     "on": false
+    },
+    {
+     "id": "inkgem",
+     "name": "InkGem",
+     "line": "A cabinet of gemstones",
+     "icon": "data:image/png;base64,iVBORw0=",
+     "state": [
+      "51 MB",
+      "not installed"
+     ],
+     "standing": "absent",
+     "on": false
+    },
+    {
+     "id": "wildfolio",
+     "name": "WildFolio",
+     "line": "A nature field guide",
+     "icon": "data:image/png;base64,iVBORw0=",
+     "state": [
+      "63 MB",
+      "not installed"
+     ],
+     "standing": "absent",
+     "on": false
+    }
+   ],
+   "news": "",
+   "prepared": "Needed by every app. Running on this tablet."
+  },
+  "update": {
+   "running": "1.0.0",
+   "state": "unasked",
+   "words": "could not check for a newer version",
+   "apps": "Apps: none on the tablet",
+   "check": "Check for updates",
+   "renew": ""
+  }
+ },
  "undoing": {
   "serial": 0,
   "page": 0,

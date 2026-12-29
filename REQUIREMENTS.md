@@ -498,7 +498,7 @@ autostart and remove xovi with all that is under it. Notes, settings and what th
 saved stay. Before that, the window shall say that apps and extensions from elsewhere go too.
 Verified by: `internal/application/remove_test.go::TestPuttingTheTabletBack`; by hand on a tablet
 
-**FR-086 A newer InkFoundry.** When the catalogue names a newer InkFoundry, the
+**FR-086 A newer InkFoundry.** When a newer InkFoundry is published (FR-139), the
 window shall name both versions and offer the update once a visit. It shall do so
 before a tablet is connected too. One that a check finds is named in the header (FR-116).
 Verified by: `internal/domain/catalogue_test.go::TestANewerInkFoundry`,
@@ -677,6 +677,15 @@ Verified by: `internal/window/update_test.go::TestCheckingForUpdates`,
 `internal/window/update_test.go::TestUpdatingFromAnyScreen`,
 `internal/window/refresh_test.go::TestACheckElsewhere`
 
+**FR-139 Its own newest version.** Whenever the window fetches the catalogue, it shall also ask
+GitHub for InkFoundry's own latest release and offer whichever of the two is newer. A release that
+lacks its setup program shall be passed over. If GitHub does not answer within 3 seconds, then the
+window shall say that it could not check for a newer version, never that this one is the latest;
+the apps shall be compared as before.
+Verified by: `internal/application/newest_test.go::TestTheNewestInkFoundry`,
+`internal/infrastructure/web/releases_test.go::TestTheNewestRelease`,
+`internal/window/update_test.go::TestANewestReleaseNobodyCouldName`
+
 **FR-120 A check with no tablet.** If a check is asked for before the apps on the tablet
 are known, then the window shall say that the apps are checked once it is connected.
 Verified by: `internal/window/refresh_test.go::TestACheckWithNoTablet`
@@ -754,7 +763,7 @@ with `netstat` during an install.
 1 MiB; a package shall be refused above the size the catalogue states.
 
 **NFR-PRIV-001 Who is told what.** InkFoundry shall contact only the catalogue's
-host, the hosts of the packages and preparation files, the place services when
+host, GitHub for its own latest release, the hosts of the packages and preparation files, the place services when
 a place is asked for and the tablet. While it looks for a tablet (FR-034) it also asks the
 addresses of the computer's own networks. It sends no account, name or usage figure.
 

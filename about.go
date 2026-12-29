@@ -5,6 +5,9 @@ import "inkfoundry/internal/infrastructure/home"
 // donateAddress is the donation page all the PaperDev apps share.
 const donateAddress = "https://www.paypal.com/ncp/payment/M7XJUDDW6MMA8"
 
+// repository is where InkFoundry's own releases are published.
+const repository = "oernster/InkFoundry"
+
 // About is what the About screen says (FR-114).
 type About struct {
 	Name    string `json:"name"`

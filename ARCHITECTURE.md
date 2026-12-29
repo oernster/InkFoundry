@@ -40,7 +40,7 @@ internal/application one service for each part of a visit, plus the interfaces t
 internal/domain      rules: the route, versions, the selection, the list of apps
 internal/infrastructure/
     tablet           the tablet over SSH, with its own shell
-    web              downloads over HTTPS
+    web              downloads over HTTPS, InkFoundry's own newest release
     machine          the clock and the local networks
     program          InkFoundry's own file, replaced by a newer one on Windows
     setup            the program folder, the shortcuts and the entry in Windows; nothing elsewhere

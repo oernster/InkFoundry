@@ -73,7 +73,7 @@ Site: [ernster.dev/InkFoundry](https://ernster.dev/InkFoundry/)
 - It cannot put back everything: developer mode stays on. Put back removes xovi's whole folder, with
   anything you put there yourself.
 - It sends no name, no account and no usage figures. GitHub, where the files are, counts how often each is
-  downloaded. It contacts the list of apps,
+  downloaded. It contacts the list of apps, GitHub to ask for its own newest version,
   the places the files are published and your tablet. When the tablet's address has
   changed, it asks the addresses of your own network which of them is the tablet. For
   InkBoard it also sends the place you type to a lookup.

@@ -39,6 +39,8 @@ const (
 	updateLatest   = "latest"
 	updateNewer    = "newer"
 	updateUnknown  = "unknown"
+	// updateUnasked is a list that arrived while InkFoundry's own newest release could not be asked for.
+	updateUnasked  = "unasked"
 	updateUnderWay = "underway"
 )
 
@@ -169,6 +171,8 @@ func (s *Session) learn(seen glanced) {
 	case newer:
 		s.found = &release
 		s.mark(updateNewer)
+	case seen.list.Unasked:
+		s.mark(updateUnasked)
 	default:
 		s.mark(updateLatest)
 	}
@@ -193,6 +197,8 @@ func (s *Session) mark(state string) {
 		s.update.Words, s.update.Renew = s.found.Version+" is available", "Update to "+s.found.Version
 	case updateUnknown:
 		s.update.Words = "could not check for updates"
+	case updateUnasked:
+		s.update.Words = "could not check for a newer version"
 	case updateUnderWay:
 		s.update.Words, s.update.Check = "updating", ""
 	}
@@ -206,7 +212,7 @@ func (s *Session) heading() Update {
 		// Nothing newer than the last look is known, so nothing is claimed of the apps.
 	case s.known != nil:
 		now.Apps = appsWords(*s.known)
-	case s.checked && (now.State == updateLatest || now.State == updateNewer):
+	case s.checked && (now.State == updateLatest || now.State == updateNewer || now.State == updateUnasked):
 		now.Apps = appsUnknown
 	}
 	return now

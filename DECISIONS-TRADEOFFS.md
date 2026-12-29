@@ -86,6 +86,10 @@ the internet nothing can be installed; removing and starting AppLoad still work.
 **The list writes itself from the releases.** A job looks twice an hour, so nobody has to remember it. A release is
 offered a little after it is made.
 
+**InkFoundry asks GitHub for its own newest version.** The list alone would call an older InkFoundry the latest until
+the next look. That is one more question at each start and check, which GitHub may refuse when many come from one
+address; the window then says that it could not check. The apps still wait for the list, whose job checks each package.
+
 **An unfinished release holds up nothing.** An app whose release lacks its package keeps its earlier version. The
 job then fails on purpose, so that the publisher hears of it.
 

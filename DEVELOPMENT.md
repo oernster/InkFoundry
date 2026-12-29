@@ -188,8 +188,9 @@ properties. The site names versions only in its release history.
    `InkFoundry.dmg` and `InkFoundry.flatpak`. Keep it a draft until all
    three are there: the buttons of `docs/download.html` fetch the setup program, the disk image and
    the Flatpak by those names from the newest release.
-6. The list of apps follows by itself. It is how running copies hear of the new version and
-   where they fetch it from, so the setup program must keep the name `InkFoundrySetup.exe`.
+6. Running copies ask GitHub for the newest release, so they hear of it once the draft is published. Those from
+   before 1.14.0 hear of it from the list of apps, which follows by itself. Both fetch the setup program from
+   the release, so it must keep the name `InkFoundrySetup.exe`.
 
 ## The site
 
