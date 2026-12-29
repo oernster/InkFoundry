@@ -40,6 +40,7 @@ internal/infrastructure/
     tablet           the tablet over SSH, with its own shell
     web              downloads over HTTPS
     machine          the clock and the local networks
+    program          InkFoundry's own file, replaced by a newer one
     keystore         this computer's key, sealed for the Windows account
     tablets          the tablets this computer has met
     pack             making and opening an app's package
@@ -80,6 +81,8 @@ Dependencies point inwards. Only `main.go` joins the window to the infrastructur
 | After 5 seconds without an answer the window says it waits | The tablet sleeps within seconds of the last touch and answers nothing then. The user can wake it or give up the question. |
 | The list of apps is one published file | A new app needs no new InkFoundry. |
 | A job on GitHub writes that file twice an hour | Nobody has to remember it after a release. It runs InkFoundry's own command, so the checks are the same. |
+| InkFoundry learns of its own updates from that same file | One place is asked. It states the new program's checksum, so a wrong download is refused. |
+| The running program steps aside under another name | Windows lets nobody write to a program that runs, though it may be renamed. The new one waits for the old one to end, then deletes it. |
 | xovi and AppLoad are pinned by checksum to a software version | They are replaced only after a trial, never because something newer exists. |
 | The lists' maker is InkFoundry's own code | The program that reads a package or a list also writes it, so the two cannot disagree. |
 

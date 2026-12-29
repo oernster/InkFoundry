@@ -37,6 +37,8 @@ const (
 	releases  = "https://" + server + "/repos/%s/releases/latest"
 	tokenName = "GITHUB_TOKEN"
 	sumPrefix = "sha256:"
+	// programName is the file of InkFoundry's own releases.
+	programName = "InkFoundry.exe"
 )
 
 // sources is what the publisher writes by hand.
@@ -128,11 +130,11 @@ func (p publisher) publish(ctx context.Context, text []byte) ([]byte, error) {
 	if err := strict.Decode(&s); err != nil {
 		return nil, fmt.Errorf("read the sources: %w", err)
 	}
-	own, err := p.latest(ctx, s.InkFoundry)
+	own, err := p.own(ctx, s.InkFoundry)
 	if err != nil {
 		return nil, err
 	}
-	c := domain.Catalogue{Format: domain.CatalogueFormat, InkFoundry: domain.Release{Version: own.version(), Page: own.Page}}
+	c := domain.Catalogue{Format: domain.CatalogueFormat, InkFoundry: own}
 	for _, one := range s.Preparation {
 		set := domain.PrepSet{Software: one.Software, Xovi: domain.File(one.Xovi), AppLoad: domain.File(one.AppLoad)}
 		files := []domain.File{set.Xovi, set.AppLoad}
@@ -184,6 +186,31 @@ func (p publisher) latest(ctx context.Context, repository string) (release, erro
 		return release{}, fmt.Errorf("read the latest release of %s: %w", repository, err)
 	}
 	return r, nil
+}
+
+// own is InkFoundry's latest release with the file it updates itself with (FR-089). A release that
+// does not hold it yet leaves the one already listed (FR-108).
+func (p publisher) own(ctx context.Context, repository string) (domain.Release, error) {
+	r, err := p.latest(ctx, repository)
+	if err != nil {
+		return domain.Release{}, err
+	}
+	own := domain.Release{Version: r.version(), Page: r.Page}
+	for _, a := range r.Assets {
+		if a.Name != programName {
+			continue
+		}
+		own.Program = domain.File{URL: a.URL, SHA256: strings.TrimPrefix(a.Digest, sumPrefix), Size: a.Size}
+		if own.Program != p.before.InkFoundry.Program {
+			_, err = p.fetch(ctx, own.Program)
+		}
+		return own, err
+	}
+	p.say(fmt.Sprintf("the release %s carries no %s", r.Tag, programName))
+	if p.before.InkFoundry.ReplacesItself() {
+		return p.before.InkFoundry, nil
+	}
+	return own, nil
 }
 
 // app reads an app from the package its latest release carries.

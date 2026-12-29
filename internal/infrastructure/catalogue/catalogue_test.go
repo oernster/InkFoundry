@@ -14,7 +14,7 @@ func sample() domain.Catalogue {
 	}
 	return domain.Catalogue{
 		Format:     domain.CatalogueFormat,
-		InkFoundry: domain.Release{Version: "1.0.0", Page: "https://example.com/inkfoundry"},
+		InkFoundry: domain.Release{Version: "1.0.0", Page: "https://example.com/inkfoundry", Program: file("InkFoundry.exe")},
 		Sets:       []domain.PrepSet{{Software: []string{"3.29"}, Xovi: file("xovi"), AppLoad: file("appload")}},
 		Apps: []domain.App{{ID: "sample", Name: "Sample", Line: "A sample.", Version: "1.2.3", Icon: "data:image/png;base64,iVBORw0=",
 			Package: file("sample"), Room: 12, NeedsPlace: true}},
@@ -29,6 +29,20 @@ func TestWhatIsWrittenIsRead(t *testing.T) {
 	}
 	if got, err := Read(text); err != nil || !reflect.DeepEqual(got, sample()) {
 		t.Errorf("got %+v, %v", got, err)
+	}
+}
+
+// TestAListWithoutTheProgram is one written before InkFoundry could update itself.
+func TestAListWithoutTheProgram(t *testing.T) {
+	t.Parallel()
+	c := sample()
+	c.InkFoundry.Program = domain.File{}
+	text, err := Write(c)
+	if err != nil || strings.Contains(string(text), `"program"`) {
+		t.Fatalf("got %v and %s", err, text)
+	}
+	if got, err := Read(text); err != nil || got.InkFoundry.ReplacesItself() {
+		t.Errorf("got %+v, %v", got.InkFoundry, err)
 	}
 }
 

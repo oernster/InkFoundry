@@ -15,6 +15,8 @@ import (
 // already there stays in use.
 func (s *Session) refresh(ctx context.Context) screen {
 	before := s.catalogue
+	// Whoever asks what is new is told of a newer InkFoundry again.
+	s.toldNewer = false
 	if err := s.fetch(ctx); err != nil {
 		return s.list("The list could not be fetched just now, so this is the one from before. Press Refresh to try again.")
 	}

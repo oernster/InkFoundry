@@ -210,6 +210,8 @@ func (d *Downloads) Fetch(ctx context.Context, f domain.File, progress func(int6
 	if err := d.Fail[f.URL]; err != nil {
 		return "", "", err
 	}
+	// Twice, as when the last bytes come alone.
+	progress(f.Size)
 	progress(f.Size)
 	d.Fetched, d.Folder = append(d.Fetched, f.URL), append(d.Folder, f.URL)
 	if d.Altered[f.URL] {
@@ -263,4 +265,25 @@ func (p Places) Find(_ context.Context, typed string) ([]application.Place, erro
 // Place is one that is found, with its settings or the reason there are none.
 func Place(label, settings string, err error) application.Place {
 	return application.Place{Label: label, Settings: func(context.Context) ([]byte, error) { return []byte(settings), err }}
+}
+
+// Program is InkFoundry's own file.
+type Program struct {
+	Fail map[string]error
+	// Done is what was done to it, in order.
+	Done []string
+}
+
+// Replace notes what took its place.
+func (p *Program) Replace(path string) error { return p.do("Replace", "replaced by "+path) }
+
+// Reopen notes that it was started.
+func (p *Program) Reopen() error { return p.do("Reopen", "reopened") }
+
+func (p *Program) do(what, done string) error {
+	if err := p.Fail[what]; err != nil {
+		return err
+	}
+	p.Done = append(p.Done, done)
+	return nil
 }

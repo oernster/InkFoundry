@@ -105,7 +105,8 @@ properties. The site names versions only in its release history.
 2. Run `./build.ps1`.
 3. Commit, tag `v<version>` and push.
 4. Create a GitHub release for the tag and attach `build/bin/InkFoundry.exe`.
-5. The list of apps follows by itself: it is how running copies hear of the new version.
+5. The list of apps follows by itself. It is how running copies hear of the new version and
+   where they fetch it from, so the attached file must keep the name `InkFoundry.exe`.
 
 ## The site
 

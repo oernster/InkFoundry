@@ -27,12 +27,12 @@ func TestALaterVisit(t *testing.T) {
 	}
 	same(t, "an app with an update is ticked", v.row("inkgem").On, true)
 	same(t, "any other is clear", v.row("inkboard").On || v.row("inkquirer").On || v.row("wildfolio").On, false)
-	v.offers("Tablet", "Refresh", "Remove 2 apps", "Install").tick(EveryApp, false).says("Tick an app to install or remove it").offers("Tablet", "Refresh")
+	v.offers("Tablet", "Refresh", "Remove 2 apps", "Update 2 apps").tick("inkboard", true).offers("Tablet", "Refresh", "Remove 2 apps", "Install").tick(EveryApp, false).says("Tick an app to install or remove it").offers("Tablet", "Refresh")
 	v.tick("wildfolio", true).says("1 app ticked").offers("Tablet", "Refresh", "Remove WildFolio")
 	v.tick(EveryApp, false).tick("curiovault", true).more("inkgem").see("InkGem 1.3.0").keep("oneapp").offers("Back", "Remove", "Repair").press("Back")
 	v.see("2 updates are ready")
 	same(t, "the boxes are as they were left", v.row("curiovault").On && !v.row("inkgem").On, true)
-	v.press("Install").see("Your apps are on the tablet")
+	v.press("Update CurioVault").see("Your apps are on the tablet")
 	same(t, "the app updated", v.tablet.Version("curiovault"), "1.1.1")
 	same(t, "the app left out", v.tablet.Version("inkgem"), "1.3.0")
 	v.press("Back to the apps").see("1 update is ready").more("wildfolio").see("WildFolio 9.0.0").offers("Back", "Remove")
@@ -64,7 +64,7 @@ func TestAnAppThatIsOpen(t *testing.T) {
 	v.tablet.Give("inkgem", "1.3.0")
 	v.tablet.Give("curiovault", "1.1.0")
 	v.tablet.OpenApps["inkgem"] = true
-	v.begin().see("2 updates are ready").press("Install").see("InkGem is open on the tablet").keep("openapp").offers("Stop", "Skip InkGem", "I have closed it")
+	v.begin().see("2 updates are ready").press("Update 2 apps").see("InkGem is open on the tablet").keep("openapp").offers("Stop", "Skip InkGem", "I have closed it")
 	v.press("I have closed it").see("InkGem is open on the tablet").press("Skip InkGem")
 	v.see("1 of 2 apps was not installed").keep("verdictpart").offers("Close", "Back to the apps", "Try the rest again").press("Try the rest again")
 	v.see("InkGem is open on the tablet").offers("Stop", "I have closed it").press("Stop").see("Nothing was installed").press("Back to the apps")
@@ -221,20 +221,6 @@ func TestWithoutTheInternet(t *testing.T) {
 	v.press("Back").see("The list of apps could not be fetched").more("inkgem").see("inkgem 1.3.1").press("Remove").see("Remove inkgem?").press("Remove inkgem").see("inkgem was removed")
 	v.press("Back to the apps").see("The list of apps could not be fetched").press("Tablet").see("Your tablet").press("Back to the apps").see("The list of apps could not be fetched")
 	same(t, "what is left", len(installed(v)), 0)
-}
-
-func TestANewerInkFoundry(t *testing.T) {
-	t.Parallel()
-	v := returning(t)
-	newer := published()
-	newer.InkFoundry.Version = "1.1.0"
-	v.session.Catalogue = standin.Catalogue{Published: newer}
-	v.begin().see("A newer InkFoundry is ready").keep("newer").press("Open the download page").see("Choose your apps").press("Tablet").see("Your tablet").press("Back to the apps").see("Choose your apps")
-	same(t, "what was opened", strings.Join(v.opened, " "), newer.InkFoundry.Page)
-
-	v = returning(t)
-	v.session.Catalogue, v.openErr = standin.Catalogue{Published: newer}, errBroken
-	v.begin().see("A newer InkFoundry is ready").press("Open the download page").see("That did not work").says("could not be opened").press("Try again").see("Choose your apps")
 }
 
 // TestALinkThatIsLost ends every page that reads the tablet in words, with a way on.

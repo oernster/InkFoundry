@@ -55,6 +55,8 @@ The gate counts the unrun statements rather than reading the total, which rounds
   this computer, with a made-up tablet in a temporary folder.
 - **Downloads and packages.** Checksums, sizes, archives that climb out of their folder
   and lists that are too long.
+- **InkFoundry's own update.** A real program replaces its own file while it runs, opens
+  the new one and ends; the new one waits for that, then deletes the old one.
 - **The key and the log.** The key is sealed and read back through Windows; no password
   reaches a file or the log.
 - **The commands.** `cmd/package` and `cmd/catalogue` against made-up repositories and

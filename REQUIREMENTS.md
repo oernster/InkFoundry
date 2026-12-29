@@ -69,7 +69,7 @@ Won't this time:
 | xovi and AppLoad | InkFoundry installs them itself |
 | Choosing apps | a check box for each app |
 | Where apps come from | a small program that downloads the chosen apps only |
-| Delivery | one file, run again for updates; nothing to install |
+| Delivery | one file, which updates itself when asked; nothing to install |
 | Technology | Go and Wails v2, in the house setup style |
 
 ### 1.6 Proposed with the draft and approved with it
@@ -425,8 +425,10 @@ Verified by: `internal/application/install_test.go::TestStopping`
 ### 3.7 Updates, repair and removal
 
 **FR-080 Updates.** When a known tablet is connected, the install service shall
-compare each installed version with the catalogue and mark those that are older.
-Verified by: `internal/domain/versions_test.go::TestWhatIsOlder`
+compare each installed version with the catalogue, mark those that are older and
+offer to update them all with one button that says so.
+Verified by: `internal/domain/versions_test.go::TestWhatIsOlder`,
+`internal/window/later_test.go::TestALaterVisit`
 
 **FR-081 A newer app on the tablet.** If an installed app is newer than the
 catalogue's, then the Apps screen shall say so and the install service shall not
@@ -453,8 +455,23 @@ stay.
 Verified by: `internal/application/remove_test.go::TestPuttingTheTabletBack`; by hand on a tablet
 
 **FR-086 A newer InkFoundry.** When the catalogue names a newer InkFoundry, the
-window shall say so and offer its download page.
-Verified by: `internal/domain/catalogue_test.go::TestANewerInkFoundry`
+window shall name both versions and offer the update once a visit, then again after
+each Refresh. It shall do so before a tablet is connected too.
+Verified by: `internal/domain/catalogue_test.go::TestANewerInkFoundry`,
+`internal/window/renew_test.go::TestSomebodyWithoutATabletIsTold`
+
+**FR-089 InkFoundry updates itself.** When the user presses "Update now", InkFoundry
+shall download the new program, check it against its published SHA-256, put it in
+place of its own file and open it, then end.
+Verified by: `internal/application/renew_test.go::TestInkFoundryReplacesItself`,
+`internal/window/renew_test.go::TestInkFoundryUpdatesItself`,
+`internal/infrastructure/program/program_test.go::TestAProgramReplacesItselfWhileItRuns`
+
+**FR-109 An update of InkFoundry that fails.** If the new program cannot be fetched,
+checked or put in place, then InkFoundry shall leave its own file as it was, say why
+and offer the download page.
+Verified by: `internal/application/renew_test.go::TestARenewalThatFails`,
+`internal/infrastructure/program/program_test.go::TestAReplacementThatFails`
 
 **FR-087 Remove what is ticked.** While an app that is on the tablet is ticked, the
 Apps screen shall offer to remove the ticked apps the tablet holds. It shall remove
@@ -581,7 +598,8 @@ a place is asked for and the tablet. It sends no account, name or usage figure.
 place.
 
 **NFR-USER-001 Per user.** InkFoundry shall write only under
-`%LOCALAPPDATA%\InkFoundry` and never ask for administrator rights.
+`%LOCALAPPDATA%\InkFoundry` and never ask for administrator rights. An update the
+user asked for (FR-089) also replaces the program's own file.
 
 **NFR-SPEED-001 The window.** The window shall show its first screen within
 2 seconds of starting at the 95th percentile over 20 starts, whether or not a

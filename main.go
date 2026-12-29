@@ -8,6 +8,7 @@ import (
 	"context"
 	"crypto/rand"
 	"embed"
+	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -21,6 +22,7 @@ import (
 	"inkfoundry/internal/application"
 	"inkfoundry/internal/infrastructure/keystore"
 	"inkfoundry/internal/infrastructure/machine"
+	"inkfoundry/internal/infrastructure/program"
 	"inkfoundry/internal/infrastructure/steplog"
 	"inkfoundry/internal/infrastructure/tablet"
 	"inkfoundry/internal/infrastructure/tablets"
@@ -48,9 +50,13 @@ const (
 	idleTime = 10 * time.Minute
 	// slowTime is how long the tablet may take to answer before the window says that it waits.
 	slowTime = 5 * time.Second
+	// handover is how long an InkFoundry that was just updated waits for the one before it to end.
+	handover = 30 * time.Second
 )
 
 func main() {
+	// First of all: the one before still has the log and the window's folder open.
+	waited := program.Await(os.Args[1:], handover)
 	home, fault := homeFolder()
 	logFile := filepath.Join(home, product+".log")
 	log, err := steplog.Open(logFile, machine.Clock{}.Now)
@@ -62,7 +68,14 @@ func main() {
 		logFile = ""
 	}
 	log.Line(product + " " + version + " started")
-	app := newApp(home, logFile, fault, log)
+	own, err := program.Running()
+	if err == nil {
+		err = own.Tidy()
+	}
+	if err = errors.Join(waited, err); err != nil {
+		log.Line("after an update: " + err.Error())
+	}
+	app := newApp(home, logFile, fault, log, own)
 	if err := open(app, home); err != nil {
 		log.Line("the window ended badly: " + err.Error())
 	}
@@ -82,7 +95,7 @@ func homeFolder() (string, error) {
 }
 
 // newApp makes every part and joins them.
-func newApp(home, logFile string, fault error, log application.Log) *App {
+func newApp(home, logFile string, fault error, log application.Log, own program.File) *App {
 	client := web.NewClient(nil)
 	downloads := web.Downloads{Client: client, Folder: filepath.Join(home, "downloads")}
 	connector := application.Connector{
@@ -94,6 +107,7 @@ func newApp(home, logFile string, fault error, log application.Log) *App {
 		Finder:    application.Finder{Connector: connector, Networks: machine.Networks{}},
 		Preparer:  application.Preparer{Connector: connector, Downloads: downloads, Work: &application.Work{}, Run: rand.Text},
 		Installer: application.Installer{Downloads: downloads, Log: log},
+		Renewer:   application.Renewer{Downloads: downloads, Program: own, Log: log},
 		Catalogue: web.Catalogue{Client: client, Address: catalogueAddress},
 		Places:    web.NewPlaces(client), Log: log, LogFile: logFile, Version: version, Fault: fault,
 		Idle: func(ctx context.Context) error { return machine.Clock{}.Sleep(ctx, idleTime) },

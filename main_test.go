@@ -9,6 +9,8 @@ import (
 	"testing"
 	"time"
 
+	"inkfoundry/internal/infrastructure/program"
+	"inkfoundry/internal/standin"
 	"inkfoundry/internal/window"
 )
 
@@ -24,7 +26,9 @@ func (quiet) Line(string) {}
 func shown(t *testing.T, fault error) (*App, string, <-chan window.Scene) {
 	t.Helper()
 	home := t.TempDir()
-	app := newApp(home, filepath.Join(home, "InkFoundry.log"), fault, quiet{})
+	app := newApp(home, filepath.Join(home, "InkFoundry.log"), fault, quiet{}, program.File{})
+	// No test reaches the internet.
+	app.session.Catalogue = standin.Catalogue{Err: errors.New("there is no internet here")}
 	scenes := make(chan window.Scene, 100)
 	app.session.Show = func(s window.Scene) { scenes <- s }
 	ctx, stop := context.WithCancel(t.Context())

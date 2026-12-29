@@ -45,7 +45,10 @@ Site: [ernster.dev/InkFoundry](https://ernster.dev/InkFoundry/)
   in, after saying what will change.
 - **Installs.** Every file is checked against its published SHA-256. An app is
   swapped into place whole or not at all.
-- **Updates and repairs** each app.
+- **Updates and repairs** each app. Those with a newer version are ticked already, so
+  one press updates them all.
+- **Updates itself.** When a newer InkFoundry is out it says so on opening. Press Update
+  now: it downloads the new one, checks it, takes its place and opens again.
 - **Removes** one app or several at once. Notes are kept unless you ask twice.
 - **Asks where InkBoard is for**, by town or postcode, then writes its settings.
 - **Finds new apps.** Refresh reads the published list again and names what was added.
@@ -70,7 +73,7 @@ It is the whole program; nothing is installed on the computer. It needs Windows 
 or 11 on x64 with the WebView2 runtime, which Windows 11 includes.
 
 It writes only to `%LOCALAPPDATA%\InkFoundry`: its key, the tablets it knows and
-`InkFoundry.log`. To be rid of it, press Tablet, then Forget, then delete the
+`InkFoundry.log`. An update you ask for also replaces the program itself. To be rid of it, press Tablet, then Forget, then delete the
 program and that folder.
 
 ## Stack

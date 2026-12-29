@@ -99,3 +99,31 @@ func TestAReleaseThatIsNotFinished(t *testing.T) {
 		t.Error("a list was written without InkFoundry's own release")
 	}
 }
+
+// TestTheProgramOfInkFoundry is FR-089 for the list: its file is stated, once it was fetched and checked.
+func TestTheProgramOfInkFoundry(t *testing.T) {
+	t.Parallel()
+	g, sources := published(t)
+	body := []byte("a program")
+	g.release(t, "owner/InkFoundry", "v1.1.0", map[string][]byte{programName: body})
+	before := first(t, g, sources)
+	c, err := catalogue.Read(before)
+	if err != nil || c.InkFoundry.Program.SHA256 != sum(body) || c.InkFoundry.Program.Size != int64(len(body)) {
+		t.Fatalf("got %+v, %v", c.InkFoundry, err)
+	}
+	address := c.InkFoundry.Program.URL
+	delete(g, address)
+	if text, _, err := again(t, g, sources, before); err != nil || !bytes.Equal(text, before) {
+		t.Errorf("the same file was fetched again: %v", err)
+	}
+	g[address] = []byte("another11")
+	if _, err := publish(t, g, sources); err == nil {
+		t.Error("a file that is not the one published was listed")
+	}
+	// A release still being made keeps the one before it.
+	g.release(t, "owner/InkFoundry", "v1.2.0", nil)
+	text, _, err := again(t, g, sources, before)
+	if err != nil || !bytes.Equal(text, before) {
+		t.Errorf("a release without its program was listed: %v", err)
+	}
+}

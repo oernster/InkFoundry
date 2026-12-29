@@ -11,8 +11,23 @@ import (
 
 // This file is the way in: from the start (or a fresh look) to a connected tablet's first screen.
 
-// opening looks for a tablet this computer knows (FR-001).
+// opening looks for a tablet this computer knows, with a look at the published list meanwhile: a
+// newer InkFoundry is offered before anything else, even to somebody without a tablet (FR-086).
 func (s *Session) opening(ctx context.Context) screen {
+	list := s.glance(ctx)
+	next := s.finding(ctx)
+	s.heed(<-list)
+	if next == nil {
+		return nil
+	}
+	if offer := s.renewal(next); offer != nil {
+		return offer
+	}
+	return next
+}
+
+// finding is the search for the tablet (FR-001).
+func (s *Session) finding(ctx context.Context) screen {
 	s.drop()
 	looking, stop := context.WithCancel(ctx)
 	defer stop()
@@ -123,26 +138,8 @@ func (s *Session) published(ctx context.Context, again screen) (domain.Catalogue
 			return domain.Catalogue{}, s.offline(again)
 		}
 	}
-	if release, newer := s.catalogue.NewerThan(s.Version); newer && !s.toldNewer {
-		s.toldNewer = true
-		return domain.Catalogue{}, s.newer(release, again)
+	if offer := s.renewal(again); offer != nil {
+		return domain.Catalogue{}, offer
 	}
 	return *s.catalogue, nil
-}
-
-// newer offers a newer InkFoundry (FR-086).
-func (s *Session) newer(release domain.Release, then screen) screen {
-	download := func(ctx context.Context) screen {
-		if err := s.Open(release.Page); err != nil {
-			return s.trouble(fmt.Errorf("the page %s could not be opened: %w", release.Page, err), then)
-		}
-		return then
-	}
-	return func(ctx context.Context) screen {
-		return s.offer(ctx, Scene{
-			Screen: screenPlain, Title: "A newer InkFoundry is ready",
-			Lead:   "Download it and run it in place of this one. It keeps your tablet and its key.",
-			Change: &Change{From: s.Version, To: release.Version},
-		}, way{action("later", "Not now"), then}, way{goAhead("download", "Open the download page"), download})
-	}
 }

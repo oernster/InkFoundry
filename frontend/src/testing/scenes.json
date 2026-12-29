@@ -227,7 +227,7 @@
    },
    {
     "key": "install",
-    "label": "Install",
+    "label": "Update 2 apps",
     "kind": "primary"
    }
   ],
@@ -856,7 +856,7 @@
   "page": 0,
   "screen": "plain",
   "title": "A newer InkFoundry is ready",
-  "lead": "Download it and run it in place of this one. It keeps your tablet and its key.",
+  "lead": "InkFoundry downloads it (1 MB), puts it in place of this one and opens again. It keeps your tablet and its key.",
   "note": "",
   "actions": [
    {
@@ -865,8 +865,8 @@
     "kind": ""
    },
    {
-    "key": "download",
-    "label": "Open the download page",
+    "key": "renew",
+    "label": "Update now",
     "kind": "primary"
    }
   ],
@@ -956,6 +956,31 @@
    }
   ],
   "wait": false
+ },
+ "notrenewed": {
+  "serial": 0,
+  "page": 0,
+  "screen": "verdict",
+  "title": "InkFoundry was not updated",
+  "lead": "The file that arrived is not the one published. Nothing was changed: this InkFoundry works as before.",
+  "note": "",
+  "actions": [
+   {
+    "key": "on",
+    "label": "Go on without it",
+    "kind": ""
+   },
+   {
+    "key": "download",
+    "label": "Open the download page",
+    "kind": "primary"
+   }
+  ],
+  "wait": false,
+  "verdict": {
+   "good": false,
+   "log": "C:\\Logs\\InkFoundry.log"
+  }
  },
  "nowifi": {
   "serial": 0,
@@ -1869,6 +1894,26 @@
    "label": "Delete my notes and settings for 2 apps as well",
    "on": false,
    "warning": ""
+  }
+ },
+ "renewing": {
+  "serial": 0,
+  "page": 0,
+  "screen": "progress",
+  "title": "Updating InkFoundry",
+  "lead": "",
+  "note": "",
+  "actions": [
+   {
+    "key": "stop",
+    "label": "Stop",
+    "kind": ""
+   }
+  ],
+  "wait": false,
+  "progress": {
+   "percent": 100,
+   "status": "Downloading, 1 MB of 1 MB"
   }
  },
  "repair": {

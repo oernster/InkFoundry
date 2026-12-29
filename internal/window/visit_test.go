@@ -80,6 +80,7 @@ type visit struct {
 	known     *standin.Known
 	keys      *standin.Keys
 	downloads *standin.Downloads
+	program   *standin.Program
 	log       *standin.Log
 	places    standin.Places
 	shown     chan Scene
@@ -101,6 +102,7 @@ func newVisit(t *testing.T) *visit {
 		keys:      &standin.Keys{Fail: map[string]error{}},
 		known:     &standin.Known{Fail: map[string]error{}},
 		downloads: &standin.Downloads{Altered: map[string]bool{}, Fail: map[string]error{}},
+		program:   &standin.Program{Fail: map[string]error{}},
 		log:       &standin.Log{}, places: standin.Places{},
 		shown: make(chan Scene, 100_000), idle: make(chan struct{}), quit: make(chan struct{}), ended: make(chan struct{}),
 	}
@@ -111,6 +113,7 @@ func newVisit(t *testing.T) *visit {
 		Preparer: application.Preparer{Connector: connector, Downloads: v.downloads, Work: &application.Work{},
 			Run: func() string { runs++; return fmt.Sprint("run", runs) }},
 		Installer: application.Installer{Downloads: v.downloads, Log: v.log},
+		Renewer:   application.Renewer{Downloads: v.downloads, Program: v.program, Log: v.log},
 		Catalogue: standin.Catalogue{Published: published()},
 		Places:    v.places, Log: v.log, LogFile: `C:\Logs\InkFoundry.log`, Version: "1.0.0",
 		Idle: func(ctx context.Context) error {

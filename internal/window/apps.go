@@ -50,7 +50,7 @@ func (s *Session) choose(selection domain.Selection, facts application.Facts, ne
 			}
 			shown.Actions = append(shown.Actions, removeTicked(selection)...)
 			if len(selection.ToInstall()) > 0 {
-				shown.Actions = append(shown.Actions, goAhead("install", "Install"))
+				shown.Actions = append(shown.Actions, goAhead("install", installWords(selection)))
 			}
 			shown.List = &List{News: news}
 			for _, r := range selection.Rows() {
@@ -73,6 +73,16 @@ func (s *Session) choose(selection domain.Selection, facts application.Facts, ne
 			return scene()
 		}, ways...)
 	}
+}
+
+// installWords names what the button does: Update, with what, when nothing else is ticked (FR-080).
+func installWords(selection domain.Selection) string {
+	for _, r := range selection.Rows() {
+		if r.Ticked && r.State == domain.NotInstalled {
+			return "Install"
+		}
+	}
+	return "Update " + named(selection.ToInstall())
 }
 
 // removeTicked is the button that removes the ticked apps the tablet holds, if there are any

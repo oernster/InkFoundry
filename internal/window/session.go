@@ -15,6 +15,7 @@ type Parts struct {
 	Finder    application.Finder
 	Preparer  application.Preparer
 	Installer application.Installer
+	Renewer   application.Renewer
 	Catalogue application.CatalogueSource
 	Places    application.Places
 	Log       application.Log
@@ -45,7 +46,8 @@ type Session struct {
 	link *application.Link
 	// catalogue is the published one, once it has been fetched.
 	catalogue *domain.Catalogue
-	// toldNewer is true once a newer InkFoundry was offered; once a visit is enough.
+	// toldNewer is true once a newer InkFoundry was offered. It is offered again only after a
+	// Refresh.
 	toldNewer bool
 
 	choices chan choice
