@@ -49,7 +49,7 @@ func (s *Session) removeNotes(apps []domain.App, back screen) screen {
 		return s.offer(ctx, Scene{
 			Screen: screenPlain, Title: title,
 			Boxes: []Box{{Warn: true, Words: "This deletes your handwritten notes, your bookmarks, your settings and " +
-				"everything else you have kept in " + names(apps) + ". *It cannot be undone.*"}},
+				"everything else kept in " + names(apps) + ". *It cannot be undone.* Copies you had an app save elsewhere on the tablet stay."}},
 		}, way{action("cancel", "Cancel"), back},
 			way{risky("delete", "Delete them"), s.removing(apps, application.Removal{Notes: true, NotesAgain: true})},
 			way{goAhead("keep", "Keep my notes"), s.removing(apps, application.Removal{})})

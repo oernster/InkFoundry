@@ -484,6 +484,14 @@ and settings", the install service shall ask once more, name what is lost, then
 delete the app's notes and cache.
 Verified by: `internal/application/remove_test.go::TestNotesNeedASecondYes`
 
+**FR-138 Clear what an app has saved.** Where an app on the tablet has saved 1 MB or more of what it
+fetched, More shall offer to clear that. When the user confirms, the install service shall delete it
+and keep the app, its notes and its settings. The question shall say how much is freed, what stays and
+that the app needs Wi-Fi to fetch things again. If the app is open, then it shall be closed first (FR-071).
+Verified by: `internal/application/clear_test.go::TestClearingWhatAnAppSaved`,
+`internal/infrastructure/tablet/apps_test.go::TestRemovingKeepsTheNotes`,
+`internal/window/clear_test.go::TestClearingWhatAnAppSaved`
+
 **FR-085 Put the tablet back (Should).** When the user confirms "Remove
 everything", the preparation service shall restore the stock interface, remove the
 autostart and remove xovi with all that is under it. Notes, settings and what the apps

@@ -112,6 +112,19 @@ func (c *conn) RemoveNotes(ctx context.Context, id string) error {
 	})
 }
 
+func (c *conn) RemoveSaved(ctx context.Context, id string) error {
+	return c.do(ctx, "RemoveSaved", func(d *Tablet) error {
+		if d.OpenApps[id] {
+			return ErrOrder
+		}
+		left := d.takes(id)
+		left.Saved = 0
+		d.Takes[id] = left
+		d.note("saved removed", id)
+		return nil
+	})
+}
+
 func (c *conn) WriteSettings(ctx context.Context, id string, settings []byte) error {
 	return c.do(ctx, "WriteSettings", func(d *Tablet) error {
 		d.Settings[id] = string(settings)

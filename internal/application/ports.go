@@ -161,6 +161,8 @@ type Apps interface {
 	RemoveApp(ctx context.Context, id string) error
 	// RemoveNotes deletes the app's notes, settings and cache.
 	RemoveNotes(ctx context.Context, id string) error
+	// RemoveSaved deletes what the app has fetched and saved, never its notes or settings.
+	RemoveSaved(ctx context.Context, id string) error
 	HasSettings(ctx context.Context, id string) (bool, error)
 	WriteSettings(ctx context.Context, id string, settings []byte) error
 }

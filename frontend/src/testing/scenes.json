@@ -456,6 +456,83 @@
    "renew": ""
   }
  },
+ "clear": {
+  "serial": 0,
+  "page": 0,
+  "screen": "plain",
+  "title": "Clear what CurioVault has saved?",
+  "lead": "This frees 161 MB on the tablet.",
+  "note": "",
+  "actions": [
+   {
+    "key": "cancel",
+    "label": "Cancel",
+    "kind": ""
+   },
+   {
+    "key": "clear",
+    "label": "Clear it",
+    "kind": "danger"
+   }
+  ],
+  "wait": "",
+  "setup": false,
+  "boxes": [
+   {
+    "title": "",
+    "words": "",
+    "lines": [
+     "*Goes:* what it has fetched to show you, such as articles and pictures, with its log.",
+     "*Stays:* the app, your handwritten notes, your bookmarks and your settings.",
+     "*Afterwards:* it needs Wi-Fi to show those things again. It fetches them as they are then, which may differ from what you read before."
+    ],
+    "big": false,
+    "warn": false
+   }
+  ],
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "apps": "Apps: all up to date",
+   "check": "Check for updates",
+   "renew": ""
+  }
+ },
+ "cleared": {
+  "serial": 0,
+  "page": 0,
+  "screen": "verdict",
+  "title": "What CurioVault had saved was cleared",
+  "lead": "The app, your notes and your settings are still there. It fetches things again over Wi-Fi as you open them.",
+  "note": "",
+  "actions": [
+   {
+    "key": "close",
+    "label": "Close",
+    "kind": ""
+   },
+   {
+    "key": "apps",
+    "label": "Back to the apps",
+    "kind": "primary"
+   }
+  ],
+  "wait": "",
+  "setup": false,
+  "verdict": {
+   "good": true,
+   "log": ""
+  },
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "apps": "Apps: all up to date",
+   "check": "Check for updates",
+   "renew": ""
+  }
+ },
  "connect": {
   "serial": 0,
   "page": 0,
@@ -1293,7 +1370,7 @@
   "page": 0,
   "screen": "verdict",
   "title": "There is not enough room on the tablet",
-  "lead": "284 MB are needed, besides 100 MB that are kept free for your documents and for what the apps save. 100 MB are free, so 284 MB are missing. Choose fewer apps or make room on the tablet.",
+  "lead": "284 MB are needed, besides 100 MB that are kept free for your documents and for what the apps save. 100 MB are free, so 284 MB are missing. Choose fewer apps or make room on the tablet: More beside an app shows whether what it has saved can be cleared.",
   "note": "",
   "actions": [
    {
@@ -1492,6 +1569,11 @@
     "kind": "danger"
    },
    {
+    "key": "clear",
+    "label": "Clear what it saved",
+    "kind": "danger"
+   },
+   {
     "key": "repair",
     "label": "Repair",
     "kind": "primary"
@@ -1505,7 +1587,8 @@
     "words": "",
     "lines": [
      "*Repair* installs the app again and leaves your notes alone.",
-     "*Remove* takes the app off the tablet. It asks first."
+     "*Remove* takes the app off the tablet. It asks first.",
+     "*Clear what it saved* frees the room of what it has fetched. The app, your notes and your settings stay. It asks first."
     ],
     "big": false,
     "warn": false
@@ -1551,6 +1634,11 @@
     "kind": "danger"
    },
    {
+    "key": "clear",
+    "label": "Clear what it saved",
+    "kind": "danger"
+   },
+   {
     "key": "repair",
     "label": "Repair",
     "kind": "primary"
@@ -1564,7 +1652,8 @@
     "words": "",
     "lines": [
      "*Repair* installs the app again and leaves your notes alone.",
-     "*Remove* takes the app off the tablet. It asks first."
+     "*Remove* takes the app off the tablet. It asks first.",
+     "*Clear what it saved* frees the room of what it has fetched. The app, your notes and your settings stay. It asks first."
     ],
     "big": false,
     "warn": false
@@ -1596,7 +1685,7 @@
   "page": 0,
   "screen": "guide",
   "title": "InkGem is open on the tablet",
-  "lead": "An open app cannot be replaced or removed. Close it on the tablet, so nothing you are writing is lost:",
+  "lead": "An open app cannot be replaced, cleared or removed. Close it on the tablet, so nothing you are writing is lost:",
   "note": "",
   "actions": [
    {
@@ -2579,7 +2668,7 @@
   "boxes": [
    {
     "title": "",
-    "words": "This deletes your handwritten notes, your bookmarks, your settings and everything else you have kept in InkGem. *It cannot be undone.*",
+    "words": "This deletes your handwritten notes, your bookmarks, your settings and everything else kept in InkGem. *It cannot be undone.* Copies you had an app save elsewhere on the tablet stay.",
     "big": false,
     "warn": true
    }

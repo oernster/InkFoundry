@@ -217,7 +217,7 @@ func (w *watcher) AppIsOpen(app domain.App) application.Choice {
 func (s *Session) askToClose(ctx context.Context, app domain.App, several bool) application.Choice {
 	scene := Scene{
 		Screen: screenGuide, Title: app.Name + " is open on the tablet", Drawing: "openapp",
-		Lead:    "An open app cannot be replaced or removed. Close it on the tablet, so nothing you are writing is lost:",
+		Lead:    "An open app cannot be replaced, cleared or removed. Close it on the tablet, so nothing you are writing is lost:",
 		Steps:   []string{"Tap the three bars at the bottom right.", "Tap *Close " + app.Name + "*."},
 		Actions: []Action{action("stop", "Stop")},
 	}

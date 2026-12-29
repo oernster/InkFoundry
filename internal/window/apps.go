@@ -297,6 +297,10 @@ func (s *Session) oneApp(r domain.Row, back screen) screen {
 		}
 		ways := []way{{action("back", "Back"), back}, {risky("remove", "Remove"), s.remove([]domain.App{r.App}, s.oneApp(r, back), back)}}
 		words := []string{"*Remove* takes the app off the tablet. It asks first."}
+		if application.WorthClearing(r.Takes.Saved) {
+			words = append(words, "*Clear what it saved* frees the room of what it has fetched. The app, your notes and your settings stay. It asks first.")
+			ways = append(ways, way{risky("clear", "Clear what it saved"), s.clear(r.App, r.Takes.Saved, s.oneApp(r, back))})
+		}
 		if r.State != domain.NewerOnTablet {
 			if r.State == domain.UpdateReady {
 				scene.Lead += " Version " + r.App.Version + " is ready."

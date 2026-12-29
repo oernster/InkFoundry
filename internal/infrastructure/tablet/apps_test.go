@@ -122,6 +122,13 @@ func TestRemovingKeepsTheNotes(t *testing.T) {
 	for _, name := range []string{"home/.config/sample/note", "home/.cache/sample/page", "home/.config/other/note", inPlace + "2/" + app} {
 		w.put(name, "kept")
 	}
+	w.put("home/.cache/other/page", "kept")
+	must(t, tablet.RemoveSaved(t.Context(), app))
+	same(t, "what it saved, once cleared", w.has("home/.cache/sample"), false)
+	same(t, "its notes, once that was cleared", w.read("home/.config/sample/note"), "kept")
+	same(t, "the app, once that was cleared", w.has(inPlace), true)
+	same(t, "what another app saved", w.read("home/.cache/other/page"), "kept")
+	w.put("home/.cache/sample/page", "kept")
 	must(t, tablet.RemoveApp(t.Context(), app))
 	same(t, "the app", w.has(inPlace), false)
 	same(t, "its notes", w.read("home/.config/sample/note"), "kept")
@@ -175,7 +182,7 @@ func TestOnlyAnID(t *testing.T) {
 		_, held := tablet.Held(ctx, id)
 		_, has := tablet.HasSettings(ctx, id)
 		for n, err := range []error{open, held, has, tablet.Hold(ctx, id, piece(t, "x", "x"), func(int64) {}), tablet.Swap(ctx, id), tablet.DropHeld(ctx, id),
-			tablet.RemoveApp(ctx, id), tablet.RemoveNotes(ctx, id), tablet.WriteSettings(ctx, id, nil)} {
+			tablet.RemoveApp(ctx, id), tablet.RemoveNotes(ctx, id), tablet.RemoveSaved(ctx, id), tablet.WriteSettings(ctx, id, nil)} {
 			if err == nil {
 				t.Errorf("method %d accepted %q", n, id)
 			}

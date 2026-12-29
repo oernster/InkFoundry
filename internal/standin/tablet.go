@@ -330,14 +330,18 @@ func (c *conn) Installed(ctx context.Context) (map[string]string, error) {
 // Usual is what an app takes on the stand-in.
 var Usual = domain.Footprint{App: 20_000_000, Saved: 3_000_000, Own: 40_000}
 
+func (d *Tablet) takes(id string) domain.Footprint {
+	if own, named := d.Takes[id]; named {
+		return own
+	}
+	return Usual
+}
+
 func (c *conn) Footprints(ctx context.Context) (map[string]domain.Footprint, error) {
 	return read(ctx, c, "Footprints", func(d *Tablet) map[string]domain.Footprint {
 		takes := map[string]domain.Footprint{}
 		for id := range d.Apps {
-			takes[id] = Usual
-			if own, named := d.Takes[id]; named {
-				takes[id] = own
-			}
+			takes[id] = d.takes(id)
 		}
 		return takes
 	})

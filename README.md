@@ -57,6 +57,8 @@ Site: [ernster.dev/InkFoundry](https://ernster.dev/InkFoundry/)
 - **Removes** one app or several at once. Notes and what the apps saved are kept unless you ask twice.
 - **Says what room it takes.** The size of an app on the tablet counts what it has saved. Before an install
   it says how much room stays free; it never takes the last 100 MB.
+- **Clears what an app has saved** to free its room. The app, its notes and settings stay; it fetches
+  things again over Wi-Fi.
 - **Asks where InkBoard is for**, by town or postcode, then writes its settings.
 - **Finds new apps.** Check for updates names those added to the list as well.
 

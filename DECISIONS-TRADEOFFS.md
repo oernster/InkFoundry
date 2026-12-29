@@ -52,6 +52,9 @@ has to walk to the tablet.
 **Notes are kept unless asked for twice.** Removing an app leaves what was written and saved in it on the tablet,
 where it takes room until somebody deletes it.
 
+**What an app saved can be cleared by itself.** Freeing room never has to cost the notes. All that one app fetched
+goes at once; its articles are fetched again as they are then, not as they were read.
+
 **Some room is always left.** No install fills the tablet: the user's documents and what the apps save need room too.
 A nearly full tablet may refuse an app that would just have fitted.
 

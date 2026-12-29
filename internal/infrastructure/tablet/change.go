@@ -121,6 +121,10 @@ func (c *conn) RemoveNotes(ctx context.Context, id string) error {
 	return c.onApp(ctx, id, `rm -rf {notes} {cache}`)
 }
 
+func (c *conn) RemoveSaved(ctx context.Context, id string) error {
+	return c.onApp(ctx, id, `rm -rf {cache}`)
+}
+
 // onApp runs a command on the folders of one app.
 func (c *conn) onApp(ctx context.Context, id, command string) error {
 	if err := checkID(id); err != nil {

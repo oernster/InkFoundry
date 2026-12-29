@@ -92,7 +92,7 @@ func nothingDoneVerdict(err error) Verdict {
 	v := Verdict{Title: "Nothing was changed", Lead: sentence(Words(err)), ShowLog: true}
 	if short := (NoRoom{}); errors.As(err, &short) {
 		v.Title = "There is not enough room on the tablet"
-		v.Lead += " Choose fewer apps or make room on the tablet."
+		v.Lead += " Choose fewer apps or make room on the tablet: More beside an app shows whether what it has saved can be cleared."
 		v.ShowLog = false
 	}
 	return v

@@ -33,7 +33,7 @@ func TestALaterVisit(t *testing.T) {
 	same(t, "any other is clear", v.row("inkboard").On || v.row("inkquirer").On || v.row("wildfolio").On, false)
 	v.offers("Tablet", "Remove 2 apps", "Update 2 apps").tick("inkboard", true).offers("Tablet", "Remove 2 apps", "Install").tick(EveryApp, false).says("Tick an app to install or remove it").offers("Tablet")
 	v.tick("wildfolio", true).says("1 app ticked").offers("Tablet", "Remove WildFolio")
-	v.tick(EveryApp, false).tick("curiovault", true).more("inkgem").see("InkGem 1.3.0").keep("oneapp").offers("Back", "Remove", "Repair").press("Back")
+	v.tick(EveryApp, false).tick("curiovault", true).more("inkgem").see("InkGem 1.3.0").keep("oneapp").offers("Back", "Remove", "Clear what it saved", "Repair").press("Back")
 	v.see("2 updates are ready").more("curiovault").see("CurioVault 1.1.0").keep("oneappgrown")
 	v.says("*The app itself:* 17 MB.", "*What it has fetched and saved:* 161 MB.", "*Your notes and settings:* less than 1 MB.").press("Back").see("2 updates are ready")
 	same(t, "the boxes are as they were left", v.row("curiovault").On && !v.row("inkgem").On, true)
@@ -238,7 +238,7 @@ func TestWithoutTheInternet(t *testing.T) {
 	v := returning(t)
 	v.session.Catalogue = standin.Catalogue{Err: errBroken}
 	v.tablet.Give("inkgem", "1.3.1")
-	v.begin().see("The list of apps could not be fetched").keep("offline").offers("Tablet", "Try again").more("inkgem").see("inkgem 1.3.1").offers("Back", "Remove")
+	v.begin().see("The list of apps could not be fetched").keep("offline").offers("Tablet", "Try again").more("inkgem").see("inkgem 1.3.1").offers("Back", "Remove", "Clear what it saved")
 	v.press("Back").see("The list of apps could not be fetched").more("inkgem").see("inkgem 1.3.1").press("Remove").see("Remove inkgem?").press("Remove inkgem").see("inkgem was removed")
 	v.press("Back to the apps").see("The list of apps could not be fetched").press("Tablet").see("Your tablet").press("Back to the apps").see("The list of apps could not be fetched")
 	same(t, "what is left", len(installed(v)), 0)
