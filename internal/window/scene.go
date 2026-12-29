@@ -35,6 +35,18 @@ type Scene struct {
 	Verdict  *Verdict  `json:"verdict,omitempty"`
 	Facts    []Fact    `json:"facts,omitempty"`
 	Icon     string    `json:"icon,omitempty"`
+	// Update stands in the header of every screen.
+	Update Update `json:"update"`
+}
+
+// Update is how InkFoundry itself stands to the published one (FR-116).
+type Update struct {
+	Running string `json:"running"`
+	// State is one of the update states; Words says it, empty before the first look.
+	State string `json:"state"`
+	Words string `json:"words"`
+	// Button checks, else updates when State is newer; empty while neither can be asked for.
+	Button string `json:"button"`
 }
 
 // Action is a button. The page hands its key back when it is pressed.

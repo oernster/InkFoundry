@@ -85,6 +85,14 @@ export function App() {
     body = <Screen scene={scene} calls={calls} text={text} type={type} />
     foot = <Foot scene={scene} calls={calls} text={text} />
   }
+  const update = scene?.update
+  const newer = update?.state === 'newer'
+  const askUpdate = () => {
+    setRefusal('')
+    if (!newer) return void api.checkForUpdates(setRefusal)
+    setOver(null)
+    void api.updateNow(setRefusal)
+  }
   const note = refusal || (over ? '' : scene?.wait ? HELD_OPEN : scene?.note)
 
   return (
@@ -94,7 +102,15 @@ export function App() {
         <div className="who">
           <div className="name">InkFoundry</div>
           <div className="sub">Your gateway to the PaperDev ecosystem.</div>
+          {update && (
+            <div className={`version ${update.state}`} aria-live="polite">
+              Version {update.running}{update.words && ` · ${update.words}`}
+            </div>
+          )}
         </div>
+        {update?.button && (
+          <button type="button" className={`btn ${newer ? 'primary' : ''}`} onClick={askUpdate}>{update.button}</button>
+        )}
         {!over && <button type="button" className="btn" onClick={() => void openAbout()}>About</button>}
         <button
           type="button"

@@ -47,8 +47,9 @@ Site: [ernster.dev/InkFoundry](https://ernster.dev/InkFoundry/)
   swapped into place whole or not at all.
 - **Updates and repairs** each app. Those with a newer version are ticked already, so
   one press updates them all.
-- **Updates itself.** When a newer InkFoundry is out it says so on opening. Press Update
-  now: it downloads the new one, checks it, takes its place and opens again.
+- **Updates itself.** The top of the window shows its version, whether that is the latest
+  and a Check for updates button. When a newer one is out, one press downloads it, checks
+  it, puts it in place and opens it.
 - **Removes** one app or several at once. Notes are kept unless you ask twice.
 - **Asks where InkBoard is for**, by town or postcode, then writes its settings.
 - **Finds new apps.** Refresh reads the published list again and names what was added.

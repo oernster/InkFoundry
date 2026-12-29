@@ -27,6 +27,7 @@ func (s *Session) refresh(ctx context.Context) screen {
 func (s *Session) fetch(ctx context.Context) error {
 	s.working("One moment", "Fetching the list of apps")
 	c, err := application.LoadCatalogue(ctx, s.Catalogue)
+	s.learn(glanced{list: &c, err: err})
 	if err != nil {
 		s.Log.Line("no catalogue: " + err.Error())
 		return err

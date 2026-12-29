@@ -10,7 +10,9 @@ body { background: var(--surface); color: var(--text); font: 18px/1.5 'Segoe UI'
 .mark { width: 126px; height: 126px; flex: 0 0 auto; }
 .who { flex: 1; min-width: 0; }
 .name { font-size: 32px; font-weight: 700; line-height: 1.2; }
-.sub { color: var(--muted); }
+.sub, .version { color: var(--muted); }
+.version { font-size: 16px; }
+.version.newer { color: var(--accent); font-weight: 600; }
 .themebtn { width: 74px; height: 74px; border: 2px solid transparent; border-radius: 12px; background: var(--raised); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
 .themebtn img { width: 55px; height: 55px; }
 .themebtn:hover, .themebtn:focus-visible { border-color: var(--ring); }

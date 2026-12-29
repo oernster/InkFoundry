@@ -121,6 +121,11 @@ func newVisit(t *testing.T) *visit {
 			case <-ctx.Done():
 				return ctx.Err()
 			case <-v.idle:
+				if ctx.Err() != nil {
+					// It was meant for the page that followed.
+					go func() { v.idle <- struct{}{} }()
+					return ctx.Err()
+				}
 				return nil
 			}
 		},

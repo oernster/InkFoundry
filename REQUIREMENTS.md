@@ -579,6 +579,21 @@ still for 5 seconds, then move it slowly to its end and back; when the user scro
 presses a key or clicks, it shall stay still for 2.5 seconds, then go on from there.
 Verified by: `frontend/src/useAutoScroll.test.tsx`
 
+**FR-116 The version in view.** The window shall show on every screen the version that
+runs, whether it is the latest and a button "Check for updates". When that button is
+pressed, the window shall look again and say what came of it. While a newer version is
+known, the button shall update to it instead.
+Verified by: `internal/window/update_test.go::TestCheckingForUpdates`,
+`internal/window/update_test.go::TestUpdatingFromAnyScreen`
+
+**FR-117 A check that fails.** If the check cannot reach the catalogue, then the window
+shall say that it could not check, never that the version is the latest.
+Verified by: `internal/window/update_test.go::TestCheckingForUpdates`
+
+**FR-118 No update in the middle of work.** While work on the tablet is under way,
+InkFoundry shall refuse to update itself and say why.
+Verified by: `internal/window/update_test.go::TestNoUpdateInTheMiddleOfWork`
+
 ## 4. Non-functional requirements
 
 **NFR-SAFE-001 Room to go back.** For each step of the preparation there shall be

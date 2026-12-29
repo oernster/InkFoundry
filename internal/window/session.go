@@ -60,6 +60,11 @@ type Session struct {
 	now  map[string]func()
 	// touched counts what the user did.
 	touched int
+	// update is what the header says of InkFoundry itself, found the newer one if there is one and
+	// occupied is true while a question belongs to work on the tablet.
+	update   Update
+	found    *domain.Release
+	occupied bool
 }
 
 // choice is what the user did on a page.
@@ -77,7 +82,9 @@ const ticked = "ticked"
 
 // NewSession is a visit that has not begun.
 func NewSession(p Parts) *Session {
-	return &Session{Parts: p, choices: make(chan choice, queue), scene: Scene{Screen: screenOpening, Actions: []Action{}}}
+	update := Update{Running: p.Version, State: updateNone, Button: checkWords}
+	return &Session{Parts: p, choices: make(chan choice, queue), update: update,
+		scene: Scene{Screen: screenOpening, Actions: []Action{}, Update: update}}
 }
 
 // screen shows itself, waits for its end and gives the one that follows; nil ends the program.
@@ -187,6 +194,7 @@ func (s *Session) MayClose() bool {
 // hand gives the scene to the page; s.mu is held, so scenes leave in the order they were made.
 func (s *Session) hand() {
 	s.scene.Serial++
+	s.scene.Update = s.update
 	s.Show(s.scene)
 }
 
@@ -278,6 +286,11 @@ func (s *Session) offer(ctx context.Context, scene Scene, ways ...way) screen {
 // follow is offer for a page whose buttons stand elsewhere than at its foot.
 func (s *Session) follow(ctx context.Context, scene Scene, tick func(string, bool) Scene, ways ...way) screen {
 	key, _ := s.ask(ctx, scene, tick)
+	if key == renewing {
+		// Whatever comes of it, the page is come back to as it was left.
+		shown := s.Scene()
+		return s.renewed(func(ctx context.Context) screen { return s.follow(ctx, shown, tick, ways...) })
+	}
 	for _, w := range ways {
 		if w.Key == key {
 			return w.to
@@ -291,6 +304,8 @@ func (s *Session) left(key string) screen {
 	switch key {
 	case rested:
 		return s.asleep
+	case renewing:
+		return s.renewed(s.opening)
 	case "":
 		return nil
 	}

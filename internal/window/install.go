@@ -223,6 +223,8 @@ func (s *Session) askToClose(ctx context.Context, app domain.App, several bool) 
 		scene.Actions = append(scene.Actions, action("skip", "Skip "+app.Name))
 	}
 	scene.Actions = append(scene.Actions, goAhead("closed", "I have closed it"))
+	s.occupy(true)
+	defer s.occupy(false)
 	key, _ := s.ask(ctx, scene, nil)
 	switch key {
 	case "closed":

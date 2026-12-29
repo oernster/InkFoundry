@@ -40,6 +40,8 @@ export function standIn(first: Scene, licence = words.licence): Program {
         Scene: async () => ({ ...first, serial, page: 1 }),
         Choose: (page, key, text) => answer(`choose ${page} ${key} [${text}]`, undefined),
         Tick: (page, name, on) => answer(`tick ${page} [${name}] ${on}`, undefined),
+        CheckForUpdates: () => answer('check', undefined),
+        UpdateNow: () => answer('update', undefined),
         About: () => answer('about', { ...words, licence }),
         Donate: () => answer('donate', undefined),
       },

@@ -96,6 +96,12 @@
    ],
    "news": "",
    "prepared": "Needed by every app. Running on this tablet."
+  },
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
   }
  },
  "appschosen": {
@@ -200,6 +206,12 @@
    ],
    "news": "",
    "prepared": "Needed by every app. Running on this tablet."
+  },
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
   }
  },
  "appsreturn": {
@@ -329,6 +341,12 @@
    ],
    "news": "",
    "prepared": "Needed by every app. Running on this tablet."
+  },
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
   }
  },
  "asleep": {
@@ -350,7 +368,13 @@
     "kind": "primary"
    }
   ],
-  "wait": false
+  "wait": false,
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
+  }
  },
  "broken": {
   "serial": 0,
@@ -375,6 +399,12 @@
   "verdict": {
    "good": false,
    "log": "C:\\Logs\\InkFoundry.log"
+  },
+  "update": {
+   "running": "1.0.0",
+   "state": "unknown",
+   "words": "could not check for a newer one",
+   "button": "Check for updates"
   }
  },
  "connect": {
@@ -400,7 +430,13 @@
     "big": false,
     "warn": false
    }
-  ]
+  ],
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
+  }
  },
  "connected": {
   "serial": 0,
@@ -438,7 +474,13 @@
     "big": false,
     "warn": false
    }
-  ]
+  ],
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
+  }
  },
  "finding": {
   "serial": 0,
@@ -458,6 +500,12 @@
   "progress": {
    "percent": 0,
    "status": "It was not at 192.168.1.50, so InkFoundry is looking for it on your network"
+  },
+  "update": {
+   "running": "1.0.0",
+   "state": "checking",
+   "words": "checking for a newer one",
+   "button": ""
   }
  },
  "forget": {
@@ -479,7 +527,13 @@
     "kind": "danger"
    }
   ],
-  "wait": false
+  "wait": false,
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
+  }
  },
  "forgethere": {
   "serial": 0,
@@ -500,7 +554,13 @@
     "kind": "primary"
    }
   ],
-  "wait": false
+  "wait": false,
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
+  }
  },
  "forgotten": {
   "serial": 0,
@@ -525,6 +585,12 @@
   "verdict": {
    "good": true,
    "log": ""
+  },
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
   }
  },
  "gonequiet": {
@@ -550,6 +616,12 @@
   "verdict": {
    "good": false,
    "log": "C:\\Logs\\InkFoundry.log"
+  },
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
   }
  },
  "guide1": {
@@ -582,7 +654,13 @@
    "Open every older document you want to keep. Without a Connect subscription, only those opened in the last 50 days sync.",
    "Tap *Menu*, *Settings*, *Cloud*, then *Check sync*."
   ],
-  "drawing": "sync"
+  "drawing": "sync",
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
+  }
  },
  "guide2": {
   "serial": 0,
@@ -614,6 +692,12 @@
    "label": "I have backed up; I know this erases the tablet",
    "on": false,
    "warning": "Turning on developer mode erases everything on the tablet."
+  },
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
   }
  },
  "guide3": {
@@ -645,7 +729,13 @@
    "Tap *Settings*.",
    "Tap *General*."
   ],
-  "drawing": "settings"
+  "drawing": "settings",
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
+  }
  },
  "guide4": {
   "serial": 0,
@@ -676,7 +766,13 @@
    "Tap *Software*.",
    "Tap *Advanced*."
   ],
-  "drawing": "software"
+  "drawing": "software",
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
+  }
  },
  "guide5": {
   "serial": 0,
@@ -706,7 +802,13 @@
    "Tap *Developer Mode*.",
    "Read what the tablet tells you. It says the same as we did: everything on it will be erased."
   ],
-  "drawing": "advanced"
+  "drawing": "advanced",
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
+  }
  },
  "guide6": {
   "serial": 0,
@@ -737,7 +839,13 @@
    "Follow the tablet: it asks you to confirm with the power button.",
    "The tablet erases itself and restarts. Leave it alone until it has finished."
   ],
-  "drawing": "enable"
+  "drawing": "enable",
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
+  }
  },
  "guide7": {
   "serial": 0,
@@ -768,7 +876,13 @@
    "Pair it with the same reMarkable account to get your documents back.",
    "From now on it shows a notice each time it starts. That is normal; it cannot be removed."
   ],
-  "drawing": "welcome"
+  "drawing": "welcome",
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
+  }
  },
  "guide8": {
   "serial": 0,
@@ -798,7 +912,13 @@
    "Connect the tablet to this computer.",
    "Wake it and leave it on its home page."
   ],
-  "drawing": "cable"
+  "drawing": "cable",
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
+  }
  },
  "installing": {
   "serial": 0,
@@ -828,6 +948,12 @@
      "state": "now"
     }
    ]
+  },
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
   }
  },
  "keylost": {
@@ -849,7 +975,13 @@
     "kind": "primary"
    }
   ],
-  "wait": false
+  "wait": false,
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
+  }
  },
  "newer": {
   "serial": 0,
@@ -874,6 +1006,117 @@
   "change": {
    "from": "1.0.0",
    "to": "1.1.0"
+  },
+  "update": {
+   "running": "1.0.0",
+   "state": "newer",
+   "words": "1.1.0 is available",
+   "button": "Update to 1.1.0"
+  }
+ },
+ "newerheld": {
+  "serial": 0,
+  "page": 0,
+  "screen": "apps",
+  "title": "Choose your apps",
+  "lead": "",
+  "note": "Tick an app to install or remove it",
+  "actions": [
+   {
+    "key": "tablet",
+    "label": "Tablet",
+    "kind": ""
+   },
+   {
+    "key": "refresh",
+    "label": "Refresh",
+    "kind": ""
+   }
+  ],
+  "wait": false,
+  "list": {
+   "rows": [
+    {
+     "id": "inkquirer",
+     "name": "The Inkquirer",
+     "line": "A newspaper",
+     "icon": "data:image/png;base64,iVBORw0=",
+     "state": [
+      "12 MB",
+      "not installed"
+     ],
+     "standing": "absent",
+     "on": false
+    },
+    {
+     "id": "inkboard",
+     "name": "InkBoard",
+     "line": "A dashboard",
+     "icon": "data:image/png;base64,iVBORw0=",
+     "state": [
+      "11 MB",
+      "not installed"
+     ],
+     "standing": "absent",
+     "on": false
+    },
+    {
+     "id": "curiovault",
+     "name": "CurioVault",
+     "line": "An illustrated encyclopaedia",
+     "icon": "data:image/png;base64,iVBORw0=",
+     "state": [
+      "17 MB",
+      "not installed"
+     ],
+     "standing": "absent",
+     "on": false
+    },
+    {
+     "id": "inkcosmos",
+     "name": "InkCosmos",
+     "line": "A tour of the universe",
+     "icon": "data:image/png;base64,iVBORw0=",
+     "state": [
+      "130 MB",
+      "not installed"
+     ],
+     "standing": "absent",
+     "on": false
+    },
+    {
+     "id": "inkgem",
+     "name": "InkGem",
+     "line": "A cabinet of gemstones",
+     "icon": "data:image/png;base64,iVBORw0=",
+     "state": [
+      "51 MB",
+      "not installed"
+     ],
+     "standing": "absent",
+     "on": false
+    },
+    {
+     "id": "wildfolio",
+     "name": "WildFolio",
+     "line": "A nature field guide",
+     "icon": "data:image/png;base64,iVBORw0=",
+     "state": [
+      "63 MB",
+      "not installed"
+     ],
+     "standing": "absent",
+     "on": false
+    }
+   ],
+   "news": "",
+   "prepared": "Needed by every app. Running on this tablet."
+  },
+  "update": {
+   "running": "1.0.0",
+   "state": "newer",
+   "words": "1.1.0 is available",
+   "button": "Update to 1.1.0"
   }
  },
  "noanswer": {
@@ -904,7 +1147,13 @@
     "big": false,
     "warn": false
    }
-  ]
+  ],
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
+  }
  },
  "noroom": {
   "serial": 0,
@@ -929,6 +1178,12 @@
   "verdict": {
    "good": false,
    "log": ""
+  },
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
   }
  },
  "notfound": {
@@ -955,7 +1210,13 @@
     "kind": "primary"
    }
   ],
-  "wait": false
+  "wait": false,
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
+  }
  },
  "notrenewed": {
   "serial": 0,
@@ -980,6 +1241,12 @@
   "verdict": {
    "good": false,
    "log": "C:\\Logs\\InkFoundry.log"
+  },
+  "update": {
+   "running": "1.0.0",
+   "state": "newer",
+   "words": "1.1.0 is available",
+   "button": "Update to 1.1.0"
   }
  },
  "nowifi": {
@@ -1001,7 +1268,13 @@
     "kind": "primary"
    }
   ],
-  "wait": false
+  "wait": false,
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
+  }
  },
  "offline": {
   "serial": 0,
@@ -1044,6 +1317,12 @@
    ],
    "news": "",
    "prepared": "Needed by every app. Running on this tablet."
+  },
+  "update": {
+   "running": "1.0.0",
+   "state": "unknown",
+   "words": "could not check for a newer one",
+   "button": "Check for updates"
   }
  },
  "oneapp": {
@@ -1083,7 +1362,13 @@
     "warn": false
    }
   ],
-  "icon": "data:image/png;base64,iVBORw0="
+  "icon": "data:image/png;base64,iVBORw0=",
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
+  }
  },
  "openapp": {
   "serial": 0,
@@ -1114,7 +1399,13 @@
    "Tap the three bars at the bottom right.",
    "Tap *Close InkGem*."
   ],
-  "drawing": "openapp"
+  "drawing": "openapp",
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
+  }
  },
  "password": {
   "serial": 0,
@@ -1148,6 +1439,12 @@
    },
    "hint": "InkFoundry then gives this computer a key of its own, so the tablet will not ask again.",
    "problem": ""
+  },
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
   }
  },
  "place": {
@@ -1176,6 +1473,12 @@
    },
    "hint": "A town; a postcode with its country, such as SW1A 1AA, UK.",
    "problem": ""
+  },
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
   }
  },
  "placefound": {
@@ -1223,7 +1526,13 @@
     "on": true,
     "warning": ""
    }
-  ]
+  ],
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
+  }
  },
  "placenotfound": {
   "serial": 0,
@@ -1251,6 +1560,12 @@
    },
    "hint": "A town; a postcode with its country, such as SW1A 1AA, UK.",
    "problem": "No place of that name was found. Check the spelling or try the nearest town."
+  },
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
   }
  },
  "prepare": {
@@ -1295,7 +1610,13 @@
     "big": false,
     "warn": false
    }
-  ]
+  ],
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
+  }
  },
  "prepared": {
   "serial": 0,
@@ -1347,6 +1668,12 @@
     }
    ],
    "log": ""
+  },
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
   }
  },
  "preparefailed": {
@@ -1399,6 +1726,12 @@
     }
    ],
    "log": "C:\\Logs\\InkFoundry.log"
+  },
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
   }
  },
  "preparing": {
@@ -1439,6 +1772,12 @@
      "state": ""
     }
    ]
+  },
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
   }
  },
  "putback": {
@@ -1472,7 +1811,13 @@
     "big": false,
     "warn": false
    }
-  ]
+  ],
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
+  }
  },
  "putbackdone": {
   "serial": 0,
@@ -1497,6 +1842,12 @@
   "verdict": {
    "good": true,
    "log": ""
+  },
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
   }
  },
  "puttingback": {
@@ -1511,6 +1862,12 @@
   "progress": {
    "percent": 0,
    "status": "Removing the apps, AppLoad and xovi. The tablet's screen restarts."
+  },
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
   }
  },
  "refreshed": {
@@ -1610,6 +1967,12 @@
    ],
    "news": "New on the list: InkGem, WildFolio.",
    "prepared": "Needed by every app. Running on this tablet."
+  },
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
   }
  },
  "remove": {
@@ -1637,6 +2000,12 @@
    "label": "Delete my notes and settings for InkGem as well",
    "on": false,
    "warning": ""
+  },
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
   }
  },
  "removed": {
@@ -1669,6 +2038,12 @@
     }
    ],
    "log": ""
+  },
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
   }
  },
  "removedseveral": {
@@ -1706,6 +2081,12 @@
     }
    ],
    "log": ""
+  },
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
   }
  },
  "removelist": {
@@ -1825,6 +2206,12 @@
    ],
    "news": "",
    "prepared": "Needed by every app. Running on this tablet."
+  },
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
   }
  },
  "removenotes": {
@@ -1859,7 +2246,13 @@
     "big": false,
     "warn": true
    }
-  ]
+  ],
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
+  }
  },
  "removeseveral": {
   "serial": 0,
@@ -1894,6 +2287,12 @@
    "label": "Delete my notes and settings for 2 apps as well",
    "on": false,
    "warning": ""
+  },
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
   }
  },
  "renewing": {
@@ -1914,6 +2313,12 @@
   "progress": {
    "percent": 100,
    "status": "Downloading, 1 MB of 1 MB"
+  },
+  "update": {
+   "running": "1.0.0",
+   "state": "underway",
+   "words": "updating",
+   "button": ""
   }
  },
  "repair": {
@@ -1962,6 +2367,12 @@
   "change": {
    "from": "3.29.1.0",
    "to": "3.29.2.0"
+  },
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
   }
  },
  "reset": {
@@ -1996,6 +2407,12 @@
    },
    "hint": "InkFoundry then gives this computer a key of its own, so the tablet will not ask again.",
    "problem": ""
+  },
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
   }
  },
  "started": {
@@ -2021,6 +2438,12 @@
   "verdict": {
    "good": true,
    "log": ""
+  },
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
   }
  },
  "stranger": {
@@ -2051,6 +2474,12 @@
   "verdict": {
    "good": false,
    "log": ""
+  },
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
   }
  },
  "tablet": {
@@ -2113,7 +2542,13 @@
     "name": "Wi-Fi access",
     "value": "On"
    }
-  ]
+  ],
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
+  }
  },
  "tabletnew": {
   "serial": 0,
@@ -2174,7 +2609,13 @@
      "kind": ""
     }
    }
-  ]
+  ],
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
+  }
  },
  "undoing": {
   "serial": 0,
@@ -2210,6 +2651,12 @@
      "state": "now"
     }
    ]
+  },
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
   }
  },
  "untested": {
@@ -2235,6 +2682,12 @@
   "verdict": {
    "good": false,
    "log": ""
+  },
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
   }
  },
  "verdict": {
@@ -2272,6 +2725,12 @@
     }
    ],
    "log": ""
+  },
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
   }
  },
  "verdictpart": {
@@ -2314,6 +2773,12 @@
     }
    ],
    "log": "C:\\Logs\\InkFoundry.log"
+  },
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
   }
  },
  "waiting": {
@@ -2334,6 +2799,12 @@
   "progress": {
    "percent": 0,
    "status": "Reading the tablet"
+  },
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
   }
  },
  "welcome": {
@@ -2374,7 +2845,13 @@
     "big": false,
     "warn": false
    }
-  ]
+  ],
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
+  }
  },
  "wifisilent": {
   "serial": 0,
@@ -2399,6 +2876,12 @@
   "verdict": {
    "good": false,
    "log": ""
+  },
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
   }
  },
  "wifiworks": {
@@ -2426,7 +2909,13 @@
     "big": true,
     "warn": false
    }
-  ]
+  ],
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
+  }
  },
  "wrongdevice": {
   "serial": 0,
@@ -2451,6 +2940,12 @@
   "verdict": {
    "good": false,
    "log": ""
+  },
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
   }
  },
  "wrongpassword": {
@@ -2485,6 +2980,12 @@
    },
    "hint": "InkFoundry then gives this computer a key of its own, so the tablet will not ask again.",
    "problem": "The tablet did not accept that password. Check capitals and look-alikes such as O and 0, then try again."
+  },
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "button": "Check for updates"
   }
  }
 }

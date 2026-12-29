@@ -25,6 +25,14 @@ export interface Scene {
   verdict?: Verdict
   facts?: Fact[]
   icon?: string
+  update: Update
+}
+
+export interface Update {
+  running: string
+  state: string
+  words: string
+  button: string
 }
 
 export interface Action {

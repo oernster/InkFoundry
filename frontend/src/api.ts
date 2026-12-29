@@ -12,6 +12,8 @@ interface Program {
   Scene(): Promise<Scene>
   Choose(page: number, key: string, text: string): Promise<void>
   Tick(page: number, name: string, on: boolean): Promise<void>
+  CheckForUpdates(): Promise<void>
+  UpdateNow(): Promise<void>
   About(): Promise<About>
   Donate(): Promise<void>
 }
@@ -42,6 +44,8 @@ export const choose = (page: number, key: string, text: string, refused: Refused
   settled((p) => p.Choose(page, key, text), refused)
 export const tick = (page: number, name: string, on: boolean, refused: Refused) =>
   settled((p) => p.Tick(page, name, on), refused)
+export const checkForUpdates = (refused: Refused) => settled((p) => p.CheckForUpdates(), refused)
+export const updateNow = (refused: Refused) => settled((p) => p.UpdateNow(), refused)
 export const readAbout = (refused: Refused) => settled((p) => p.About(), refused)
 export const donate = (refused: Refused) => settled((p) => p.Donate(), refused)
 

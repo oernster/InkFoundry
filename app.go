@@ -89,6 +89,12 @@ func (a *App) Choose(page int, key, text string) { a.session.Choose(page, key, t
 // Tick is a box that was ticked or cleared.
 func (a *App) Tick(page int, name string, on bool) { a.session.Tick(page, name, on) }
 
+// CheckForUpdates looks for a newer InkFoundry; the header says what came of it.
+func (a *App) CheckForUpdates() { a.session.Check(a.ctx) }
+
+// UpdateNow puts the newer InkFoundry in place of this one.
+func (a *App) UpdateNow() error { return a.session.Renew() }
+
 // About is what the About screen says.
 func (a *App) About() About { return about() }
 

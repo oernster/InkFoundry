@@ -13,11 +13,11 @@ test('nothing is picked out until a key asks, then the ring goes round both ways
   await opened('repair')
   expect(picked()).toBe('')
   key('Tab')
-  expect(picked()).toBe('About')
+  expect(picked()).toBe('Check for updates')
   key('ArrowLeft')
   expect(picked()).toBe('Prepare it again')
   key('ArrowRight')
-  expect(picked()).toBe('About')
+  expect(picked()).toBe('Check for updates')
   key('Tab', { shiftKey: true })
   expect(picked()).toBe('Prepare it again')
 })
@@ -100,4 +100,21 @@ test.each(Object.keys(scenes))('the screen %s shows its heading and all its butt
     expect(screen.getAllByRole('button', { name: action.label }).length).toBeGreaterThan(0)
   }
   expect(document.body.textContent).not.toContain('*')
+})
+
+test('the header says which version runs and checks for a newer one', async () => {
+  const program = await opened('repair')
+  expect(screen.getByText('Version 1.0.0 · the latest version')).toBeTruthy()
+  press('Check for updates')
+  expect(program.asked).toEqual(['check'])
+})
+
+test('with a newer one the button updates, from About as well', async () => {
+  const program = await opened('newerheld')
+  expect(screen.getByText('Version 1.0.0 · 1.1.0 is available')).toBeTruthy()
+  press('About')
+  await screen.findByText('another library')
+  press('Update to 1.1.0')
+  expect(program.asked).toEqual(['about', 'update'])
+  expect(screen.queryByText('another library')).toBeNull()
 })
