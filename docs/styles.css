@@ -295,13 +295,14 @@ footer { border-top: 1px solid var(--line); padding: 3rem 2rem; }
 .dl-version { display: inline-block; margin-bottom: 2rem; padding: 0.3rem 0.9rem; border: 1px solid rgba(var(--accent-rgb), 0.3); border-radius: 99px; background: rgba(var(--accent-rgb), 0.07); color: var(--accent-text); font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 600; }
 #download .section-sub { margin-bottom: 1.25rem; }
 .downloads { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.25rem; }
-.dl-card { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; padding: 2rem 1.75rem; border: 1px solid var(--line); border-radius: 16px; background: var(--card); text-align: center; }
+.dl-card { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; padding: 2rem 1.25rem; border: 1px solid var(--line); border-radius: 16px; background: var(--card); text-align: center; }
 .dl-card .ico { font-size: 2rem; line-height: 1.2; }
 .dl-card h2 { font-size: 1.15rem; font-weight: 600; }
 .dl-card .btn-primary { margin: 0.75rem 0 0.35rem; padding: 0.7rem 1.75rem; font-size: 0.975rem; }
 .dl-card .req, .dl-card .how { color: var(--text-2); font-size: 0.875rem; }
+.dl-card .line { display: block; margin: 0.35rem 0; font-size: 0.7rem; }
 .dl-card .meta { color: var(--text-3); font-size: 0.8rem; }
 .dl-links { margin-top: 2rem; text-align: center; font-size: 0.9rem; }
 
 /* Links inside running text */
-.hero-desc a, .steps a, .dl-card .meta a, .dl-links a { color: var(--accent-text); }
+.hero-desc a, .steps a, .dl-card .meta a, .dl-card .how a, .dl-links a { color: var(--accent-text); }

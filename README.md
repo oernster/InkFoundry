@@ -11,7 +11,7 @@ Your gateway to the PaperDev ecosystem.
 
 ---
 
-InkFoundry is a program for Windows and macOS that puts the [PaperDev apps](https://paperdev.ink/)
+InkFoundry is a program for Windows, macOS and Linux that puts the [PaperDev apps](https://paperdev.ink/)
 on a reMarkable Paper Pro. It guides you through the first connection, by cable or over Wi-Fi,
 asks for the tablet's password once, prepares the tablet, installs the apps you
 tick and updates them over Wi-Fi.
@@ -22,15 +22,13 @@ Site: [ernster.dev/InkFoundry](https://ernster.dev/InkFoundry/)
 
 ## Who it is for
 
-- Anyone with a reMarkable Paper Pro and a computer with Windows or macOS who wants the
+- Anyone with a reMarkable Paper Pro and a computer with Windows, macOS or Linux who wants the
   apps without building them or typing commands.
 - Anyone who already prepared a tablet by hand. What is there is accepted as it is.
 
 ## Who it is not for
 
 - Owners of any other reMarkable tablet: it refuses to change one.
-- Anyone on Linux who wants a download: there is none yet. `build_flatpak.sh` builds a Flatpak from
-  the source; it has not been tried on a real Linux desktop. Each app has scripts of its own too.
 - Anyone with an Intel Mac: the download for macOS is for Apple Silicon.
 - Anyone who does not want developer mode: the apps need it and turning it on
   **erases the tablet**. InkFoundry shows how to back up first.
@@ -53,9 +51,9 @@ Site: [ernster.dev/InkFoundry](https://ernster.dev/InkFoundry/)
   latest and how many apps have an update. Check for updates looks again for both.
 - **Installs like any other program.** On Windows it is for your account only: no
   administrator is asked for. Windows lists it, where it can be repaired or uninstalled.
-  On macOS it is dragged to Applications.
+  On macOS it is dragged to Applications. On Linux it is a Flatpak.
 - **Updates itself.** When a newer InkFoundry is out, one press downloads it, checks it,
-  puts it in place and opens it. On macOS it opens the download page instead.
+  puts it in place and opens it. On macOS and Linux it opens the download page instead.
 - **Removes** one app or several at once. Notes are kept unless you ask twice.
 - **Asks where InkBoard is for**, by town or postcode, then writes its settings.
 - **Finds new apps.** Check for updates names those added to the list as well.
@@ -101,6 +99,25 @@ whether InkFoundry may reach your local network, which is where the tablet is: a
 What InkFoundry knows is in `~/Library/Application Support/InkFoundry`; the secret that
 opens its key is in your keychain. To be rid of it, press Tablet, then Forget, then delete
 InkFoundry from Applications with that folder.
+
+### Linux
+
+Download [InkFoundry.flatpak](https://github.com/oernster/InkFoundry/releases/latest/download/InkFoundry.flatpak), then in the folder it was saved to:
+
+```bash
+flatpak install --user InkFoundry.flatpak
+flatpak run dev.paperdev.inkfoundry
+```
+
+It needs a 64-bit PC, [Flatpak](https://flatpak.org/setup/) and a desktop with a keyring, such as GNOME's or
+KDE's, to protect the tablet's key. The first install also fetches the GNOME runtime it uses. The same command
+puts a newer version in place.
+
+What InkFoundry knows is in `~/.var/app/dev.paperdev.inkfoundry`. To be rid of it, press Tablet, then Forget, then:
+
+```bash
+flatpak uninstall --user --delete-data dev.paperdev.inkfoundry
+```
 
 ## Stack
 
