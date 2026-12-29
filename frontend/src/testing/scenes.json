@@ -504,7 +504,7 @@
   "page": 0,
   "screen": "verdict",
   "title": "What CurioVault had saved was cleared",
-  "lead": "The app, your notes and your settings are still there. It fetches things again over Wi-Fi as you open them.",
+  "lead": "The app, your notes and your settings are still there. From now on it needs Wi-Fi to show those things again. It fetches them as they are then, which may differ from what you read before.",
   "note": "",
   "actions": [
    {
@@ -524,6 +524,49 @@
    "good": true,
    "log": ""
   },
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "apps": "Apps: all up to date",
+   "check": "Check for updates",
+   "renew": ""
+  }
+ },
+ "clearwritten": {
+  "serial": 0,
+  "page": 0,
+  "screen": "plain",
+  "title": "Clear what Sample has saved?",
+  "lead": "This frees 101 MB on the tablet.",
+  "note": "",
+  "actions": [
+   {
+    "key": "cancel",
+    "label": "Cancel",
+    "kind": ""
+   },
+   {
+    "key": "clear",
+    "label": "Clear it",
+    "kind": "danger"
+   }
+  ],
+  "wait": "",
+  "setup": false,
+  "boxes": [
+   {
+    "title": "",
+    "words": "",
+    "lines": [
+     "*Goes:* what it wrote for itself when it was first used, with its log.",
+     "*Stays:* the app and all that is yours: what you saved, your handwritten notes and your settings.",
+     "*Afterwards:* it writes the same again when it next needs it, which takes the same room. It needs no Wi-Fi for that."
+    ],
+    "big": false,
+    "warn": false
+   }
+  ],
   "update": {
    "running": "1.0.0",
    "state": "latest",
@@ -651,6 +694,186 @@
    "state": "checking",
    "words": "checking for updates",
    "apps": "",
+   "check": "Check for updates",
+   "renew": ""
+  }
+ },
+ "firstuse": {
+  "serial": 0,
+  "page": 0,
+  "screen": "apps",
+  "title": "Choose your apps",
+  "lead": "",
+  "note": "1 app: 60 MB to download. The apps themselves take 89 MB, 190 MB once used; 44 GB stay free after that.",
+  "actions": [
+   {
+    "key": "tablet",
+    "label": "Tablet",
+    "kind": ""
+   },
+   {
+    "key": "install",
+    "label": "Install",
+    "kind": "primary"
+   }
+  ],
+  "wait": "",
+  "setup": false,
+  "list": {
+   "rows": [
+    {
+     "id": "inkquirer",
+     "name": "The Inkquirer",
+     "line": "A newspaper",
+     "icon": "data:image/png;base64,iVBORw0=",
+     "state": [
+      "12 MB",
+      "not installed"
+     ],
+     "standing": "absent",
+     "on": false
+    },
+    {
+     "id": "inkboard",
+     "name": "InkBoard",
+     "line": "A dashboard",
+     "icon": "data:image/png;base64,iVBORw0=",
+     "state": [
+      "11 MB",
+      "not installed"
+     ],
+     "standing": "absent",
+     "on": false
+    },
+    {
+     "id": "curiovault",
+     "name": "CurioVault",
+     "line": "An illustrated encyclopaedia",
+     "icon": "data:image/png;base64,iVBORw0=",
+     "state": [
+      "17 MB, grows with use",
+      "not installed"
+     ],
+     "standing": "absent",
+     "on": false
+    },
+    {
+     "id": "inkcosmos",
+     "name": "InkCosmos",
+     "line": "A tour of the universe",
+     "icon": "data:image/png;base64,iVBORw0=",
+     "state": [
+      "130 MB",
+      "not installed"
+     ],
+     "standing": "absent",
+     "on": false
+    },
+    {
+     "id": "inkgem",
+     "name": "InkGem",
+     "line": "A cabinet of gemstones",
+     "icon": "data:image/png;base64,iVBORw0=",
+     "state": [
+      "51 MB",
+      "not installed"
+     ],
+     "standing": "absent",
+     "on": false
+    },
+    {
+     "id": "wildfolio",
+     "name": "WildFolio",
+     "line": "A nature field guide",
+     "icon": "data:image/png;base64,iVBORw0=",
+     "state": [
+      "63 MB",
+      "not installed"
+     ],
+     "standing": "absent",
+     "on": false
+    },
+    {
+     "id": "sample",
+     "name": "Sample",
+     "line": "A board game",
+     "icon": "data:image/png;base64,iVBORw0=",
+     "state": [
+      "89 MB, 190 MB once used",
+      "not installed"
+     ],
+     "standing": "absent",
+     "on": true
+    }
+   ],
+   "news": "",
+   "prepared": "Needed by every app. Running on this tablet."
+  },
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "apps": "Apps: none on the tablet",
+   "check": "Check for updates",
+   "renew": ""
+  }
+ },
+ "firstusetocome": {
+  "serial": 0,
+  "page": 0,
+  "screen": "plain",
+  "title": "Sample 1.0.0",
+  "lead": "A board game.",
+  "note": "",
+  "actions": [
+   {
+    "key": "back",
+    "label": "Back",
+    "kind": ""
+   },
+   {
+    "key": "remove",
+    "label": "Remove",
+    "kind": "danger"
+   },
+   {
+    "key": "repair",
+    "label": "Repair",
+    "kind": "primary"
+   }
+  ],
+  "wait": "",
+  "setup": false,
+  "boxes": [
+   {
+    "title": "",
+    "words": "",
+    "lines": [
+     "*Repair* installs the app again and leaves your notes alone.",
+     "*Remove* takes the app off the tablet. It asks first."
+    ],
+    "big": false,
+    "warn": false
+   },
+   {
+    "title": "What it takes on the tablet",
+    "words": "",
+    "lines": [
+     "*The app itself:* 89 MB.",
+     "*What it has saved:* less than 1 MB.",
+     "*Your notes and settings:* less than 1 MB.",
+     "*Still to come:* 101 MB, which it writes when it first needs it."
+    ],
+    "big": false,
+    "warn": false
+   }
+  ],
+  "icon": "data:image/png;base64,iVBORw0=",
+  "update": {
+   "running": "1.0.0",
+   "state": "latest",
+   "words": "the latest version",
+   "apps": "Apps: all up to date",
    "check": "Check for updates",
    "renew": ""
   }
@@ -1588,7 +1811,7 @@
     "lines": [
      "*Repair* installs the app again and leaves your notes alone.",
      "*Remove* takes the app off the tablet. It asks first.",
-     "*Clear what it saved* frees the room of what it has fetched. The app, your notes and your settings stay. It asks first."
+     "*Clear what it saved* frees the room of what it keeps for itself. The app, your notes and your settings stay. It asks first."
     ],
     "big": false,
     "warn": false
@@ -1598,7 +1821,7 @@
     "words": "",
     "lines": [
      "*The app itself:* 20 MB.",
-     "*What it has fetched and saved:* 3 MB.",
+     "*What it has saved:* 3 MB.",
      "*Your notes and settings:* less than 1 MB."
     ],
     "big": false,
@@ -1653,7 +1876,7 @@
     "lines": [
      "*Repair* installs the app again and leaves your notes alone.",
      "*Remove* takes the app off the tablet. It asks first.",
-     "*Clear what it saved* frees the room of what it has fetched. The app, your notes and your settings stay. It asks first."
+     "*Clear what it saved* frees the room of what it keeps for itself. The app, your notes and your settings stay. It asks first."
     ],
     "big": false,
     "warn": false
@@ -1663,7 +1886,7 @@
     "words": "",
     "lines": [
      "*The app itself:* 17 MB.",
-     "*What it has fetched and saved:* 161 MB.",
+     "*What it has saved:* 161 MB.",
      "*Your notes and settings:* less than 1 MB."
     ],
     "big": false,

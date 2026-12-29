@@ -35,7 +35,7 @@ func TestALaterVisit(t *testing.T) {
 	v.tick("wildfolio", true).says("1 app ticked").offers("Tablet", "Remove WildFolio")
 	v.tick(EveryApp, false).tick("curiovault", true).more("inkgem").see("InkGem 1.3.0").keep("oneapp").offers("Back", "Remove", "Clear what it saved", "Repair").press("Back")
 	v.see("2 updates are ready").more("curiovault").see("CurioVault 1.1.0").keep("oneappgrown")
-	v.says("*The app itself:* 17 MB.", "*What it has fetched and saved:* 161 MB.", "*Your notes and settings:* less than 1 MB.").press("Back").see("2 updates are ready")
+	v.says("*The app itself:* 17 MB.", "*What it has saved:* 161 MB.", "*Your notes and settings:* less than 1 MB.").press("Back").see("2 updates are ready")
 	same(t, "the boxes are as they were left", v.row("curiovault").On && !v.row("inkgem").On, true)
 	v.press("Update CurioVault").see("Your apps are on the tablet")
 	same(t, "the app updated", v.tablet.Version("curiovault"), "1.1.1")

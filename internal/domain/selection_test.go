@@ -138,8 +138,8 @@ func TestTheRoomThatIsLeft(t *testing.T) {
 
 func TestTheTotals(t *testing.T) {
 	t.Parallel()
-	download, room := Totals(sample().All().ToInstall())
-	if download != 18*mb || room != 33*mb {
-		t.Errorf("totals %d and %d", download, room)
+	download, room, used := Totals(sample().All().ToInstall())
+	if download != 18*mb || room != 33*mb || used != room {
+		t.Errorf("totals %d, %d and %d", download, room, used)
 	}
 }

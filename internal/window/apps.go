@@ -124,8 +124,8 @@ func chooseTitle(selection domain.Selection) string {
 	}
 }
 
-// totalsNote says what the ticked apps take (FR-065) and what that leaves free (FR-137), with idle for
-// when no box is ticked.
+// totalsNote says what the ticked apps take (FR-065), also once they are used (FR-140). It says what that
+// leaves free (FR-137), with idle for when no box is ticked.
 func totalsNote(selection domain.Selection, free int64, idle string) string {
 	chosen := selection.ToInstall()
 	if len(chosen) == 0 {
@@ -134,18 +134,27 @@ func totalsNote(selection domain.Selection, free int64, idle string) string {
 		}
 		return idle
 	}
-	download, room := domain.Totals(chosen)
+	download, room, used := domain.Totals(chosen)
 	short := application.NoRoom{}
 	if errors.As(application.Fits(free, chosen), &short) {
 		return fmt.Sprintf("%s: not enough room on the tablet, %s are missing.", count(len(chosen), "app"), application.Size(short.Short()))
 	}
 	left := selection.Leaves(free)
-	note := fmt.Sprintf("%s: %s to download. The apps themselves take %s; %s stay free.",
-		count(len(chosen), "app"), application.Size(download), application.Size(room), application.Spare(left))
+	takes, then := application.Size(room), ""
+	if used > room {
+		takes, then = onceUsed(room, used), " after that"
+	}
+	note := fmt.Sprintf("%s: %s to download. The apps themselves take %s; %s stay free%s.",
+		count(len(chosen), "app"), application.Size(download), takes, application.Spare(left), then)
 	if application.IsLittle(left) {
 		note += " That is little: an app that saves what you read needs room for anything new."
 	}
 	return note
+}
+
+// onceUsed words what an app takes when it is installed and what it takes for good.
+func onceUsed(room, used int64) string {
+	return application.Size(room) + ", " + application.Size(used) + " once used"
 }
 
 func count(n int, thing string) string {
@@ -162,6 +171,9 @@ func appRow(r domain.Row) Row {
 	switch r.State {
 	case domain.NotInstalled:
 		size := application.Size(r.App.Room)
+		if r.App.FirstUse > 0 {
+			size = onceUsed(r.App.Room, r.App.Room+r.App.FirstUse)
+		}
 		if r.App.Grows {
 			size += ", grows with use"
 		}
@@ -298,7 +310,7 @@ func (s *Session) oneApp(r domain.Row, back screen) screen {
 		ways := []way{{action("back", "Back"), back}, {risky("remove", "Remove"), s.remove([]domain.App{r.App}, s.oneApp(r, back), back)}}
 		words := []string{"*Remove* takes the app off the tablet. It asks first."}
 		if application.WorthClearing(r.Takes.Saved) {
-			words = append(words, "*Clear what it saved* frees the room of what it has fetched. The app, your notes and your settings stay. It asks first.")
+			words = append(words, "*Clear what it saved* frees the room of what it keeps for itself. The app, your notes and your settings stay. It asks first.")
 			ways = append(ways, way{risky("clear", "Clear what it saved"), s.clear(r.App, r.Takes.Saved, s.oneApp(r, back))})
 		}
 		if r.State != domain.NewerOnTablet {
@@ -306,15 +318,19 @@ func (s *Session) oneApp(r domain.Row, back screen) screen {
 				scene.Lead += " Version " + r.App.Version + " is ready."
 			}
 			words = append([]string{"*Repair* installs the app again and leaves your notes alone."}, words...)
-			ways = append(ways, way{goAhead("repair", "Repair"), s.install([]domain.App{r.App}, application.Settings{})})
+			ways = append(ways, way{goAhead("repair", "Repair"), s.install([]domain.App{r.Coming()}, application.Settings{})})
 		}
 		scene.Boxes = []Box{{Lines: words}}
 		if r.Takes.Total() > 0 {
-			scene.Boxes = append(scene.Boxes, Box{Title: "What it takes on the tablet", Lines: []string{
+			takes := []string{
 				"*The app itself:* " + application.Taken(r.Takes.App) + ".",
-				"*What it has fetched and saved:* " + application.Taken(r.Takes.Saved) + ".",
+				"*What it has saved:* " + application.Taken(r.Takes.Saved) + ".",
 				"*Your notes and settings:* " + application.Taken(r.Takes.Own) + ".",
-			}})
+			}
+			if more := r.Coming().FirstUse; more > 0 {
+				takes = append(takes, "*Still to come:* "+application.Size(more)+", which it writes when it first needs it.")
+			}
+			scene.Boxes = append(scene.Boxes, Box{Title: "What it takes on the tablet", Lines: takes})
 		}
 		return s.offer(ctx, scene, ways...)
 	}

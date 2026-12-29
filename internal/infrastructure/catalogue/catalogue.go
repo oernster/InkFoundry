@@ -23,6 +23,7 @@ type app struct {
 	Icon       string `json:"icon"`
 	Package    file   `json:"package"`
 	Room       int64  `json:"room"`
+	FirstUse   int64  `json:"firstUse,omitempty"`
 	NeedsPlace bool   `json:"needsPlace,omitempty"`
 	Grows      bool   `json:"grows,omitempty"`
 }
@@ -63,7 +64,7 @@ func Read(text []byte) (domain.Catalogue, error) {
 	}
 	for _, a := range w.Apps {
 		c.Apps = append(c.Apps, domain.App{ID: a.ID, Name: a.Name, Line: a.Line, Version: a.Version, Icon: a.Icon,
-			Package: domain.File(a.Package), Room: a.Room, NeedsPlace: a.NeedsPlace, Grows: a.Grows})
+			Package: domain.File(a.Package), Room: a.Room, FirstUse: a.FirstUse, NeedsPlace: a.NeedsPlace, Grows: a.Grows})
 	}
 	if err := c.Check(); err != nil {
 		return domain.Catalogue{}, err
@@ -83,7 +84,7 @@ func Write(c domain.Catalogue) ([]byte, error) {
 	}
 	for _, a := range c.Apps {
 		w.Apps = append(w.Apps, app{ID: a.ID, Name: a.Name, Line: a.Line, Version: a.Version, Icon: a.Icon,
-			Package: file(a.Package), Room: a.Room, NeedsPlace: a.NeedsPlace, Grows: a.Grows})
+			Package: file(a.Package), Room: a.Room, FirstUse: a.FirstUse, NeedsPlace: a.NeedsPlace, Grows: a.Grows})
 	}
 	return json.MarshalIndent(w, "", "  ")
 }

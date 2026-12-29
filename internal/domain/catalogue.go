@@ -31,6 +31,9 @@ type App struct {
 	Package File
 	// Room is what it takes on the tablet, in bytes.
 	Room int64
+	// FirstUse is what it writes besides when it is first used, once, in bytes: a program it
+	// carries packed (FR-140). It needs no Wi-Fi for that.
+	FirstUse int64
 	// NeedsPlace is true of an app that must be told where it is (FR-090).
 	NeedsPlace bool
 	// Grows is true of an app that saves much of what it fetches, so that its own size is only the
@@ -144,6 +147,9 @@ func (a App) check() error {
 	}
 	if a.Room <= 0 {
 		return fmt.Errorf("%s states no size on the tablet", a.ID)
+	}
+	if a.FirstUse < 0 {
+		return fmt.Errorf("%s states less than nothing for its first use", a.ID)
 	}
 	if _, err := versionParts(a.Version); err != nil {
 		return fmt.Errorf("%s: %w", a.ID, err)

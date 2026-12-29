@@ -404,13 +404,23 @@ Verified by: `internal/domain/selection_test.go::TestTheRoomThatIsLeft`,
 `internal/window/later_test.go::TestTheRoomLeft`
 
 **FR-136 All that an app takes.** The size of an app on the tablet shall be measured there: the
-app, what it has fetched and saved, the notes and settings. More shall show the three apart. When an
+app, what it has saved, the notes and settings. More shall show the three apart. When an
 app cannot be measured, the list shall open all the same and its row shall show no size. Where the
 catalogue marks an app as one that grows, the row of an app that is not installed shall say so beside
 its size.
 Verified by: `internal/infrastructure/tablet/read_test.go::TestWhatAnAppTakes`,
 `internal/window/later_test.go::TestALaterVisit`,
 `internal/window/failing_test.go::TestAppsThatCannotBeMeasured`
+
+**FR-140 Room for a first use.** Where the catalogue states what an app writes when it is first used,
+the window shall count that wherever it says what the app will take: in the row of an app that is not
+installed, in the total, in the room that is left and in the check for enough room. More shall say what
+is still to come. Once an app has saved that much, it shall not be counted again.
+Acceptance: an app of 88.8 MB that writes 100.5 MB reads "89 MB, 190 MB once used".
+Verified by: `internal/domain/firstuse_test.go::TestWhatAFirstUseTakes`,
+`internal/window/firstuse_test.go::TestAnAppThatWritesOnItsFirstUse`,
+`internal/window/firstuse_test.go::TestNoRoomForAFirstUse`,
+`internal/window/firstuse_test.go::TestARepairAfterTheFirstUse`
 
 **FR-066 Not enough room.** If the tablet has less free room than the selection
 needs, besides 100 MB that are kept free, then the install service shall change nothing and say how
@@ -484,11 +494,12 @@ and settings", the install service shall ask once more, name what is lost, then
 delete the app's notes and cache.
 Verified by: `internal/application/remove_test.go::TestNotesNeedASecondYes`
 
-**FR-138 Clear what an app has saved.** Where an app on the tablet has saved 1 MB or more of what it
-fetched, More shall offer to clear that. When the user confirms, the install service shall delete it
+**FR-138 Clear what an app has saved.** Where an app on the tablet has saved 1 MB or more besides
+itself, More shall offer to clear that. When the user confirms, the install service shall delete it
 and keep the app, its notes and its settings. The question shall say how much is freed, what stays and
-that the app needs Wi-Fi to fetch things again. If the app is open, then it shall be closed first (FR-071).
+how the app gets it back: over Wi-Fi where it fetches things, without where it writes them itself. If the app is open, then it shall be closed first (FR-071).
 Verified by: `internal/application/clear_test.go::TestClearingWhatAnAppSaved`,
+`internal/application/clear_test.go::TestWhatClearingIsSaidToDo`,
 `internal/infrastructure/tablet/apps_test.go::TestRemovingKeepsTheNotes`,
 `internal/window/clear_test.go::TestClearingWhatAnAppSaved`
 

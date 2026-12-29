@@ -1,6 +1,7 @@
 package application_test
 
 import (
+	"strings"
 	"testing"
 
 	"inkfoundry/internal/application"
@@ -44,5 +45,23 @@ func TestClearingThatDoesNotWork(t *testing.T) {
 		v := w.installer.Clear(t.Context(), l, app, &user{answer: func(domain.App) application.Choice { return application.ChoiceStop }})
 		same(t, name+": it worked", v.Good, false)
 		same(t, name+": changes to the tablet", len(w.tablet.Journal())-changes, 0)
+	}
+}
+
+// TestWhatClearingIsSaidToDo is FR-138: Wi-Fi is named only where it may be needed.
+func TestWhatClearingIsSaidToDo(t *testing.T) {
+	t.Parallel()
+	for _, c := range []struct {
+		app         domain.App
+		goes, after string
+	}{
+		{domain.App{Grows: true, FirstUse: 1}, "articles and pictures", "it needs Wi-Fi to show those things again"},
+		{domain.App{FirstUse: 1}, "wrote for itself", "It needs no Wi-Fi for that"},
+		{domain.App{}, "saved for itself", "If it had fetched that, it needs Wi-Fi"},
+	} {
+		words := application.SavedBy(c.app)
+		if !strings.Contains(words.Goes, c.goes) || !strings.Contains(words.Stays, "your settings") || !strings.Contains(words.Afterwards, c.after) {
+			t.Errorf("%+v is told %+v", c.app, words)
+		}
 	}
 }

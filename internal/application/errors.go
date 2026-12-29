@@ -72,9 +72,10 @@ func (e NoRoom) Error() string {
 }
 
 // Fits tells whether the tablet has room for some apps, NoRoom when it has not. An update stands beside the
-// app it replaces until the two are swapped, so what that one takes is not counted on.
+// app it replaces until the two are swapped, so what that one takes is not counted on. What an app writes
+// on its first use is counted: it could otherwise be installed and then not be used (FR-140).
 func Fits(free int64, apps []domain.App) error {
-	if _, needed := domain.Totals(apps); needed+keptFree > free {
+	if _, _, needed := domain.Totals(apps); needed+keptFree > free {
 		return NoRoom{Needed: needed, Free: free}
 	}
 	return nil

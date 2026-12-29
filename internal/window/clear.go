@@ -11,14 +11,15 @@ import (
 
 // clear asks before anything goes (FR-138).
 func (s *Session) clear(app domain.App, saved int64, back screen) screen {
+	words := application.SavedBy(app)
 	return func(ctx context.Context) screen {
 		return s.offer(ctx, Scene{
 			Screen: screenPlain, Title: "Clear what " + app.Name + " has saved?",
 			Lead: "This frees " + application.Taken(saved) + " on the tablet.",
 			Boxes: []Box{{Lines: []string{
-				"*Goes:* what it has fetched to show you, such as articles and pictures, with its log.",
-				"*Stays:* the app, your handwritten notes, your bookmarks and your settings.",
-				"*Afterwards:* it needs Wi-Fi to show those things again. It fetches them as they are then, which may differ from what you read before.",
+				"*Goes:* " + words.Goes,
+				"*Stays:* " + words.Stays,
+				"*Afterwards:* " + words.Afterwards,
 			}}},
 		}, way{action("cancel", "Cancel"), back}, way{risky("clear", "Clear it"), s.clearing(app)})
 	}

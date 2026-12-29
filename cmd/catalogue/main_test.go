@@ -109,7 +109,7 @@ func published(t *testing.T) (github, string) {
 		"preparation": [{"software": ["3.29"],
 			"xovi": {"url": "https://example.com/xovi", "sha256": "%s", "size": 4},
 			"appLoad": {"url": "https://example.com/appload", "sha256": "%s", "size": 7}}],
-		"apps": [{"id": "sample", "repository": "owner/Sample", "line": "A sample.", "needsPlace": true, "grows": true}]}`,
+		"apps": [{"id": "sample", "repository": "owner/Sample", "line": "A sample.", "needsPlace": true, "firstUse": 7, "grows": true}]}`,
 		sum([]byte("xovi")), sum([]byte("appload")))
 }
 
@@ -159,7 +159,7 @@ func TestWrittenFromWhatIsPublished(t *testing.T) {
 	body := g["https://example.com/owner/Sample/"+file]
 	want := domain.File{URL: "https://example.com/owner/Sample/" + file, SHA256: sum(body), Size: int64(len(body))}
 	room := int64(len("a program") + len(manifest) + len("the licence") + len(picture(t, side, side)))
-	if a := c.Apps[0]; a.Name != "Sample" || a.Version != "1.2.3" || a.Line != "A sample." || !a.NeedsPlace || !a.Grows || a.Package != want || a.Room != room {
+	if a := c.Apps[0]; a.Name != "Sample" || a.Version != "1.2.3" || a.Line != "A sample." || !a.NeedsPlace || !a.Grows || a.FirstUse != 7 || a.Package != want || a.Room != room {
 		t.Errorf("got %+v, want %+v and %d bytes of room", a, want, room)
 	}
 	raw, err := base64.StdEncoding.DecodeString(strings.TrimPrefix(c.Apps[0].Icon, dataAddress))

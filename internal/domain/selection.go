@@ -49,6 +49,16 @@ type Row struct {
 	Takes Footprint
 }
 
+// Coming is the app as installing it brings it: what its first use writes is not to come any more
+// once the app has saved that much (FR-140).
+func (r Row) Coming() App {
+	app := r.App
+	if r.Takes.Saved >= app.FirstUse {
+		app.FirstUse = 0
+	}
+	return app
+}
+
 // Selection is the list of apps with its boxes. It is never changed: each
 // choice gives a new one.
 type Selection struct {
@@ -158,30 +168,31 @@ func (s Selection) ToInstall() []App {
 	var apps []App
 	for _, r := range s.rows {
 		if r.Ticked && (r.State == NotInstalled || r.State == UpdateReady) {
-			apps = append(apps, r.App)
+			apps = append(apps, r.Coming())
 		}
 	}
 	return apps
 }
 
-// Leaves is what stays free of the tablet's free bytes once the ticked apps are in place: an update
-// gives back what the app before it took.
+// Leaves is what stays free of the tablet's free bytes once the ticked apps are in place and used: an
+// update gives back what the app before it took.
 func (s Selection) Leaves(free int64) int64 {
-	_, room := Totals(s.ToInstall())
+	_, _, used := Totals(s.ToInstall())
 	for _, r := range s.rows {
 		if r.Ticked && r.State == UpdateReady {
 			free += r.Takes.App
 		}
 	}
-	return free - room
+	return free - used
 }
 
-// Totals are the bytes to download and the bytes needed on the tablet for some
-// apps (FR-065).
-func Totals(apps []App) (download, room int64) {
+// Totals are the bytes to download for some apps, the bytes they need on the tablet (FR-065) and
+// those they need once each has been used (FR-140).
+func Totals(apps []App) (download, room, used int64) {
 	for _, a := range apps {
 		download += a.Package.Size
 		room += a.Room
+		used += a.Room + a.FirstUse
 	}
-	return download, room
+	return download, room, used
 }

@@ -54,6 +54,8 @@ type sources struct {
 		Line       string `json:"line"`
 		NeedsPlace bool   `json:"needsPlace"`
 		Grows      bool   `json:"grows"`
+		// FirstUse is in bytes. A package does not tell it, so it is stated here (FR-140).
+		FirstUse int64 `json:"firstUse"`
 	} `json:"apps"`
 }
 
@@ -158,9 +160,9 @@ func (p publisher) publish(ctx context.Context, text []byte) ([]byte, error) {
 		if app.Line = one.Line; app.Line == "" {
 			return nil, fmt.Errorf("%s: the sources say nothing about it", one.ID)
 		}
-		app.NeedsPlace, app.Grows = one.NeedsPlace, one.Grows
+		app.NeedsPlace, app.Grows, app.FirstUse = one.NeedsPlace, one.Grows, one.FirstUse
 		c.Apps = append(c.Apps, app)
-		p.say(fmt.Sprintf("%s %s: %d bytes to fetch, %d on the tablet", app.Name, app.Version, app.Package.Size, app.Room))
+		p.say(fmt.Sprintf("%s %s: %d bytes to fetch, %d on the tablet, %d more on first use", app.Name, app.Version, app.Package.Size, app.Room, app.FirstUse))
 	}
 	list, err := catalogue.Write(c)
 	if err == nil && len(list) > web.MaxCatalogue {

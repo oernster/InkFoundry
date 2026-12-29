@@ -154,6 +154,15 @@ The list writes itself. A GitHub job in the paperdev.ink repository runs the com
 hour, commits the list when a release has changed and has the site built. Its Actions page starts it
 at once. A new app needs one line in `sources.json`, which can be there before its first release.
 
+Two words there keep an app's size honest:
+
+- `"grows": true` for an app that saves much of what it fetches.
+- `"firstUse": <bytes>` for one that writes more of itself when it is first used, such as a program it
+  carries packed. It is what stays on the tablet besides the unpacked package.
+
+The command refuses a word it does not know, so a new one has to be on InkFoundry's main branch before
+`sources.json` uses it. An InkFoundry from before 1.16.0 passes over `firstUse` and shows the size without it.
+
 The same by hand:
 
 ```powershell
