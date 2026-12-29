@@ -17,8 +17,10 @@ type Scene struct {
 	// Note stands at the foot, beside the buttons.
 	Note    string   `json:"note"`
 	Actions []Action `json:"actions"`
-	// Wait is true after the user tried to close the window when it must stay open (FR-113).
-	Wait bool `json:"wait"`
+	// Wait says why the window stays open, once the user tried to close it when it must not (FR-113).
+	Wait string `json:"wait"`
+	// Setup is true in the setup program, whose header offers the licence and no more.
+	Setup bool `json:"setup"`
 
 	Guide   *Guide   `json:"guide,omitempty"`
 	Choices []Box    `json:"choices,omitempty"`
@@ -29,8 +31,9 @@ type Scene struct {
 	Change  *Change  `json:"change,omitempty"`
 	List    *List    `json:"list,omitempty"`
 	Tick    *Tick    `json:"tick,omitempty"`
-	// Options are boxes of which one is chosen.
+	// Options are boxes of which one is chosen; Ticks are boxes of which any may be.
 	Options  []Tick    `json:"options,omitempty"`
+	Ticks    []Tick    `json:"ticks,omitempty"`
 	Progress *Progress `json:"progress,omitempty"`
 	Verdict  *Verdict  `json:"verdict,omitempty"`
 	Facts    []Fact    `json:"facts,omitempty"`

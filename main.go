@@ -7,22 +7,19 @@ package main
 import (
 	"context"
 	"crypto/rand"
-	"embed"
 	"errors"
-	"fmt"
 	"os"
 	"path/filepath"
 	"time"
 
-	"github.com/wailsapp/wails/v2"
-	"github.com/wailsapp/wails/v2/pkg/options"
-	"github.com/wailsapp/wails/v2/pkg/options/assetserver"
-	"github.com/wailsapp/wails/v2/pkg/options/windows"
-
+	"inkfoundry/frontend"
 	"inkfoundry/internal/application"
+	"inkfoundry/internal/bridge"
+	"inkfoundry/internal/infrastructure/home"
 	"inkfoundry/internal/infrastructure/keystore"
 	"inkfoundry/internal/infrastructure/machine"
 	"inkfoundry/internal/infrastructure/program"
+	"inkfoundry/internal/infrastructure/setup"
 	"inkfoundry/internal/infrastructure/steplog"
 	"inkfoundry/internal/infrastructure/tablet"
 	"inkfoundry/internal/infrastructure/tablets"
@@ -30,14 +27,10 @@ import (
 	"inkfoundry/internal/window"
 )
 
-//go:embed all:frontend/dist
-var page embed.FS
-
 // version is set by the build from the VERSION file; -X reaches a variable, never a constant.
 var version = "0.0.0-dev"
 
 const (
-	product = "InkFoundry"
 	// instance names the one running InkFoundry: two would change one tablet at the same time.
 	instance = "dev.paperdev.inkfoundry"
 	// catalogueAddress is where the published list of apps is.
@@ -57,8 +50,8 @@ const (
 func main() {
 	// First of all: the one before still has the log and the window's folder open.
 	waited := program.Await(os.Args[1:], handover)
-	home, fault := homeFolder()
-	logFile := filepath.Join(home, product+".log")
+	folder, fault := home.Folder()
+	logFile := filepath.Join(folder, home.Product+".log")
 	log, err := steplog.Open(logFile, machine.Clock{}.Now)
 	if err == nil {
 		err = log.Keep()
@@ -67,7 +60,7 @@ func main() {
 		// The program works without a log, so nobody is stopped for one.
 		logFile = ""
 	}
-	log.Line(product + " " + version + " started")
+	log.Line(home.Product + " " + version + " started")
 	own, err := program.Running()
 	if err == nil {
 		err = own.Tidy()
@@ -75,35 +68,28 @@ func main() {
 	if err = errors.Join(waited, err); err != nil {
 		log.Line("after an update: " + err.Error())
 	}
-	app := newApp(home, logFile, fault, log, own)
-	if err := open(app, home); err != nil {
+	if err := setup.Amend(own.Path, version); err != nil {
+		log.Line("Windows may list an older version: " + err.Error())
+	}
+	app := newApp(folder, logFile, fault, log, own)
+	if err := open(app, folder); err != nil {
 		log.Line("the window ended badly: " + err.Error())
 	}
-	log.Line(product + " ended")
+	log.Line(home.Product + " ended")
 	// What could not be closed cannot be told anywhere either: the log was the place for it.
 	_ = log.Close()
 }
 
-// homeFolder is the one folder InkFoundry writes in, private to the user. When there is none the
-// window opens all the same and says so.
-func homeFolder() (string, error) {
-	local, err := os.UserCacheDir()
-	if err != nil {
-		return filepath.Join(os.TempDir(), product), fmt.Errorf("windows names no folder for its data: %w", err)
-	}
-	return filepath.Join(local, product), nil
-}
-
 // newApp makes every part and joins them.
-func newApp(home, logFile string, fault error, log application.Log, own program.File) *App {
+func newApp(folder, logFile string, fault error, log application.Log, own program.File) *App {
 	client := web.NewClient(nil)
-	downloads := web.Downloads{Client: client, Folder: filepath.Join(home, "downloads")}
+	downloads := web.Downloads{Client: client, Folder: filepath.Join(folder, "downloads")}
 	connector := application.Connector{
-		Dialer: tablet.NewDialer(log), Keys: keystore.Store{Path: filepath.Join(home, "key")},
-		Known: tablets.Store{Path: filepath.Join(home, "tablets.json")}, Clock: machine.Clock{}, Log: log,
+		Dialer: tablet.NewDialer(log), Keys: keystore.Store{Path: filepath.Join(folder, "key")},
+		Known: tablets.Store{Path: filepath.Join(folder, "tablets.json")}, Clock: machine.Clock{}, Log: log,
 	}
-	app := &App{log: log, ended: make(chan struct{})}
-	app.session = window.NewSession(window.Parts{
+	shown := &bridge.Window{Log: log}
+	shown.Session = window.NewSession(window.Parts{
 		Finder:    application.Finder{Connector: connector, Networks: machine.Networks{}},
 		Preparer:  application.Preparer{Connector: connector, Downloads: downloads, Work: &application.Work{}, Run: rand.Text},
 		Installer: application.Installer{Downloads: downloads, Log: log},
@@ -112,22 +98,14 @@ func newApp(home, logFile string, fault error, log application.Log, own program.
 		Places:    web.NewPlaces(client), Log: log, LogFile: logFile, Version: version, Fault: fault,
 		Idle: func(ctx context.Context) error { return machine.Clock{}.Sleep(ctx, idleTime) },
 		Slow: func(ctx context.Context) error { return machine.Clock{}.Sleep(ctx, slowTime) },
-		Show: app.show, Open: app.browse, Quit: app.quit,
+		Show: shown.Show, Open: shown.Browse, Quit: shown.Quit,
 	})
-	return app
+	return &App{Page: shown.Page(), window: shown}
 }
 
-func open(app *App, home string) error {
-	return wails.Run(&options.App{
-		Title: product, Width: windowWidth, Height: windowHeight, MinWidth: windowMinWidth, MinHeight: windowMinHeight,
-		AssetServer:   &assetserver.Options{Assets: page},
-		OnStartup:     app.startup,
-		OnBeforeClose: app.beforeClose,
-		OnShutdown:    app.shutdown,
-		Bind:          []any{app},
-		SingleInstanceLock: &options.SingleInstanceLock{
-			UniqueId: instance, OnSecondInstanceLaunch: func(options.SecondInstanceData) { app.comeForward() },
-		},
-		Windows: &windows.Options{WebviewUserDataPath: filepath.Join(home, "window")},
+func open(app *App, folder string) error {
+	return app.window.Open(frontend.Page, bridge.Frame{
+		Title: home.Product, Width: windowWidth, Height: windowHeight, MinWidth: windowMinWidth, MinHeight: windowMinHeight,
+		Instance: instance, Folder: filepath.Join(folder, "window"), Bound: app,
 	})
 }

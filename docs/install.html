@@ -45,9 +45,9 @@
   <h1 class="section-title">How it goes.</h1>
   <p class="section-sub">You need a Windows 10 or 11 computer, a reMarkable Paper Pro and its USB-C cable. The cable is for the first visit only.</p>
   <ol class="steps">
-    <li><strong>Download InkFoundry.exe</strong> from the <a href="https://github.com/oernster/InkFoundry/releases/latest">latest release</a>. It is the
-      whole program: nothing is installed on your computer. Keep it where you like: it updates itself when you say so.</li>
-    <li><strong>Run it.</strong> Windows may say that it protected your PC, as it does for a program it has not seen
+    <li><strong>Download InkFoundrySetup.exe</strong> from the <a href="https://github.com/oernster/InkFoundry/releases/latest">latest release</a>.</li>
+    <li><strong>Run it and press Install.</strong> It installs for your Windows account only, so no administrator is
+      asked for. Then press Open InkFoundry. Windows may say that it protected your PC, as it does for a program it has not seen
       often: InkFoundry is not signed. Choose More info, then Run anyway:
       <a href="https://ernster.dev/windows-smartscreen.html">why that is</a>. The release page shows the file's SHA-256
       if you would like to compare it first.</li>
@@ -100,7 +100,11 @@
       </div>
       <div class="feat">
         <h3>On your computer</h3>
-        <p>Its key, encrypted for your Windows account, the tablets it knows and its log are in <code class="inline">%LOCALAPPDATA%\InkFoundry</code>. Forget this computer removes the key from the tablet as well.</p>
+        <p>The program is in <code class="inline">%LOCALAPPDATA%\Programs\InkFoundry</code>. Its key, encrypted for your Windows account, the tablets it knows and its log are in <code class="inline">%LOCALAPPDATA%\InkFoundry</code>. Forget this computer removes the key from the tablet as well.</p>
+      </div>
+      <div class="feat">
+        <h3>To repair or uninstall InkFoundry</h3>
+        <p>Find it under Installed apps in Windows' settings. Uninstalling leaves your tablet's apps as they are and keeps what InkFoundry knows of the tablet, unless you tick the box that deletes it.</p>
       </div>
       <div class="feat">
         <h3>If something goes wrong</h3>

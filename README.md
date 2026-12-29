@@ -49,6 +49,8 @@ Site: [ernster.dev/InkFoundry](https://ernster.dev/InkFoundry/)
   one press updates them all.
 - **Checks for updates.** The top of the window shows its version, whether that is the
   latest and how many apps have an update. Check for updates looks again for both.
+- **Installs like any Windows program**, for your account only: no administrator is
+  asked for. Windows lists it, where it can be repaired or uninstalled.
 - **Updates itself.** When a newer InkFoundry is out, one press downloads it, checks it,
   puts it in place and opens it.
 - **Removes** one app or several at once. Notes are kept unless you ask twice.
@@ -69,14 +71,20 @@ Site: [ernster.dev/InkFoundry](https://ernster.dev/InkFoundry/)
 
 ## Run it
 
-Download `InkFoundry.exe` from the
+Download `InkFoundrySetup.exe` from the
 [latest release](https://github.com/oernster/InkFoundry/releases/latest) and run it.
-It is the whole program; nothing is installed on the computer. It needs Windows 10
-or 11 on x64 with the WebView2 runtime, which Windows 11 includes.
+It puts InkFoundry in `%LOCALAPPDATA%\Programs\InkFoundry`, in the Start menu and on
+the desktop if you like. It needs Windows 10 or 11 on x64 with the WebView2 runtime,
+which Windows 11 includes.
 
-It writes only to `%LOCALAPPDATA%\InkFoundry`: its key, the tablets it knows and
-`InkFoundry.log`. An update you ask for also replaces the program itself. To be rid of it, press Tablet, then Forget, then delete the
-program and that folder.
+The release also has `InkFoundry.exe`, which is what an installed InkFoundry fetches to
+update itself. If you ran an older version from that file, run the setup once: it finds
+your tablet and its key where they are; the file can then be deleted.
+
+What InkFoundry knows is in `%LOCALAPPDATA%\InkFoundry`: its key, the tablets it has met
+and `InkFoundry.log`. To be rid of it, press Tablet, then Forget, which takes the key off
+the tablet. Then uninstall InkFoundry in Windows' settings and tick the box that deletes
+what it knows.
 
 ## Stack
 
@@ -94,8 +102,8 @@ program and that folder.
 ./build.ps1
 ```
 
-That runs the whole gate, then writes `build/bin/InkFoundry.exe`. The gate alone is
-`./test.ps1`.
+That runs the whole gate, then writes `InkFoundrySetup.exe` and `InkFoundry.exe` to
+`build/bin`. The gate alone is `./test.ps1`.
 
 ## Documents
 
@@ -132,6 +140,6 @@ A place for InkBoard is looked up at **Open-Meteo**, **postcodes.io** and
 The way of preparing the tablet follows **remagic** by Maxime (MIT).
 
 Built with **Wails** by Lea Anthony (MIT), Go's **crypto** and **sys** libraries
-(BSD-3-Clause) and **React** by Meta (MIT).
+(BSD-3-Clause), **go-ole** by Yasuhiro Matsumoto (MIT) and **React** by Meta (MIT).
 
 InkFoundry is not made or endorsed by reMarkable.

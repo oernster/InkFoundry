@@ -32,7 +32,7 @@ frontend/dist/
 frontend/coverage/
 frontend/package-lock.json
 frontend/package.json.md5
-frontend/wailsjs/
+wailsjs/
 /package-lock.json
 # The program and the files build.ps1 writes for it
 build/

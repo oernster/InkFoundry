@@ -10,7 +10,8 @@ export interface Scene {
   lead: string
   note: string
   actions: Action[]
-  wait: boolean
+  wait: string
+  setup: boolean
   guide?: Guide
   choices?: Box[]
   steps?: string[]
@@ -21,6 +22,7 @@ export interface Scene {
   list?: List
   tick?: Tick
   options?: Tick[]
+  ticks?: Tick[]
   progress?: Progress
   verdict?: Verdict
   facts?: Fact[]
@@ -129,7 +131,6 @@ export interface About {
   name: string
   version: string
   by: string
-  licence: string
   credits: Credit[]
   disclaimer: string
 }

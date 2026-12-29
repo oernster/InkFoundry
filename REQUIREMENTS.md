@@ -31,7 +31,7 @@ This document is for whoever approves, builds or tests InkFoundry.
 In scope: the guide to backing up and to developer mode, the first connection
 over the USB cable, a key for each computer, access over Wi-Fi, installing xovi
 and AppLoad with their start after a restart, choosing apps, updates, repair,
-removal and InkBoard's place.
+removal, InkBoard's place and InkFoundry's own setup on the computer.
 
 Won't this time:
 
@@ -57,6 +57,7 @@ Won't this time:
 | Autostart | The service that starts AppLoad after the tablet restarts, from reMarkablePro-common. |
 | Known tablet | A tablet whose SSH identity this computer recorded over the cable. |
 | Identity | The tablet's SSH host key. |
+| Setup | InkFoundry's setup program, `InkFoundrySetup.exe`, which carries InkFoundry inside it. |
 | Stock interface | reMarkable's own interface, without xovi. |
 | Notes | What a user made in an app: handwriting, journals, collections, bookmarks and settings. |
 
@@ -69,7 +70,7 @@ Won't this time:
 | xovi and AppLoad | InkFoundry installs them itself |
 | Choosing apps | a check box for each app |
 | Where apps come from | a small program that downloads the chosen apps only |
-| Delivery | one file, which updates itself when asked; nothing to install |
+| Delivery | a setup program for one Windows account; InkFoundry then updates itself when asked (2026-12-29; before that one file with nothing to install) |
 | Technology | Go and Wails v2, in the house setup style |
 
 ### 1.6 Proposed with the draft and approved with it
@@ -607,6 +608,59 @@ Verified by: `internal/window/update_test.go::TestCheckingForUpdates`
 InkFoundry shall refuse to update itself and say why.
 Verified by: `internal/window/update_test.go::TestNoUpdateInTheMiddleOfWork`
 
+### 3.11 Setup
+
+**FR-121 One reading decides.** When setup starts, it shall read once which InkFoundry
+Windows lists and offer what follows from that: to install, to update, to go back to an
+older version or to manage the one that is there. When Windows was asked to uninstall,
+it shall offer that alone. A version it cannot read is offered an install.
+Verified by: `internal/domain/setup_test.go::TestEverySetupRoute`
+
+**FR-122 Install.** When the user presses the button that puts a version on the computer,
+setup shall put InkFoundry in the Windows account's own program folder, keep a copy of
+itself there, list InkFoundry in Windows with that version, then make the shortcuts that
+are ticked and remove the others. The boxes shall open on what is already there; a first
+install offers the Start menu ticked and the desktop not.
+Verified by: `internal/application/setup_test.go::TestInstalling`,
+`internal/window/setup_test.go::TestAFirstInstall`,
+`internal/infrastructure/setup/setup_windows_test.go::TestInstallingAndUninstalling`
+
+**FR-123 Manage.** While the listed version is the one setup carries, setup shall offer to
+repair it, to uninstall it and to change its shortcuts, where a box acts at once. If a
+shortcut cannot be changed, then its box shall go back and the page shall say so.
+Verified by: `internal/window/setup_test.go::TestManaging`
+
+**FR-124 A setup that InkFoundry outran.** While the copy of setup that InkFoundry keeps is
+older than InkFoundry itself, it shall offer the page with the newest setup in place of a
+repair, since its own InkFoundry is older.
+Verified by: `internal/window/setup_test.go::TestASetupThatInkFoundryOutran`
+
+**FR-125 InkFoundry is asked to close.** While an InkFoundry is open, setup shall change no
+file. When the user agrees, it shall ask InkFoundry to close as a click on its window's X
+does. If InkFoundry is still open after 15 seconds, then setup shall say so and leave it
+open, never end it: it may be changing the tablet (FR-113).
+Verified by: `internal/window/setup_test.go::TestInkFoundryIsAskedToClose`,
+`internal/infrastructure/setup/process_windows_test.go::TestAskingToClose`
+
+**FR-126 Uninstall.** When the user confirms, setup shall delete InkFoundry's own files, its
+shortcuts and its entry in Windows, then its folder if nothing else is in it. What it knows
+of the tablet shall stay unless the user ticks the box that deletes it.
+Verified by: `internal/application/setup_test.go::TestRemoving`,
+`internal/window/setup_test.go::TestUninstalling`,
+`internal/infrastructure/setup/setup_windows_test.go::TestNobodyElsesFileGoes`,
+`internal/infrastructure/setup/process_windows_test.go::TestSetupsOwnFileGoes`
+
+**FR-127 Windows lists the version that runs.** When the installed InkFoundry starts and
+Windows lists another version, InkFoundry shall correct the entry. A copy that stands
+elsewhere shall change nothing.
+Verified by: `internal/infrastructure/setup/setup_windows_test.go::TestWhatWindowsLists`
+
+**FR-128 A setup that fails.** If a step fails, then setup shall stop there, say what failed,
+name its log and offer to begin again. Shortcuts that cannot be made do not undo an install:
+the verdict says where InkFoundry is instead.
+Verified by: `internal/application/setup_test.go::TestSetupThatFails`,
+`internal/window/setup_test.go::TestEverySetupFailureIsSaid`
+
 ## 4. Non-functional requirements
 
 **NFR-SAFE-001 Room to go back.** For each step of the preparation there shall be
@@ -625,9 +679,10 @@ a place is asked for and the tablet. It sends no account, name or usage figure.
 **NFR-PRIV-002 The log is clean.** The log shall hold no password, private key or
 place.
 
-**NFR-USER-001 Per user.** InkFoundry shall write only under
-`%LOCALAPPDATA%\InkFoundry` and never ask for administrator rights. An update the
-user asked for (FR-089) also replaces the program's own file.
+**NFR-USER-001 Per user.** Neither InkFoundry nor setup shall ask for administrator
+rights. InkFoundry shall write only under `%LOCALAPPDATA%\InkFoundry`, its own file when
+the user asked for an update (FR-089) and its version in Windows (FR-127). Setup shall
+write only what section 5 lists.
 
 **NFR-SPEED-001 The window.** The window shall show its first screen within
 2 seconds of starting at the 95th percentile over 20 starts, whether or not a
@@ -636,7 +691,7 @@ tablet or the internet answers.
 **NFR-SPEED-002 Finding.** FR-034 shall finish within 10 seconds on one network of
 254 addresses.
 
-**NFR-SIZE-001 Small.** The program shall be no larger than 30 MB.
+**NFR-SIZE-001 Small.** InkFoundry and its setup shall each be no larger than 30 MB.
 
 **NFR-KEYS-001 Keyboard.** Every action shall be reachable by keyboard in the
 house model: a neutral start, a ring on controls only and Enter to activate.
@@ -660,6 +715,10 @@ community projects, not reMarkable's.
 | Known tablets: identity, last address, software prepared for | `%LOCALAPPDATA%\InkFoundry\tablets.json` | until forgotten |
 | Downloads | `%LOCALAPPDATA%\InkFoundry\downloads` | deleted when the operation ends |
 | The log | `%LOCALAPPDATA%\InkFoundry\InkFoundry.log` | the last 1 MiB |
+| The program and the copy of setup | `%LOCALAPPDATA%\Programs\InkFoundry` | until uninstalled |
+| The entry in Windows' list of installed apps | `HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\InkFoundry` | until uninstalled |
+| Shortcuts | the account's Start menu and desktop | until uninstalled or cleared |
+| Setup's log and its window's files | `%TEMP%\InkFoundrySetup` | until Windows or the user clears it |
 
 ## 6. Risks
 

@@ -11,7 +11,7 @@ test('About credits, gives the licence and leads back to where the user was', as
   press('Donate')
   expect(program.asked).toEqual(['about', 'donate'])
   press('Licence')
-  expect(screen.getByText('The whole licence.')).toBeTruthy()
+  expect(screen.getByText(/GNU GENERAL PUBLIC LICENSE/)).toBeTruthy()
   press('Back')
   press('Close')
   expect(screen.getByRole('heading', { name: 'Welcome' })).toBeTruthy()

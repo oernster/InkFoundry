@@ -10,7 +10,6 @@ const words: About = {
   name: 'InkFoundry',
   version: '1.0.0',
   by: 'By its author.',
-  licence: 'The whole licence.',
   credits: [{ title: 'Installed on your tablet', lines: ['one library', 'another library'] }],
   disclaimer: 'Not made or endorsed by reMarkable.',
 }
@@ -24,7 +23,7 @@ export interface Program {
   show: (scene: Scene, change?: Partial<Scene>) => void
 }
 
-export function standIn(first: Scene, licence = words.licence): Program {
+export function standIn(first: Scene): Program {
   const asked: string[] = []
   let serial = 1
   let refusal = ''
@@ -42,7 +41,7 @@ export function standIn(first: Scene, licence = words.licence): Program {
         Tick: (page, name, on) => answer(`tick ${page} [${name}] ${on}`, undefined),
         CheckForUpdates: () => answer('check', undefined),
         UpdateNow: () => answer('update', undefined),
-        About: () => answer('about', { ...words, licence }),
+        About: () => answer('about', words),
         Donate: () => answer('donate', undefined),
       },
     },

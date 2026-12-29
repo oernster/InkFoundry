@@ -119,17 +119,31 @@ func TestBothSidesOfTheWireAgree(t *testing.T) {
 	}
 }
 
+// methods are the exported ones of a type, whether it is held by pointer or by value.
+func methods(t *testing.T, file, of string) []string {
+	t.Helper()
+	var names []string
+	for _, d := range syntax(t, file).Decls {
+		f, ok := d.(*ast.FuncDecl)
+		if !ok || f.Recv == nil || !f.Name.IsExported() {
+			continue
+		}
+		held := f.Recv.List[0].Type
+		if star, ok := held.(*ast.StarExpr); ok {
+			held = star.X
+		}
+		if held.(*ast.Ident).Name == of {
+			names = append(names, f.Name.Name)
+		}
+	}
+	return names
+}
+
 // TestThePageCallsWhatIsThere compares the program's exported methods with those the page calls.
 func TestThePageCallsWhatIsThere(t *testing.T) {
 	t.Parallel()
-	var bound []string
-	for _, d := range syntax(t, "app.go").Decls {
-		if f, ok := d.(*ast.FuncDecl); ok && f.Recv != nil && f.Name.IsExported() {
-			if star, ok := f.Recv.List[0].Type.(*ast.StarExpr); ok && star.X.(*ast.Ident).Name == "App" {
-				bound = append(bound, f.Name.Name)
-			}
-		}
-	}
+	// Every window offers what Page has; InkFoundry's own adds to it.
+	bound := append(methods(t, "app.go", "App"), methods(t, "internal/bridge/bridge.go", "Page")...)
 	text, err := os.ReadFile(filepath.Join(root, "frontend", "src", "api.ts"))
 	if err != nil {
 		t.Fatal(err)

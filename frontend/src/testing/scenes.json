@@ -13,7 +13,8 @@
     "kind": ""
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "list": {
    "rows": [
     {
@@ -120,7 +121,8 @@
     "kind": "primary"
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "list": {
    "rows": [
     {
@@ -232,7 +234,8 @@
     "kind": "primary"
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "list": {
    "rows": [
     {
@@ -359,7 +362,8 @@
     "kind": "primary"
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "update": {
    "running": "1.0.0",
    "state": "latest",
@@ -374,7 +378,7 @@
   "page": 0,
   "screen": "verdict",
   "title": "Something went wrong inside InkFoundry",
-  "lead": "It is a fault of InkFoundry, not of the tablet. You can begin again.",
+  "lead": "It is a fault of InkFoundry itself, not of anything you did. You can begin again.",
   "note": "",
   "actions": [
    {
@@ -388,7 +392,8 @@
     "kind": "primary"
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "verdict": {
    "good": false,
    "log": "C:\\Logs\\InkFoundry.log"
@@ -416,7 +421,8 @@
     "kind": ""
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "choices": [
    {
     "title": "Developer mode is on",
@@ -464,7 +470,8 @@
     "kind": ""
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "drawing": "cable",
   "boxes": [
    {
@@ -502,7 +509,8 @@
     "kind": "primary"
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "boxes": [
    {
     "title": "The tablet's address on your Wi-Fi is",
@@ -543,7 +551,8 @@
     "kind": ""
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "progress": {
    "percent": 0,
    "status": "It was not at 192.168.1.50, so InkFoundry is looking for it on your network"
@@ -576,7 +585,8 @@
     "kind": "danger"
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "update": {
    "running": "1.0.0",
    "state": "latest",
@@ -605,7 +615,8 @@
     "kind": "primary"
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "update": {
    "running": "1.0.0",
    "state": "latest",
@@ -634,7 +645,8 @@
     "kind": "primary"
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "verdict": {
    "good": true,
    "log": ""
@@ -667,7 +679,8 @@
     "kind": "primary"
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "verdict": {
    "good": false,
    "log": "C:\\Logs\\InkFoundry.log"
@@ -700,7 +713,8 @@
     "kind": "primary"
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "guide": {
    "step": 1,
    "of": 8
@@ -735,7 +749,8 @@
     "kind": ""
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "guide": {
    "step": 2,
    "of": 8
@@ -780,7 +795,8 @@
     "kind": "primary"
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "guide": {
    "step": 3,
    "of": 8
@@ -819,7 +835,8 @@
     "kind": "primary"
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "guide": {
    "step": 4,
    "of": 8
@@ -858,7 +875,8 @@
     "kind": "primary"
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "guide": {
    "step": 5,
    "of": 8
@@ -896,7 +914,8 @@
     "kind": "primary"
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "guide": {
    "step": 6,
    "of": 8
@@ -935,7 +954,8 @@
     "kind": "primary"
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "guide": {
    "step": 7,
    "of": 8
@@ -974,7 +994,8 @@
     "kind": "primary"
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "guide": {
    "step": 8,
    "of": 8
@@ -1007,7 +1028,8 @@
     "kind": ""
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "progress": {
    "percent": 68,
    "status": "InkGem: copying to the tablet, 1 MB of 1 MB",
@@ -1050,7 +1072,8 @@
     "kind": "primary"
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "update": {
    "running": "1.0.0",
    "state": "latest",
@@ -1079,7 +1102,8 @@
     "kind": "primary"
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "change": {
    "from": "1.0.0",
    "to": "1.1.0"
@@ -1107,7 +1131,8 @@
     "kind": ""
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "list": {
    "rows": [
     {
@@ -1209,7 +1234,8 @@
     "kind": ""
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "boxes": [
    {
     "title": "",
@@ -1252,7 +1278,8 @@
     "kind": "primary"
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "verdict": {
    "good": false,
    "log": ""
@@ -1290,7 +1317,8 @@
     "kind": "primary"
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "update": {
    "running": "1.0.0",
    "state": "latest",
@@ -1319,7 +1347,8 @@
     "kind": "primary"
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "verdict": {
    "good": false,
    "log": "C:\\Logs\\InkFoundry.log"
@@ -1352,7 +1381,8 @@
     "kind": "primary"
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "update": {
    "running": "1.0.0",
    "state": "latest",
@@ -1381,7 +1411,8 @@
     "kind": "primary"
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "list": {
    "rows": [
     {
@@ -1437,7 +1468,8 @@
     "kind": "primary"
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "boxes": [
    {
     "title": "",
@@ -1484,7 +1516,8 @@
     "kind": "primary"
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "steps": [
    "Tap the three bars at the bottom right.",
    "Tap *Close InkGem*."
@@ -1513,7 +1546,8 @@
     "kind": ""
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "steps": [
    "On the tablet, open *Settings*, then *General*, *Help*, *About*.",
    "Tap *Copyrights and Licenses*.",
@@ -1555,7 +1589,8 @@
     "kind": ""
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "field": {
    "label": "Town or postcode",
    "value": "",
@@ -1596,7 +1631,8 @@
     "kind": "primary"
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "field": {
    "label": "Town or postcode",
    "value": "Springfield",
@@ -1646,7 +1682,8 @@
     "kind": ""
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "field": {
    "label": "Town or postcode",
    "value": "Nowhere",
@@ -1687,7 +1724,8 @@
     "kind": "primary"
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "boxes": [
    {
     "title": "What changes",
@@ -1734,7 +1772,8 @@
     "kind": "primary"
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "verdict": {
    "good": true,
    "results": [
@@ -1799,7 +1838,8 @@
     "kind": "primary"
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "verdict": {
    "good": false,
    "results": [
@@ -1848,7 +1888,8 @@
   "lead": "",
   "note": "Leave the tablet alone and the cable in",
   "actions": [],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "progress": {
    "percent": 18,
    "status": "Read the tablet's screens for AppLoad. This step takes one to two minutes.",
@@ -1907,7 +1948,8 @@
     "kind": "danger"
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "boxes": [
    {
     "title": "",
@@ -1948,7 +1990,8 @@
     "kind": "primary"
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "verdict": {
    "good": true,
    "log": ""
@@ -1970,7 +2013,8 @@
   "lead": "",
   "note": "Leave the tablet alone",
   "actions": [],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "progress": {
    "percent": 0,
    "status": "Removing the apps, AppLoad and xovi. The tablet's screen restarts."
@@ -2008,7 +2052,8 @@
     "kind": "primary"
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "list": {
    "rows": [
     {
@@ -2125,7 +2170,8 @@
     "kind": "danger"
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "tick": {
    "name": "notes",
    "label": "Delete my notes and settings for InkGem as well",
@@ -2160,7 +2206,8 @@
     "kind": "primary"
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "verdict": {
    "good": true,
    "results": [
@@ -2200,7 +2247,8 @@
     "kind": "primary"
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "verdict": {
    "good": true,
    "results": [
@@ -2245,7 +2293,8 @@
     "kind": "danger"
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "list": {
    "rows": [
     {
@@ -2372,7 +2421,8 @@
     "kind": "primary"
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "boxes": [
    {
     "title": "",
@@ -2409,7 +2459,8 @@
     "kind": "danger"
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "boxes": [
    {
     "title": "",
@@ -2447,7 +2498,8 @@
     "kind": ""
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "progress": {
    "percent": 100,
    "status": "Downloading, 1 MB of 1 MB"
@@ -2480,7 +2532,8 @@
     "kind": "primary"
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "boxes": [
    {
     "title": "What changes",
@@ -2531,7 +2584,8 @@
     "kind": ""
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "steps": [
    "On the tablet, open *Settings*, then *General*, *Help*, *About*.",
    "Tap *Copyrights and Licenses*.",
@@ -2559,6 +2613,470 @@
    "renew": ""
   }
  },
+ "setupbusy": {
+  "serial": 0,
+  "page": 0,
+  "screen": "plain",
+  "title": "InkFoundry has not closed",
+  "lead": "It may be working on the tablet, which must not be cut short. Look at its window, let it finish, then try again.",
+  "note": "",
+  "actions": [
+   {
+    "key": "back",
+    "label": "Back",
+    "kind": ""
+   },
+   {
+    "key": "again",
+    "label": "Try again",
+    "kind": "primary"
+   }
+  ],
+  "wait": "",
+  "setup": true,
+  "update": {
+   "running": "",
+   "state": "",
+   "words": "",
+   "apps": "",
+   "check": "",
+   "renew": ""
+  }
+ },
+ "setupdone": {
+  "serial": 0,
+  "page": 0,
+  "screen": "verdict",
+  "title": "InkFoundry 1.8.0 is installed",
+  "lead": "You find it in the Start menu and on the desktop. A copy of InkFoundry.exe that you downloaded before is no longer needed: you can delete it.",
+  "note": "",
+  "actions": [
+   {
+    "key": "close",
+    "label": "Close",
+    "kind": ""
+   },
+   {
+    "key": "open",
+    "label": "Open InkFoundry",
+    "kind": "primary"
+   }
+  ],
+  "wait": "",
+  "setup": true,
+  "verdict": {
+   "good": true,
+   "log": ""
+  },
+  "update": {
+   "running": "",
+   "state": "",
+   "words": "",
+   "apps": "",
+   "check": "",
+   "renew": ""
+  }
+ },
+ "setupgoback": {
+  "serial": 0,
+  "page": 0,
+  "screen": "plain",
+  "title": "Go back to an older InkFoundry",
+  "lead": "The one on this computer is newer than the one in this setup. Going back keeps your tablet and its key.",
+  "note": "",
+  "actions": [
+   {
+    "key": "close",
+    "label": "Close",
+    "kind": ""
+   },
+   {
+    "key": "remove",
+    "label": "Uninstall…",
+    "kind": ""
+   },
+   {
+    "key": "go",
+    "label": "Go back",
+    "kind": "primary"
+   }
+  ],
+  "wait": "",
+  "setup": true,
+  "change": {
+   "from": "1.9.0",
+   "to": "1.8.0"
+  },
+  "ticks": [
+   {
+    "name": "startmenu",
+    "label": "In the Start menu",
+    "on": false,
+    "warning": ""
+   },
+   {
+    "name": "desktop",
+    "label": "On the desktop",
+    "on": true,
+    "warning": ""
+   }
+  ],
+  "update": {
+   "running": "",
+   "state": "",
+   "words": "",
+   "apps": "",
+   "check": "",
+   "renew": ""
+  }
+ },
+ "setupinstall": {
+  "serial": 0,
+  "page": 0,
+  "screen": "plain",
+  "title": "Install InkFoundry",
+  "lead": "Version 1.8.0, for your Windows account only, so no administrator is needed.",
+  "note": "",
+  "actions": [
+   {
+    "key": "close",
+    "label": "Close",
+    "kind": ""
+   },
+   {
+    "key": "go",
+    "label": "Install",
+    "kind": "primary"
+   }
+  ],
+  "wait": "",
+  "setup": true,
+  "boxes": [
+   {
+    "title": "It goes in",
+    "words": "C:\\Programs\\InkFoundry",
+    "big": false,
+    "warn": false
+   }
+  ],
+  "ticks": [
+   {
+    "name": "startmenu",
+    "label": "In the Start menu",
+    "on": true,
+    "warning": ""
+   },
+   {
+    "name": "desktop",
+    "label": "On the desktop",
+    "on": false,
+    "warning": ""
+   }
+  ],
+  "update": {
+   "running": "",
+   "state": "",
+   "words": "",
+   "apps": "",
+   "check": "",
+   "renew": ""
+  }
+ },
+ "setupmanage": {
+  "serial": 0,
+  "page": 0,
+  "screen": "plain",
+  "title": "InkFoundry is installed",
+  "lead": "Version 1.8.0. Repair puts its files back as they were and keeps your tablet and its key.",
+  "note": "",
+  "actions": [
+   {
+    "key": "close",
+    "label": "Close",
+    "kind": ""
+   },
+   {
+    "key": "remove",
+    "label": "Uninstall…",
+    "kind": ""
+   },
+   {
+    "key": "go",
+    "label": "Repair",
+    "kind": "primary"
+   }
+  ],
+  "wait": "",
+  "setup": true,
+  "boxes": [
+   {
+    "title": "It is in",
+    "words": "C:\\Programs\\InkFoundry",
+    "big": false,
+    "warn": false
+   }
+  ],
+  "ticks": [
+   {
+    "name": "startmenu",
+    "label": "In the Start menu",
+    "on": true,
+    "warning": ""
+   },
+   {
+    "name": "desktop",
+    "label": "On the desktop",
+    "on": false,
+    "warning": ""
+   }
+  ],
+  "update": {
+   "running": "",
+   "state": "",
+   "words": "",
+   "apps": "",
+   "check": "",
+   "renew": ""
+  }
+ },
+ "setupopen": {
+  "serial": 0,
+  "page": 0,
+  "screen": "plain",
+  "title": "InkFoundry is open",
+  "lead": "It has to close first, which setup can ask it to do.",
+  "note": "",
+  "actions": [
+   {
+    "key": "back",
+    "label": "Back",
+    "kind": ""
+   },
+   {
+    "key": "close",
+    "label": "Close it and go on",
+    "kind": "primary"
+   }
+  ],
+  "wait": "",
+  "setup": true,
+  "update": {
+   "running": "",
+   "state": "",
+   "words": "",
+   "apps": "",
+   "check": "",
+   "renew": ""
+  }
+ },
+ "setupoutrun": {
+  "serial": 0,
+  "page": 0,
+  "screen": "plain",
+  "title": "InkFoundry is installed",
+  "lead": "InkFoundry has updated itself to version 1.9.0. This setup still has 1.8.0. To repair it, download the newest setup.",
+  "note": "",
+  "actions": [
+   {
+    "key": "close",
+    "label": "Close",
+    "kind": ""
+   },
+   {
+    "key": "remove",
+    "label": "Uninstall…",
+    "kind": ""
+   },
+   {
+    "key": "newest",
+    "label": "Open the download page",
+    "kind": "primary"
+   }
+  ],
+  "wait": "",
+  "setup": true,
+  "boxes": [
+   {
+    "title": "It is in",
+    "words": "C:\\Programs\\InkFoundry",
+    "big": false,
+    "warn": false
+   }
+  ],
+  "ticks": [
+   {
+    "name": "startmenu",
+    "label": "In the Start menu",
+    "on": false,
+    "warning": ""
+   },
+   {
+    "name": "desktop",
+    "label": "On the desktop",
+    "on": false,
+    "warning": ""
+   }
+  ],
+  "update": {
+   "running": "",
+   "state": "",
+   "words": "",
+   "apps": "",
+   "check": "",
+   "renew": ""
+  }
+ },
+ "setupremove": {
+  "serial": 0,
+  "page": 0,
+  "screen": "plain",
+  "title": "Uninstall InkFoundry?",
+  "lead": "It removes the program and its shortcuts from this computer. The apps on your tablet stay as they are.",
+  "note": "",
+  "actions": [
+   {
+    "key": "close",
+    "label": "Close",
+    "kind": ""
+   },
+   {
+    "key": "uninstall",
+    "label": "Uninstall",
+    "kind": "danger"
+   }
+  ],
+  "wait": "",
+  "setup": true,
+  "boxes": [
+   {
+    "title": "What it knows of your tablet stays, unless you tick the box",
+    "words": "The tablet itself goes on accepting this computer. To end that too, open InkFoundry first, press Tablet, then Forget.",
+    "big": false,
+    "warn": false
+   }
+  ],
+  "ticks": [
+   {
+    "name": "forget",
+    "label": "Also delete this computer's key, the tablets it knows and the log",
+    "on": false,
+    "warning": ""
+   }
+  ],
+  "update": {
+   "running": "",
+   "state": "",
+   "words": "",
+   "apps": "",
+   "check": "",
+   "renew": ""
+  }
+ },
+ "setupremoved": {
+  "serial": 0,
+  "page": 0,
+  "screen": "verdict",
+  "title": "InkFoundry is uninstalled",
+  "lead": "The key and the tablets it knows are still in C:\\Data\\InkFoundry, for another time.",
+  "note": "",
+  "actions": [
+   {
+    "key": "close",
+    "label": "Close",
+    "kind": ""
+   }
+  ],
+  "wait": "",
+  "setup": true,
+  "verdict": {
+   "good": true,
+   "log": ""
+  },
+  "update": {
+   "running": "",
+   "state": "",
+   "words": "",
+   "apps": "",
+   "check": "",
+   "renew": ""
+  }
+ },
+ "setupupdate": {
+  "serial": 0,
+  "page": 0,
+  "screen": "plain",
+  "title": "Update InkFoundry",
+  "lead": "It keeps your tablet and its key.",
+  "note": "",
+  "actions": [
+   {
+    "key": "close",
+    "label": "Close",
+    "kind": ""
+   },
+   {
+    "key": "remove",
+    "label": "Uninstall…",
+    "kind": ""
+   },
+   {
+    "key": "go",
+    "label": "Update",
+    "kind": "primary"
+   }
+  ],
+  "wait": "",
+  "setup": true,
+  "change": {
+   "from": "1.7.0",
+   "to": "1.8.0"
+  },
+  "ticks": [
+   {
+    "name": "startmenu",
+    "label": "In the Start menu",
+    "on": false,
+    "warning": ""
+   },
+   {
+    "name": "desktop",
+    "label": "On the desktop",
+    "on": true,
+    "warning": ""
+   }
+  ],
+  "update": {
+   "running": "",
+   "state": "",
+   "words": "",
+   "apps": "",
+   "check": "",
+   "renew": ""
+  }
+ },
+ "setupworking": {
+  "serial": 0,
+  "page": 0,
+  "screen": "progress",
+  "title": "Installing InkFoundry",
+  "lead": "",
+  "note": "",
+  "actions": [],
+  "wait": "",
+  "setup": true,
+  "progress": {
+   "percent": 55,
+   "status": "Keeping a copy of setup for Windows"
+  },
+  "update": {
+   "running": "",
+   "state": "",
+   "words": "",
+   "apps": "",
+   "check": "",
+   "renew": ""
+  }
+ },
  "started": {
   "serial": 0,
   "page": 0,
@@ -2578,7 +3096,8 @@
     "kind": "primary"
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "verdict": {
    "good": true,
    "log": ""
@@ -2616,7 +3135,8 @@
     "kind": "primary"
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "verdict": {
    "good": false,
    "log": ""
@@ -2644,7 +3164,8 @@
     "kind": "primary"
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "boxes": [
    {
     "title": "Forget this computer",
@@ -2714,7 +3235,8 @@
     "kind": "primary"
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "boxes": [
    {
     "title": "Forget this computer",
@@ -2777,7 +3299,8 @@
   "lead": "",
   "note": "Leave the tablet alone",
   "actions": [],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "progress": {
    "percent": 18,
    "status": "A step failed, so InkFoundry is putting the normal screen back.",
@@ -2832,7 +3355,8 @@
     "kind": ""
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "verdict": {
    "good": false,
    "log": ""
@@ -2865,7 +3389,8 @@
     "kind": "primary"
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "verdict": {
    "good": true,
    "results": [
@@ -2915,7 +3440,8 @@
     "kind": "primary"
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "verdict": {
    "good": false,
    "results": [
@@ -2955,7 +3481,8 @@
     "kind": "primary"
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "progress": {
    "percent": 0,
    "status": "Reading the tablet"
@@ -2983,7 +3510,8 @@
     "kind": ""
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "choices": [
    {
     "title": "Developer mode is on",
@@ -3036,7 +3564,8 @@
     "kind": "primary"
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "verdict": {
    "good": false,
    "log": ""
@@ -3064,7 +3593,8 @@
     "kind": "primary"
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "boxes": [
    {
     "title": "It is at",
@@ -3104,7 +3634,8 @@
     "kind": "primary"
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "verdict": {
    "good": false,
    "log": ""
@@ -3132,7 +3663,8 @@
     "kind": ""
    }
   ],
-  "wait": false,
+  "wait": "",
+  "setup": false,
   "steps": [
    "On the tablet, open *Settings*, then *General*, *Help*, *About*.",
    "Tap *Copyrights and Licenses*.",

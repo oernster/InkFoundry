@@ -57,6 +57,11 @@ The gate counts the unrun statements rather than reading the total, which rounds
   and lists that are too long.
 - **InkFoundry's own update.** A real program replaces its own file while it runs, opens
   the new one and ends; the new one waits for that, then deletes the old one.
+- **Setup.** Its conversation against a stand-in computer, with each step made to fail.
+  Then the real thing in temporary folders with a registry key of its own: install,
+  repair, uninstall, a folder that holds somebody's file, a damaged setup, the version
+  Windows lists. An InkFoundry that is open is played by the test program, with a small
+  window outside the screen that closes when asked or refuses to.
 - **The key and the log.** The key is sealed and read back through Windows; no password
   reaches a file or the log.
 - **The commands.** `cmd/package` and `cmd/catalogue` against made-up repositories and
@@ -67,8 +72,9 @@ The gate counts the unrun statements rather than reading the total, which rounds
 ## What the tests never do
 
 - Reach a real tablet or the internet.
-- Open a window or a browser.
-- Read or change the real `%LOCALAPPDATA%\InkFoundry`.
+- Open a window on the screen or a browser.
+- Read or change the real `%LOCALAPPDATA%\InkFoundry`, an installed InkFoundry or its
+  entry in Windows.
 
 ## Running part of the suite
 
@@ -87,7 +93,7 @@ go test ./internal/window -update
 
 ## Checked by hand
 
-The window on a real desktop, a real tablet and the preparation of one need a person.
+The window on a real desktop, a real install, a real tablet and the preparation of one need a person.
 They are checked in a real build. The README says what has not yet been tried.
 
 [ARCHITECTURE.md](ARCHITECTURE.md) covers why the code is shaped this way;

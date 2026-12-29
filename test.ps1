@@ -31,12 +31,12 @@ try {
 }
 
 Write-Host '== gofmt'
-$unformatted = gofmt -l (Get-Item *.go).Name cmd internal tests
+$unformatted = gofmt -l (Get-Item *.go).Name cmd frontend/page.go installer internal tests
 if ($LASTEXITCODE -ne 0 -or $unformatted) { Write-Host "FAIL: not gofmt-clean: $unformatted"; exit 1 }
 
 Step 'go vet' { go vet ./... }
 # Without these tags Wails is only a stand-in, so what ships would not be compiled here at all.
-Step 'go vet of what ships' { go vet -tags 'desktop,production' . }
+Step 'go vet of what ships' { go vet -tags 'desktop,production' . ./installer }
 Step 'staticcheck' { go run honnef.co/go/tools/cmd/staticcheck@latest ./... }
 Step 'tests' { go test -count=1 ./... }
 

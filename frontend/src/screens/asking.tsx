@@ -65,6 +65,11 @@ export function Plain(props: TypingProps) {
         ) : (
           <Option tick={scene.tick} calls={calls} />
         ))}
+      {scene.ticks && (
+        <div className="box gap" {...along}>
+          {scene.ticks.map((one) => <Option key={one.name} tick={one} calls={calls} />)}
+        </div>
+      )}
       {scene.options && (
         <fieldset className="box" {...along}>
           <legend>Several places match. Which one?</legend>

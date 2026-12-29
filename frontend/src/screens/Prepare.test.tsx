@@ -21,6 +21,6 @@ test('both versions are shown after an update of the tablet', async () => {
 
 test('a window that has to stay open says why', async () => {
   const program = await opened('preparing')
-  act(() => program.show(scenes.preparing, { wait: true }))
+  act(() => program.show(scenes.preparing, { wait: 'It can close when that is done.' }))
   expect(screen.getByRole('alert').textContent).toContain('can close when that is done')
 })

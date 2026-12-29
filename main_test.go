@@ -3,12 +3,14 @@ package main
 import (
 	"context"
 	"errors"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
 	"time"
 
+	"inkfoundry/frontend"
 	"inkfoundry/internal/infrastructure/program"
 	"inkfoundry/internal/standin"
 	"inkfoundry/internal/window"
@@ -28,12 +30,12 @@ func shown(t *testing.T, fault error) (*App, string, <-chan window.Scene) {
 	home := t.TempDir()
 	app := newApp(home, filepath.Join(home, "InkFoundry.log"), fault, quiet{}, program.File{})
 	// No test reaches the internet.
-	app.session.Catalogue = standin.Catalogue{Err: errors.New("there is no internet here")}
+	app.window.Session.Catalogue = standin.Catalogue{Err: errors.New("there is no internet here")}
 	scenes := make(chan window.Scene, 100)
-	app.session.Show = func(s window.Scene) { scenes <- s }
+	app.window.Session.Show = func(s window.Scene) { scenes <- s }
 	ctx, stop := context.WithCancel(t.Context())
 	done := make(chan struct{})
-	go func() { defer close(done); app.session.Run(ctx) }()
+	go func() { defer close(done); app.window.Session.Run(ctx) }()
 	t.Cleanup(func() {
 		stop()
 		select {
@@ -66,7 +68,7 @@ func TestAFirstStartIsAWelcome(t *testing.T) {
 	t.Parallel()
 	app, home, scenes := shown(t, nil)
 	await(t, scenes, "Welcome")
-	if app.beforeClose(t.Context()) {
+	if !app.window.Session.MayClose() {
 		t.Error("the window may not close on its first screen")
 	}
 	if left, err := os.ReadDir(home); err != nil || len(left) > 0 {
@@ -82,18 +84,22 @@ func TestAFaultAtTheStartIsShown(t *testing.T) {
 	}
 }
 
-func TestOnlyWebPagesAreOpened(t *testing.T) {
-	t.Parallel()
-	for _, address := range []string{"", "file:///C:/Windows/notepad.exe", "http://example.com", "https://", "calc.exe", "javascript:alert(1)"} {
-		if (&App{}).browse(address) == nil {
-			t.Errorf("%q was opened", address)
-		}
-	}
-}
-
 func TestTheLicenceIsCarried(t *testing.T) {
 	t.Parallel()
-	if a := about(); !strings.Contains(a.Licence, "GNU GENERAL PUBLIC LICENSE") || a.Version == "" {
-		t.Error("About has no licence or no version")
+	if about().Version == "" {
+		t.Error("About has no version")
+	}
+	// The page is built with the licence in it, which both programs then show.
+	carried := false
+	err := fs.WalkDir(frontend.Page, ".", func(path string, d fs.DirEntry, err error) error {
+		if err != nil || d.IsDir() {
+			return err
+		}
+		text, err := frontend.Page.ReadFile(path)
+		carried = carried || strings.Contains(string(text), "GNU GENERAL PUBLIC LICENSE")
+		return err
+	})
+	if err != nil || !carried {
+		t.Errorf("the page does not carry the licence (%v)", err)
 	}
 }

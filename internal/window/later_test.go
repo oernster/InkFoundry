@@ -296,7 +296,7 @@ func TestClosingTheWindow(t *testing.T) {
 	same(t, "with nothing under way", v.session.MayClose(), true)
 	ended := v.session.Preparer.Work.Changing()
 	same(t, "while the interface changes", v.session.MayClose(), false)
-	v.until("the word to wait", func(s Scene) bool { return s.Wait })
+	v.until("the word to wait", func(s Scene) bool { return s.Wait != "" })
 	ended()
 	same(t, "afterwards", v.session.MayClose(), true)
 }

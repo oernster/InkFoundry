@@ -25,15 +25,17 @@ Each is enforced by a test, not by convention.
 | The stand-in tablet is for tests only. | [`TestTheStandInIsOnlyForTests`](tests/structural/structural_test.go) |
 | No source file is over 400 lines or between 381 and 399. | [`TestModuleSize`](tests/structural/structural_test.go) |
 | No data of one particular user is in the program. | [`TestNoUserSpecificData`](tests/structural/structural_test.go) |
-| The tests REQUIREMENTS.md names for the built layers exist. | [`TestTheRequirementsTests`](tests/structural/structural_test.go) |
+| The tests REQUIREMENTS.md names exist. | [`TestTheRequirementsTests`](tests/structural/structural_test.go) |
 | Every statement of the domain, the application and the window's conversation is run by a test. | [`test.ps1`](test.ps1), run first by `build.ps1` |
 
 ## Layers
 
 ```
-main.go, app.go      puts the parts together; the bridge to the page
-frontend/            the page: draws the scene it is handed, says what was pressed
-internal/window      the conversation: which screen is next and what it says
+main.go, app.go      puts InkFoundry together
+installer/           puts the setup program together; carries InkFoundry inside it
+frontend/            the page of both: draws the scene it is handed, says what was pressed
+internal/bridge      the window of both: the page's calls in, scenes out
+internal/window      the conversations: which screen is next and what it says
 internal/application one service for each part of a visit, plus the interfaces they need
 internal/domain      rules: the route, versions, the selection, the list of apps
 internal/infrastructure/
@@ -41,20 +43,22 @@ internal/infrastructure/
     web              downloads over HTTPS
     machine          the clock and the local networks
     program          InkFoundry's own file, replaced by a newer one
+    setup            the program folder, the shortcuts and the entry in Windows
+    home             the program's name and the folder of what it knows
     keystore         this computer's key, sealed for the Windows account
     tablets          the tablets this computer has met
     pack             making and opening an app's package
     catalogue        the list of apps as JSON, read and written
     steplog          the log, on the disk before the next step begins
     files            small files written whole or not at all
-internal/standin     a tablet, a network and stores in memory, for tests
+internal/standin     a tablet, a network, stores and a computer in memory, for tests
 cmd/package          makes the packages of the apps
 cmd/catalogue        writes the published list of apps
 cmd/tabletcheck      reads the facts of a real tablet, for development
 tests/structural     the invariants above
 ```
 
-Dependencies point inwards. Only `main.go` joins the window to the infrastructure.
+Dependencies point inwards. Only the two `main.go` join the window to the infrastructure.
 
 ## How a visit runs
 
@@ -83,6 +87,11 @@ Dependencies point inwards. Only `main.go` joins the window to the infrastructur
 | A job on GitHub writes that file twice an hour | Nobody has to remember it after a release. It runs InkFoundry's own command, so the checks are the same. |
 | InkFoundry learns of its own updates from that same file | One place is asked. It states the new program's checksum, so a wrong download is refused. |
 | The running program steps aside under another name | Windows lets nobody write to a program that runs, though it may be renamed. The new one waits for the old one to end, then deletes it. |
+| Setup is a second program on InkFoundry's own page and session | One look, one keyboard and one way of holding a conversation, written once. |
+| Setup installs for one Windows account | Windows then asks for no administrator and InkFoundry may replace its own file. |
+| Setup asks InkFoundry to close and never ends it | InkFoundry may be changing a tablet, where being cut short is what everything here avoids. |
+| An installed InkFoundry fetches itself, not a setup | The update stays one checked file. It corrects the version Windows lists when it next starts. |
+| What InkFoundry knows stands apart from the program | An uninstall or a repair leaves the tablet and its key alone. |
 | xovi and AppLoad are pinned by checksum to a software version | They are replaced only after a trial, never because something newer exists. |
 | The lists' maker is InkFoundry's own code | The program that reads a package or a list also writes it, so the two cannot disagree. |
 

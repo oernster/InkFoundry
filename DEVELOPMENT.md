@@ -29,12 +29,15 @@ In order, it:
 1. Runs [`test.ps1`](TESTING.md), which also builds the page. A failure stops the
    build; there is no switch to skip it.
 2. Reads `VERSION`, which must be `major.minor.patch`.
-3. Writes the icon and the properties of the program into `build/windows`.
-4. Runs `wails build` with the version passed in through `-ldflags`.
-5. Refuses a program larger than 30 MB.
+3. Writes the icon and the properties of InkFoundry into `build/windows`, then runs
+   `wails build` with the version passed in through `-ldflags`.
+4. Compresses that InkFoundry into `installer/payload.gz` and builds the setup program
+   around it in the same way. The payload is emptied again whatever happens: it is
+   committed empty, which a test holds.
+5. Refuses either file when it is larger than 30 MB.
 
-The result is `build/bin/InkFoundry.exe`, the one file that ships. `build/` is ignored
-by git.
+Both results ship. People download `build/bin/InkFoundrySetup.exe`. An installed
+InkFoundry fetches `build/bin/InkFoundry.exe` to update itself. `build/` is ignored by git.
 
 ## Looking at a screen without a tablet
 
@@ -48,7 +51,7 @@ Then open `/preview.html` at the address it prints: all the screens on one sheet
 one with `?scene=welcome&theme=light`.
 
 Everything the program does is written to `%LOCALAPPDATA%\InkFoundry\InkFoundry.log`.
-Read it first when something looks wrong. To see what InkFoundry reads from a real
+Read it first when something looks wrong. Setup's is `%TEMP%\InkFoundrySetup\InkFoundrySetup.log`. To see what InkFoundry reads from a real
 tablet, changing nothing there:
 
 ```powershell
@@ -105,9 +108,10 @@ properties. The site names versions only in its release history.
 1. Set `VERSION` and add the release to `docs/whats-new.html`.
 2. Run `./build.ps1`.
 3. Commit, tag `v<version>` and push.
-4. Create a GitHub release for the tag and attach `build/bin/InkFoundry.exe`.
+4. Create a GitHub release for the tag and attach `build/bin/InkFoundrySetup.exe`
+   and `build/bin/InkFoundry.exe`.
 5. The list of apps follows by itself. It is how running copies hear of the new version and
-   where they fetch it from, so the attached file must keep the name `InkFoundry.exe`.
+   where they fetch it from, so the second file must keep the name `InkFoundry.exe`.
 
 ## The site
 

@@ -2,6 +2,7 @@
 // It decides nothing. Every press goes to the program, which answers with the next screen.
 
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import licence from '../../LICENSE?raw'
 import * as api from './api'
 import darkIcon from './assets/dark-mode.png'
 import mark from './assets/icon.png'
@@ -15,8 +16,6 @@ import { Ending, Working } from './screens/working'
 import { useTheme } from './theme'
 import { useAutoScroll } from './useAutoScroll'
 import type { About as AboutWords, Action, Scene } from './wire'
-
-const HELD_OPEN = "The tablet's screen is being changed. InkFoundry can close when that is done."
 
 /** Over is what lies over the program's screen: nothing, About or the licence. */
 type Over = 'about' | 'licence' | null
@@ -69,15 +68,14 @@ export function App() {
 
   let body: ReactNode = null
   let foot: ReactNode = null
-  if (over && about) {
-    body = over === 'about' ? <About about={about} donate={() => void api.donate(setRefusal)} /> : <Licence text={about.licence} />
+  // Setup has a licence and no About to go back to.
+  const setup = scene?.setup ?? false
+  if (over) {
+    body = over === 'licence' ? <Licence text={licence} /> : about && <About about={about} donate={() => void api.donate(setRefusal)} />
     foot = (
       <>
-        {over === 'about' ? (
-          <button type="button" className="btn" onClick={() => setOver('licence')}>Licence</button>
-        ) : (
-          <button type="button" className="btn" onClick={() => setOver('about')}>Back</button>
-        )}
+        {over === 'about' && <button type="button" className="btn" onClick={() => setOver('licence')}>Licence</button>}
+        {over === 'licence' && !setup && <button type="button" className="btn" onClick={() => setOver('about')}>Back</button>}
         <button type="button" className="btn primary" onClick={() => setOver(null)}>Close</button>
       </>
     )
@@ -95,7 +93,7 @@ export function App() {
     setOver(null)
     void api.updateNow(setRefusal)
   }
-  const note = refusal || (over ? '' : scene?.wait ? HELD_OPEN : scene?.note)
+  const note = refusal || (over ? '' : scene?.wait || scene?.note)
 
   return (
     <div className="shell" ref={shell}>
@@ -104,7 +102,7 @@ export function App() {
         <div className="who">
           <div className="name">InkFoundry</div>
           <div className="sub">Your gateway to the PaperDev ecosystem.</div>
-          {update && (
+          {update && !setup && (
             <div className="version" aria-live="polite">
               <span className={update.state}>Version {update.running}{update.words && ` · ${update.words}`}</span>
               {update.renew && <button type="button" className="btn slim primary" onClick={renew}>{update.renew}</button>}
@@ -113,7 +111,8 @@ export function App() {
           )}
         </div>
         {update?.check && <button type="button" className="btn" onClick={check}>{update.check}</button>}
-        {!over && <button type="button" className="btn" onClick={() => void openAbout()}>About</button>}
+        {!over && !setup && <button type="button" className="btn" onClick={() => void openAbout()}>About</button>}
+        {!over && setup && <button type="button" className="btn" onClick={() => setOver('licence')}>Licence</button>}
         <button
           type="button"
           className="themebtn"

@@ -60,6 +60,17 @@ type Session struct {
 	// touched counts what the user did.
 	touched int
 	header
+	manner
+}
+
+// manner is in what the two programs that hold a conversation differ.
+type manner struct {
+	// first is the screen a visit begins with, also after a fault.
+	first screen
+	// keptOpen is said when the window must stay open for a while.
+	keptOpen string
+	// setup is true in the setup program.
+	setup bool
 }
 
 // choice is what the user did on a page.
@@ -78,8 +89,10 @@ const ticked = "ticked"
 // NewSession is a visit that has not begun.
 func NewSession(p Parts) *Session {
 	update := Update{Running: p.Version, State: updateNone, Check: checkWords}
-	return &Session{Parts: p, choices: make(chan choice, queue), header: header{update: update},
+	s := &Session{Parts: p, choices: make(chan choice, queue), header: header{update: update},
 		scene: Scene{Screen: screenOpening, Actions: []Action{}, Update: update}}
+	s.manner = manner{first: s.opening, keptOpen: "The tablet's screen is being changed. InkFoundry can close when that is done."}
+	return s
 }
 
 // screen shows itself, waits for its end and gives the one that follows; nil ends the program.
@@ -89,7 +102,7 @@ type screen func(ctx context.Context) screen
 // screen of its own, from where the visit can begin again.
 func (s *Session) Run(ctx context.Context) {
 	defer s.drop()
-	next := screen(s.opening)
+	next := s.first
 	if s.Fault != nil {
 		next = s.cannotStart
 	}
@@ -120,8 +133,8 @@ func (s *Session) broken(ctx context.Context) screen {
 	s.drop()
 	return s.ended(ctx, application.Verdict{
 		Title: "Something went wrong inside InkFoundry", ShowLog: true,
-		Lead: "It is a fault of InkFoundry, not of the tablet. You can begin again.",
-	}, s.quit(), way{goAhead("again", "Begin again"), s.opening})
+		Lead: "It is a fault of InkFoundry itself, not of anything you did. You can begin again.",
+	}, s.quit(), way{goAhead("again", "Begin again"), s.first})
 }
 
 // drop ends the connection, which lets the tablet sleep.
@@ -182,7 +195,7 @@ func (s *Session) MayClose() bool {
 	}
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	s.scene.Wait = true
+	s.scene.Wait = s.keptOpen
 	s.hand()
 	return false
 }
@@ -207,6 +220,7 @@ func (s *Session) set(scene Scene, now map[string]func()) {
 	if scene.Actions == nil {
 		scene.Actions = []Action{}
 	}
+	scene.Setup = s.setup
 	s.scene, s.now = scene, now
 	s.live = now == nil
 	s.hand()
@@ -326,47 +340,3 @@ func (s *Session) ended(ctx context.Context, v application.Verdict, ways ...way)
 
 // quit is the way out of the program.
 func (s *Session) quit() way { return way{action("close", "Close"), nil} }
-
-// rested is the key of a page nobody touched for long.
-const rested = "rested"
-
-type resting struct {
-	over chan struct{}
-	stop context.CancelFunc
-}
-
-// rest watches that somebody is there while a tablet is held awake: an open connection keeps it
-// from sleeping, which costs its battery.
-func (s *Session) rest(ctx context.Context) resting {
-	ctx, stop := context.WithCancel(ctx)
-	r := resting{over: make(chan struct{}), stop: stop}
-	if s.link == nil {
-		return r
-	}
-	before := s.touches()
-	go func() {
-		for s.Idle(ctx) == nil {
-			now := s.touches()
-			if now == before {
-				close(r.over)
-				return
-			}
-			before = now
-		}
-	}()
-	return r
-}
-
-func (s *Session) touches() int {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	return s.touched
-}
-
-func (s *Session) asleep(ctx context.Context) screen {
-	s.drop()
-	return s.offer(ctx, Scene{
-		Screen: screenPlain, Title: "The tablet may sleep now",
-		Lead: "Nothing happened here for a while, so InkFoundry closed the connection to spare the tablet's battery.",
-	}, s.quit(), way{goAhead("on", "Go on"), s.opening})
-}

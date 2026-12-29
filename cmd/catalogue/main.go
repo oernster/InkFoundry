@@ -27,6 +27,7 @@ import (
 
 	"inkfoundry/internal/domain"
 	"inkfoundry/internal/infrastructure/catalogue"
+	"inkfoundry/internal/infrastructure/home"
 	"inkfoundry/internal/infrastructure/pack"
 	"inkfoundry/internal/infrastructure/web"
 )
@@ -41,7 +42,7 @@ const (
 	tokenName = "GITHUB_TOKEN"
 	sumPrefix = "sha256:"
 	// programName is the file of InkFoundry's own releases.
-	programName = "InkFoundry.exe"
+	programName = home.Program
 )
 
 // sources is what the publisher writes by hand.

@@ -164,11 +164,10 @@ func TestNoUserSpecificData(t *testing.T) {
 	}
 }
 
-// TestTheRequirementsTests holds REQUIREMENTS.md to its word for the layers that are built: every
-// test it names there exists.
+// TestTheRequirementsTests holds REQUIREMENTS.md to its word: every test it names exists.
 func TestTheRequirementsTests(t *testing.T) {
 	t.Parallel()
-	named := regexp.MustCompile("`(internal/(?:domain|application|infrastructure/(?:tablet|keystore|steplog))/\\w+_test\\.go)::(\\w+)`").
+	named := regexp.MustCompile("`((?:internal|cmd)/[\\w/]+_test\\.go)::(\\w+)`").
 		FindAllStringSubmatch(contents(t, filepath.Join(root, "REQUIREMENTS.md")), -1)
 	if len(named) == 0 {
 		t.Fatal("REQUIREMENTS.md names no tests")
