@@ -66,8 +66,9 @@ Site: [ernster.dev/InkFoundry](https://ernster.dev/InkFoundry/)
 - The list of apps is protected by HTTPS and is not signed.
 - It is not signed for Windows, which may therefore warn before the first run.
 - It sends no name, no account and no usage figures. It contacts the list of apps,
-  the places the files are published and your tablet. For InkBoard it also sends
-  the place you type to a lookup.
+  the places the files are published and your tablet. When the tablet's address has
+  changed, it asks the addresses of your own network which of them is the tablet. For
+  InkBoard it also sends the place you type to a lookup.
 
 ## Run it
 
@@ -108,7 +109,8 @@ That runs the whole gate, then writes `InkFoundrySetup.exe` and `InkFoundry.exe`
 ## Documents
 
 - [REQUIREMENTS.md](REQUIREMENTS.md): every requirement with the test that verifies it.
-- [ARCHITECTURE.md](ARCHITECTURE.md): the layers and the decisions.
+- [ARCHITECTURE.md](ARCHITECTURE.md): the layers and the rules that tests enforce.
+- [DECISIONS-TRADEOFFS.md](DECISIONS-TRADEOFFS.md): what was chosen, why and what it costs.
 - [TESTING.md](TESTING.md): the gate and what the suites prove.
 - [DEVELOPMENT.md](DEVELOPMENT.md): building, making packages and releasing.
 

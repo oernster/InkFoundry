@@ -73,30 +73,17 @@ Dependencies point inwards. Only the two `main.go` join the window to the infras
    every command may be run twice.
 5. The last screen is a verdict: each app, what was done and what to do next.
 
-## Decisions
+## How the risky steps are made safe
 
-| Decision | Why |
+| Step | How |
 |---|---|
-| Go owns the flow; the page only draws | Every path runs in a test with no window. |
-| The first connection is over the cable | The password never crosses a network. The tablet's identity is recorded there, so a stranger at its old Wi-Fi address is refused. |
-| A step that restarts the interface runs on the tablet by itself | The connection may end with it. InkFoundry asks afterwards how far it came. |
-| A holding folder, then a swap | A copy cut off halfway leaves the installed app untouched. |
-| A cable that no longer answers means trying Wi-Fi | Pulling the cable out is what people do once Wi-Fi works. |
-| After 5 seconds without an answer the window says it waits | The tablet sleeps within seconds of the last touch and answers nothing then. The user can wake it or give up the question. |
-| The list of apps is one published file | A new app needs no new InkFoundry. |
-| A job on GitHub writes that file twice an hour | Nobody has to remember it after a release. It runs InkFoundry's own command, so the checks are the same. |
-| InkFoundry learns of its own updates from that same file | One place is asked. It states the new program's checksum, so a wrong download is refused. |
-| The running program steps aside under another name | Windows lets nobody write to a program that runs, though it may be renamed. The new one waits for the old one to end, then deletes it. |
-| Setup is a second program on InkFoundry's own page and session | One look, one keyboard and one way of holding a conversation, written once. |
-| Setup installs for one Windows account | Windows then asks for no administrator and InkFoundry may replace its own file. |
-| Setup asks InkFoundry to close and never ends it | InkFoundry may be changing a tablet, where being cut short is what everything here avoids. |
-| An installed InkFoundry fetches itself, not a setup | The update stays one checked file. It corrects the version Windows lists when it next starts. |
-| What InkFoundry knows stands apart from the program | An uninstall or a repair leaves the tablet and its key alone. |
-| xovi and AppLoad are pinned by checksum to a software version | They are replaced only after a trial, never because something newer exists. |
-| The lists' maker is InkFoundry's own code | The program that reads a package or a list also writes it, so the two cannot disagree. |
+| Restarting the tablet's interface | The step runs on the tablet by itself, since the connection may end with it. InkFoundry asks afterwards how far it came. |
+| Replacing an app | It is copied to a holding folder, checked there, then swapped. A copy cut off halfway leaves the installed app untouched. |
+| Losing the cable | A cable that no longer answers means trying Wi-Fi: pulling it out is what people do once Wi-Fi works. |
+| Waiting for a sleeping tablet | After 5 seconds without an answer the window says that it waits. The user can wake the tablet or give up the question. |
+| Replacing InkFoundry while it runs | Windows lets nobody write to a program that runs, though it may be renamed. The old file steps aside, the new one waits for it to end, then deletes it. |
+| Listing the right version in Windows | An installed InkFoundry corrects its own entry when it starts, so an update stays one file. |
 
-What the list does not protect against: whoever controlled its site could change it.
-It is protected by HTTPS and is not signed.
-
+[DECISIONS-TRADEOFFS.md](DECISIONS-TRADEOFFS.md) records the choices behind the design and what each costs;
 [TESTING.md](TESTING.md) covers how this is proved; [DEVELOPMENT.md](DEVELOPMENT.md)
 covers building it.

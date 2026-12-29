@@ -15,8 +15,9 @@ apps and cut a release. Every command is PowerShell, run from the repository roo
 | `reMarkablePro-common` in the folder beside this one | everything: the place lookup is its code | `test.ps1` fetches it when it is missing; pull it yourself after that |
 | Python 3 with Pillow | making the icon again only | [python.org](https://www.python.org/downloads/) |
 
-staticcheck is not installed: `test.ps1` runs it through `go run`. The code imports no
-C, so no C compiler is needed.
+staticcheck is not installed: `test.ps1` runs it through `go run`. It also runs
+`npm install` the first time, so a first build needs the internet. The code imports no C,
+so no C compiler is needed.
 
 ## Building
 
@@ -48,11 +49,14 @@ npm --prefix frontend run dev
 ```
 
 Then open `/preview.html` at the address it prints: all the screens on one sheet, else
-one with `?scene=welcome&theme=light`.
+one with `?scene=welcome&theme=light`. `?scene=installing&rows=16&at=12` shows a long install
+with the thirteenth app under way.
 
 Everything the program does is written to `%LOCALAPPDATA%\InkFoundry\InkFoundry.log`.
-Read it first when something looks wrong. Setup's is `%TEMP%\InkFoundrySetup\InkFoundrySetup.log`. To see what InkFoundry reads from a real
-tablet, changing nothing there:
+Read it first when something looks wrong. Setup's is
+`%TEMP%\InkFoundrySetup\InkFoundrySetup.log`.
+
+To see what InkFoundry reads from a real tablet, changing nothing there:
 
 ```powershell
 go run ./cmd/tabletcheck -key <a private key that the tablet knows>
@@ -126,5 +130,6 @@ and CSS with no build step. It shows no dates.
 - No file of someone else's without its checksum.
 - Every command sent to the tablet may be run twice.
 
-The reasons are in [ARCHITECTURE.md](ARCHITECTURE.md); the checks are in
+The reasons are in [DECISIONS-TRADEOFFS.md](DECISIONS-TRADEOFFS.md) and
+[ARCHITECTURE.md](ARCHITECTURE.md); the checks are in
 [TESTING.md](TESTING.md).
