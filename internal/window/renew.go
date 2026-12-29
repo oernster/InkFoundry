@@ -120,7 +120,7 @@ func (s *Session) renew(release domain.Release, then screen) screen {
 		size, said := release.Setup.Size, ""
 		s.standing(updateUnderWay)
 		s.work(Scene{
-			Title: "Updating InkFoundry", Progress: &Progress{Status: "Asking for InkFoundry " + release.Version},
+			Title: "Updating InkFoundry", Progress: &Progress{Status: "Asking for InkFoundry " + release.Version, Measured: true},
 			Actions: []Action{action("stop", "Stop")},
 		}, map[string]func(){"stop": stop})
 		err := s.Renewer.Renew(going, release.Setup, func(got int64) {
@@ -129,7 +129,9 @@ func (s *Session) renew(release domain.Release, then screen) screen {
 				return
 			}
 			said = status
-			s.amend(func(now *Scene) { now.Progress = &Progress{Status: status, Percent: percent(got, size)} })
+			s.amend(func(now *Scene) {
+				now.Progress = &Progress{Status: status, Percent: percent(got, size), Measured: true}
+			})
 		})
 		switch {
 		case err == nil:

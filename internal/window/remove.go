@@ -89,10 +89,12 @@ func (r *remover) show(at string) {
 }
 
 func (r *remover) progress(at string) *Progress {
-	p := &Progress{Status: "Taking " + named(r.apps) + " off the tablet", Percent: percent(int64(len(r.gone)), int64(len(r.apps)))}
+	p := &Progress{Status: "Taking " + named(r.apps) + " off the tablet"}
+	// One app goes in one step, which has no part done to show.
 	if len(r.apps) == 1 {
 		return p
 	}
+	p.Measured, p.Percent = true, percent(int64(len(r.gone)), int64(len(r.apps)))
 	for _, app := range r.apps {
 		stage := Stage{Words: app.Name}
 		switch {

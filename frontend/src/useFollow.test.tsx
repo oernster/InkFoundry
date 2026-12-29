@@ -24,7 +24,7 @@ afterEach(() => {
 /** reach has the program go on to one of many apps. */
 function reach(program: Program, at: number, status = 'copying') {
   const stages = Array.from({ length: APPS }, (_, i) => ({ words: `App ${i}.`, state: i < at ? 'done' : i === at ? 'now' : '' }))
-  act(() => program.show(scenes.installing, { page: PAGE, progress: { percent: at + 1, status, stages } }))
+  act(() => program.show(scenes.installing, { page: PAGE, progress: { measured: true, percent: at + 1, status, stages } }))
 }
 
 async function installing(): Promise<Program> {

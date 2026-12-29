@@ -100,7 +100,8 @@ input:checked + .check::after { transform: rotate(45deg) scale(1); }
 .track.searching .fill { width: 30%; animation: searching 1.6s ease-in-out infinite alternate; }
 @keyframes searching { to { margin-left: 70%; } }
 @media (prefers-reduced-motion: reduce) { .track.searching .fill { animation: none; } }
-.fill { height: 100%; background: var(--accent); border-radius: 999px; }
+/* The bar glides from one step to the next. useFullBar.ts waits a little longer than this at the end. */
+.fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width .6s ease-out; }
 .status { color: var(--muted); font-size: 16px; }
 .steps { list-style: none; margin: 12px 0 0; padding: 0; }
 .steps li { display: flex; gap: 12px; padding: 5px 0; color: var(--muted); }

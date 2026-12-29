@@ -19,12 +19,12 @@ export function Working({ scene }: ScreenProps) {
         {work && (
           <>
             <div
-              className={`track ${work.percent ? '' : 'searching'}`}
+              className={`track ${work.measured ? '' : 'searching'}`}
               role="progressbar"
               aria-label={scene.title}
-              aria-valuenow={work.percent || undefined}
+              aria-valuenow={work.measured ? work.percent : undefined}
             >
-              <div className="fill" style={{ width: work.percent ? `${work.percent}%` : undefined }} />
+              <div className="fill" style={{ width: work.measured ? `${work.percent}%` : undefined }} />
             </div>
             <p className="status" role="status">{work.status}</p>
           </>

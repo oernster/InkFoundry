@@ -1,9 +1,13 @@
 import { act, screen } from '@testing-library/react'
-import { expect, test } from 'vitest'
+import { afterEach, expect, test, vi } from 'vitest'
 import { opened } from '../testing/opened'
 import { scenes } from '../testing/program'
+import { FULL_MS } from '../useFullBar'
 
 const bar = () => screen.getByRole('progressbar')
+const title = () => screen.getByRole('heading').textContent
+
+afterEach(() => void vi.useRealTimers())
 
 test('the bar, the words and the steps say how far the work is', async () => {
   await opened('installing')
@@ -17,6 +21,30 @@ test('the bar, the words and the steps say how far the work is', async () => {
 test('a search that cannot be measured claims no percentage', async () => {
   await opened('finding')
   expect(bar().hasAttribute('aria-valuenow')).toBe(false)
+})
+
+test('measured work starts at nought and never shows the bar of a search', async () => {
+  const program = await opened('installing')
+  const work = scenes.installing.progress!
+  act(() => program.show(scenes.installing, { page: 1, progress: { ...work, percent: 0 } }))
+  expect(bar().getAttribute('aria-valuenow')).toBe('0')
+  expect(bar().className).not.toContain('searching')
+})
+
+test('the bar fills before a good verdict takes its place', async () => {
+  const program = await opened('setupworking')
+  vi.useFakeTimers()
+  act(() => program.show(scenes.setupdone))
+  expect(title()).toBe(scenes.setupworking.title)
+  expect(bar().getAttribute('aria-valuenow')).toBe('100')
+  act(() => void vi.advanceTimersByTime(FULL_MS))
+  expect(title()).toBe(scenes.setupdone.title)
+})
+
+test('a verdict that something failed is not kept waiting', async () => {
+  const program = await opened('installing')
+  act(() => program.show(scenes.verdictpart))
+  expect(title()).toBe(scenes.verdictpart.title)
 })
 
 test('a picture that arrives late is dropped', async () => {

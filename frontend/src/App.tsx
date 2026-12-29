@@ -15,6 +15,7 @@ import { Apps, Tablet } from './screens/lists'
 import { Ending, Working } from './screens/working'
 import { useTheme } from './theme'
 import { useAutoScroll } from './useAutoScroll'
+import { useFullBar } from './useFullBar'
 import type { About as AboutWords, Action, Scene } from './wire'
 
 /** Over is what lies over the program's screen: nothing, About or the licence. */
@@ -24,7 +25,8 @@ export function App() {
   const shell = useRef<HTMLDivElement>(null)
   const reading = useRef<HTMLElement>(null)
   const [theme, switchTheme] = useTheme()
-  const [scene, setScene] = useState<Scene | null>(null)
+  const [newest, setNewest] = useState<Scene | null>(null)
+  const scene = useFullBar(newest)
   const [typed, setTyped] = useState({ page: 0, text: '' })
   const [refusal, setRefusal] = useState('')
   const [about, setAbout] = useState<AboutWords | null>(null)
@@ -35,7 +37,7 @@ export function App() {
     // Scenes can arrive out of order: the first is asked for, the rest are sent.
     const show = (next: Scene | null) => {
       if (!next) return
-      setScene((now) => (now && now.serial > next.serial ? now : next))
+      setNewest((now) => (now && now.serial > next.serial ? now : next))
       setRefusal('')
     }
     const stop = api.onScene(show)

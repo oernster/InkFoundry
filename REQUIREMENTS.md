@@ -602,6 +602,13 @@ move to a progress screen naming the step now running, the app and the bytes
 done.
 Verified by: `frontend/src/screens/Progress.test.tsx`
 
+**FR-135 The bar goes one way.** While the window shows work whose length is known, its bar
+shall start at nought, glide from one step to the next and never go back, also when a copy
+begins again. When the work went well, the bar shall reach its end before the verdict takes
+its place. If the work fails, then the verdict shall come at once.
+Verified by: `internal/window/bar_test.go::TestTheBarNeverGoesBack`,
+`frontend/src/screens/Progress.test.tsx`
+
 **FR-129 The step under way stays in sight.** While the steps are more than the window can
 show, the window shall scroll to each one as its turn comes and keep the title, the bar and
 the bytes in view. When the user scrolls, it shall leave the list alone for 2.5 seconds,

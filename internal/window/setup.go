@@ -196,7 +196,8 @@ func (v *setupVisit) closed(back, onward screen) screen {
 
 func (v *setupVisit) closing(back, onward screen) screen {
 	return func(ctx context.Context) screen {
-		v.working("Closing InkFoundry", "Waiting for it to close")
+		// The bar of the work that follows starts here, so it does not begin twice.
+		v.work(Scene{Title: "Closing InkFoundry", Progress: &Progress{Status: "Waiting for it to close", Measured: true}}, nil)
 		err := v.Setup.Computer.AskToClose(ctx)
 		switch {
 		case errors.Is(err, application.ErrStaysOpen):
@@ -214,9 +215,9 @@ func (v *setupVisit) closing(back, onward screen) screen {
 // change does work that must not be cut short, on a screen of its own (FR-110).
 func (v *setupVisit) change(title string, do func(application.Told) error) error {
 	defer v.Preparer.Work.Changing()()
-	v.work(Scene{Title: title, Progress: &Progress{Status: "Starting"}}, nil)
+	v.work(Scene{Title: title, Progress: &Progress{Status: "Starting", Measured: true}}, nil)
 	return do(func(percent int, words string) {
-		v.amend(func(now *Scene) { now.Progress = &Progress{Percent: percent, Status: words} })
+		v.amend(func(now *Scene) { now.Progress = &Progress{Percent: percent, Measured: true, Status: words} })
 	})
 }
 

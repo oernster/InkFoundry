@@ -100,6 +100,7 @@ export interface Row {
 
 export interface Progress {
   percent: number
+  measured: boolean
   status: string
   stages?: Stage[]
 }

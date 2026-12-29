@@ -566,6 +566,7 @@
   "setup": false,
   "progress": {
    "percent": 0,
+   "measured": false,
    "status": "It was not at 192.168.1.50, so InkFoundry is looking for it on your network"
   },
   "update": {
@@ -1043,6 +1044,7 @@
   "setup": false,
   "progress": {
    "percent": 68,
+   "measured": true,
    "status": "InkGem: copying to the tablet, 1 MB of 1 MB",
    "stages": [
     {
@@ -1961,6 +1963,7 @@
   "setup": false,
   "progress": {
    "percent": 18,
+   "measured": true,
    "status": "Read the tablet's screens for AppLoad. This step takes one to two minutes.",
    "stages": [
     {
@@ -2086,6 +2089,7 @@
   "setup": false,
   "progress": {
    "percent": 0,
+   "measured": false,
    "status": "Removing the apps, AppLoad and xovi. The tablet's screen restarts."
   },
   "update": {
@@ -2571,6 +2575,7 @@
   "setup": false,
   "progress": {
    "percent": 100,
+   "measured": true,
    "status": "Downloading, 1 MB of 1 MB"
   },
   "update": {
@@ -3135,6 +3140,7 @@
   "setup": true,
   "progress": {
    "percent": 55,
+   "measured": true,
    "status": "Keeping a copy of setup for Windows"
   },
   "update": {
@@ -3372,6 +3378,7 @@
   "setup": false,
   "progress": {
    "percent": 18,
+   "measured": true,
    "status": "A step failed, so InkFoundry is putting the normal screen back.",
    "stages": [
     {
@@ -3554,6 +3561,7 @@
   "setup": false,
   "progress": {
    "percent": 0,
+   "measured": false,
    "status": "Reading the tablet"
   },
   "update": {

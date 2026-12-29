@@ -168,7 +168,7 @@ func (w *watcher) show(at string) {
 
 // progress words the work with the app of that id under way. Bytes stand for time.
 func (w *watcher) progress(at, status string) *Progress {
-	p := &Progress{Status: status}
+	p := &Progress{Status: status, Measured: true}
 	var done, total int64
 	for _, app := range w.apps {
 		come := w.far[app.ID]
@@ -187,11 +187,12 @@ func (w *watcher) progress(at, status string) *Progress {
 	return p
 }
 
-// Progress shows how far an app has come. The page is told only when its words change.
+// Progress shows how far an app has come. The page is told only when its words change. A copy that
+// begins again after a lost connection does not take the bar back.
 func (w *watcher) Progress(p application.Progress) {
 	come, doing := w.far[p.App.ID], "downloading"
 	if p.Copying {
-		come.copied, doing = percent(p.Done, p.Total), "copying to the tablet"
+		come.copied, doing = max(come.copied, percent(p.Done, p.Total)), "copying to the tablet"
 	} else {
 		come.fetched = percent(p.Done, p.Total)
 	}

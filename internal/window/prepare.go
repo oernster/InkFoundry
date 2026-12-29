@@ -93,7 +93,7 @@ func (s *Session) preparing(plan application.Plan) screen {
 
 // ladder shows the stages with one of them under way.
 func ladder(all []application.Stage, at application.Stage) *Progress {
-	p := &Progress{Status: string(at) + "."}
+	p := &Progress{Status: string(at) + ".", Measured: true}
 	if at == application.StageTable {
 		p.Status += " This step takes one to two minutes."
 	}
@@ -112,7 +112,7 @@ func ladder(all []application.Stage, at application.Stage) *Progress {
 
 // undoing shows the stage that failed, then the way back.
 func undoing(p *Progress, back application.Stage) *Progress {
-	next := &Progress{Percent: p.Percent, Status: "A step failed, so InkFoundry is putting the normal screen back."}
+	next := &Progress{Percent: p.Percent, Measured: p.Measured, Status: "A step failed, so InkFoundry is putting the normal screen back."}
 	for _, stage := range p.Stages {
 		if stage.State == stageNow {
 			stage.State = stageBad

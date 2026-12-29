@@ -145,9 +145,12 @@ const (
 
 // Progress is work under way.
 type Progress struct {
-	Percent int     `json:"percent"`
-	Status  string  `json:"status"`
-	Stages  []Stage `json:"stages,omitempty"`
+	Percent int `json:"percent"`
+	// Measured says that Percent is known from the start to the end, so the bar goes one way. Without
+	// it the bar only shows that something goes on.
+	Measured bool    `json:"measured"`
+	Status   string  `json:"status"`
+	Stages   []Stage `json:"stages,omitempty"`
 }
 
 // Stage is one line of the work: done, now, bad or still to come (empty).

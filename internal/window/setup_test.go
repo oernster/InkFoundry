@@ -20,7 +20,7 @@ func setupVisitOn(t *testing.T, c *standin.Computer, removal bool) *visit {
 	v.session = NewSetup(SetupParts{
 		Setup:   application.Setup{Computer: c, Log: v.log, Version: "1.8.0", Removal: removal},
 		LogFile: `C:\Logs\InkFoundrySetup.log`, Data: `C:\Data\InkFoundry`, Newest: "https://example.com/newest",
-		Show: func(s Scene) { v.shown <- s },
+		Show: func(s Scene) { v.bar.watch(v.t, s); v.shown <- s },
 		Open: func(address string) error { v.opened = append(v.opened, address); return v.openErr },
 		Quit: func() { close(v.quit) },
 	})
