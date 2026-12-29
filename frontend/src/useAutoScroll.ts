@@ -2,10 +2,7 @@
 
 import { useEffect, type RefObject } from 'react'
 import { TICK_MS, autoScrollTick, initialAutoScrollState, suspended } from './autoScroll'
-
-// What counts as reading by hand and so suspends the cycle. mousedown covers a press on the scroll
-// bar as well as on the text.
-const BY_HAND = ['wheel', 'mousedown', 'touchstart'] as const
+import { byHand } from './byHand'
 
 /**
  * useAutoScroll has a surface read itself while on is true, afresh each time it becomes so.
@@ -18,10 +15,7 @@ export function useAutoScroll(surface: RefObject<HTMLElement | null>, on: boolea
     const node = surface.current
     if (!on || !node) return
     let state = initialAutoScrollState()
-    const taken = () => { state = suspended(state) }
-    for (const type of BY_HAND) node.addEventListener(type, taken, { passive: true })
-    // The text never has the focus here: the window hears its keys.
-    window.addEventListener('keydown', taken)
+    const stop = byHand(node, () => { state = suspended(state) })
     const timer = window.setInterval(() => {
       const next = autoScrollTick(state, { scrollTop: node.scrollTop, maxScrollTop: node.scrollHeight - node.clientHeight })
       state = next.state
@@ -29,8 +23,7 @@ export function useAutoScroll(surface: RefObject<HTMLElement | null>, on: boolea
     }, TICK_MS)
     return () => {
       window.clearInterval(timer)
-      window.removeEventListener('keydown', taken)
-      for (const type of BY_HAND) node.removeEventListener(type, taken)
+      stop()
     }
   }, [surface, on])
 }

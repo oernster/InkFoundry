@@ -90,13 +90,14 @@ input:checked + .check::after { transform: rotate(45deg) scale(1); }
 .app .btn { background: var(--panel); }
 
 /* progress */
+.overseen { position: sticky; top: 0; background: var(--surface); padding-bottom: 6px; }
 .track { height: 9px; background: var(--raised); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; margin: 14px 0 9px; }
 .track.searching .fill { width: 30%; animation: searching 1.6s ease-in-out infinite alternate; }
 @keyframes searching { to { margin-left: 70%; } }
 @media (prefers-reduced-motion: reduce) { .track.searching .fill { animation: none; } }
 .fill { height: 100%; background: var(--accent); border-radius: 999px; }
 .status { color: var(--muted); font-size: 16px; }
-.steps { list-style: none; margin: 18px 0 0; padding: 0; }
+.steps { list-style: none; margin: 12px 0 0; padding: 0; }
 .steps li { display: flex; gap: 12px; padding: 5px 0; color: var(--muted); }
 .steps li i { font-style: normal; width: 24px; text-align: center; }
 .steps li.done i { color: var(--ring); }

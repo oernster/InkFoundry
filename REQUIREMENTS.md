@@ -4,9 +4,8 @@ Your gateway to the PaperDev ecosystem.
 
 This is the baselined specification of InkFoundry, approved by Oliver on
 2026-12-28. Each requirement has an identifier that is never reused or
-renumbered, an EARS statement and an acceptance example. The tests named are
-the ones that verify each rule; those of the domain and application layers are
-written.
+renumbered, an EARS statement and the tests that verify it. Some have an
+acceptance example.
 
 The rule every other one follows from:
 
@@ -40,7 +39,7 @@ Won't this time:
 - Turning on developer mode for the user. It is done on the tablet, by hand.
 - Backing up or restoring the reMarkable's own documents. The guide says how.
 - Copying the apps' notes to the computer.
-- An offline edition carrying every app (about 560 MB compressed).
+- An offline edition carrying every app (over 600 MB compressed).
 - Apps by anyone else.
 - Updating the tablet's own software.
 - Running in the background, a tray icon or starting with Windows.
@@ -77,7 +76,7 @@ Won't this time:
 
 | Decision | Why |
 |---|---|
-| No check box for reMarkablePro-common | It is compiled into every app: all 14 built binaries are statically linked and carry it. Nothing of it is installed by itself. |
+| No check box for reMarkablePro-common | It is compiled into every app: each binary is statically linked and carries it. Nothing of it is installed by itself. |
 | One greyed, ticked row named "Tablet preparation" instead | xovi and AppLoad really are required, so the list says so. |
 | The first connection from each computer is over the cable | The password then never crosses a network and never reaches a machine that only looks like the tablet. |
 | The autostart is installed; xovi-tripletap is not | The autostart does the same job unasked. Tripletap's own script fetches whatever version is newest, so its files cannot be checked against a known checksum. One already there is left alone. |
@@ -112,9 +111,9 @@ The computer does every download. The tablet needs no internet access.
 | `ip -4 addr show wlan0` gives the Wi-Fi address | SETUP.md |
 | The root password is in Settings, General, Help, About, Copyrights and Licenses | SETUP.md |
 | Developer mode erases the tablet | reMarkable's guide |
-| 14 apps are released; none has a package | GitHub, 2026-12-28 |
-| The built apps are 11 to 130 MB each; 6 to 123 MB compressed | measured, 2026-12-28 |
-| An app is three files: binary, icon and manifest | the build folders of all 14 |
+| 16 apps are released, each with a package | the published catalogue, 2026-12-29 |
+| The apps take 12 to 131 MB each; 6 to 123 MB compressed | the published catalogue, 2026-12-29 |
+| An app is three files: binary, icon and manifest | the build folders of the first 14 |
 | Apps sit in `/home/root/xovi/exthome/appload/<name>` | the deploy scripts |
 | Notes sit in `/home/root/.config/<name>`; caches in `/home/root/.cache/<name>` | the apps' DEVELOPMENT.md |
 | AppLoad 0.5.3 is too old for tablet software 3.28 and later | SETUP.md |
@@ -564,6 +563,12 @@ move to a progress screen naming the step now running, the app and the bytes
 done.
 Verified by: `frontend/src/screens/Progress.test.tsx`
 
+**FR-129 The step under way stays in sight.** While the steps are more than the window can
+show, the window shall scroll to each one as its turn comes and keep the title, the bar and
+the bytes in view. When the user scrolls, it shall leave the list alone for 2.5 seconds,
+then go back to the step under way.
+Verified by: `frontend/src/useFollow.test.tsx`
+
 **FR-111 Every path ends in a verdict.** When an operation ends, the window shall
 say what was done, what was not and what to do next, with each app named.
 Verified by: `internal/application/verdict_test.go::TestEveryEnding`
@@ -674,7 +679,8 @@ with `netstat` during an install.
 
 **NFR-PRIV-001 Who is told what.** InkFoundry shall contact only the catalogue's
 host, the hosts of the packages and preparation files, the place services when
-a place is asked for and the tablet. It sends no account, name or usage figure.
+a place is asked for and the tablet. While it looks for a tablet (FR-034) it also asks the
+addresses of the computer's own networks. It sends no account, name or usage figure.
 
 **NFR-PRIV-002 The log is clean.** The log shall hold no password, private key or
 place.
@@ -701,7 +707,7 @@ brass and deep teal, in light and dark, with text at a contrast of at least 4.5
 to 1.
 
 **NFR-COVER-001 Coverage.** Tests shall cover 100% of the domain and application
-layers.
+layers and of the window's conversation.
 
 **What InkFoundry does not claim:** the catalogue is protected by HTTPS and is not
 signed, so whoever controlled its site could change it. The preparation files are
@@ -714,7 +720,8 @@ community projects, not reMarkable's.
 | This computer's private key, encrypted | `%LOCALAPPDATA%\InkFoundry\key` | until forgotten |
 | Known tablets: identity, last address, software prepared for | `%LOCALAPPDATA%\InkFoundry\tablets.json` | until forgotten |
 | Downloads | `%LOCALAPPDATA%\InkFoundry\downloads` | deleted when the operation ends |
-| The log | `%LOCALAPPDATA%\InkFoundry\InkFoundry.log` | the last 1 MiB |
+| The log | `%LOCALAPPDATA%\InkFoundry\InkFoundry.log` | about the last 1 MiB |
+| What the window itself keeps, such as light or dark | `%LOCALAPPDATA%\InkFoundry\window` | until uninstalled with the box ticked |
 | The program and the copy of setup | `%LOCALAPPDATA%\Programs\InkFoundry` | until uninstalled |
 | The entry in Windows' list of installed apps | `HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\InkFoundry` | until uninstalled |
 | Shortcuts | the account's Start menu and desktop | until uninstalled or cleared |

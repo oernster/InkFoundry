@@ -1,6 +1,8 @@
 // Work under way and how it ended.
 
+import { useRef } from 'react'
 import { Heading, type ScreenProps } from '../parts'
+import { useFollow } from '../useFollow'
 import type { Stage } from '../wire'
 
 const MARKS: Record<string, string> = { done: '\u2713', now: '\u25B8', bad: '\u2717' }
@@ -11,31 +13,36 @@ export function Working({ scene }: ScreenProps) {
   const work = scene.progress
   return (
     <>
-      <Heading scene={scene} />
-      {work && (
-        <>
-          <div
-            className={`track ${work.percent ? '' : 'searching'}`}
-            role="progressbar"
-            aria-label={scene.title}
-            aria-valuenow={work.percent || undefined}
-          >
-            <div className="fill" style={{ width: work.percent ? `${work.percent}%` : undefined }} />
-          </div>
-          <p className="status" role="status">{work.status}</p>
-          <Ladder stages={work.stages} />
-        </>
-      )}
+      {/* It stays in sight while the steps go by beneath it. */}
+      <div className="overseen">
+        <Heading scene={scene} />
+        {work && (
+          <>
+            <div
+              className={`track ${work.percent ? '' : 'searching'}`}
+              role="progressbar"
+              aria-label={scene.title}
+              aria-valuenow={work.percent || undefined}
+            >
+              <div className="fill" style={{ width: work.percent ? `${work.percent}%` : undefined }} />
+            </div>
+            <p className="status" role="status">{work.status}</p>
+          </>
+        )}
+      </div>
+      <Ladder stages={work?.stages} />
     </>
   )
 }
 
 function Ladder({ stages }: { stages?: Stage[] }) {
+  const current = useRef<HTMLLIElement>(null)
+  useFollow(current, stages?.find((stage) => stage.state === 'now')?.words)
   if (!stages) return null
   return (
     <ul className="steps">
       {stages.map((stage) => (
-        <li key={stage.words} className={stage.state}>
+        <li key={stage.words} className={stage.state} ref={stage.state === 'now' ? current : undefined}>
           <i role="img" aria-label={SAID[stage.state] ?? 'to come'}>{MARKS[stage.state] ?? TO_COME}</i>
           {stage.words}
         </li>

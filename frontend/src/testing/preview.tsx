@@ -1,6 +1,6 @@
 // Shows the kept scenes to a person. With ?scene=<name> it is that one, whole; without, a sheet of
 // all of them, else of those named in ?only=<a,b>. &theme=<light or dark> chooses the look and
-// &rows=<n> fills the list of apps.
+// &rows=<n> fills the list of apps, also while they are installed, with &at=<n> of them under way.
 
 import { createRoot } from 'react-dom/client'
 import { App } from '../App'
@@ -18,8 +18,13 @@ const SCALE = 0.5
 const asked = new URLSearchParams(location.search)
 const theme = asked.get('theme') ?? 'dark'
 const rows = Number(asked.get('rows') ?? 0)
+const at = Number(asked.get('at') ?? 0)
 
 function filled(scene: Scene): Scene {
+  if (scene.progress?.stages && rows) {
+    const stages = Array.from({ length: rows }, (_, i) => ({ words: `App ${i + 1}`, state: i < at ? 'done' : i === at ? 'now' : '' }))
+    return { ...scene, progress: { ...scene.progress, stages } }
+  }
   const some = scene.list?.rows
   if (!scene.list || !some?.length || !rows) return scene
   const many = Array.from({ length: rows }, (_, i) => ({ ...some[i % some.length], id: String(i), icon }))
