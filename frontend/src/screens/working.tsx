@@ -1,6 +1,7 @@
 // Work under way and how it ended.
 
 import { useRef } from 'react'
+import { Bar } from '../Bar'
 import { Heading, type ScreenProps } from '../parts'
 import { useFollow } from '../useFollow'
 import type { Stage } from '../wire'
@@ -18,14 +19,7 @@ export function Working({ scene }: ScreenProps) {
         <Heading scene={scene} />
         {work && (
           <>
-            <div
-              className={`track ${work.measured ? '' : 'searching'}`}
-              role="progressbar"
-              aria-label={scene.title}
-              aria-valuenow={work.measured ? work.percent : undefined}
-            >
-              <div className="fill" style={{ width: work.measured ? `${work.percent}%` : undefined }} />
-            </div>
+            <Bar work={work} title={scene.title} />
             <p className="status" role="status">{work.status}</p>
           </>
         )}

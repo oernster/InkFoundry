@@ -251,9 +251,10 @@ func (v *setupVisit) found() string {
 	return "You find it " + strings.Join(places, " and ") + "."
 }
 
-// opened starts InkFoundry; setup ends once its window is there.
+// opened starts InkFoundry; setup ends once its window is there. The page stays: InkFoundry shows
+// a bar of its own as it opens, so one here would make two (FR-135).
 func (v *setupVisit) opened(ctx context.Context) screen {
-	v.working("Opening InkFoundry", "Waiting for its window")
+	v.amend(func(now *Scene) { now.Actions, now.Note = []Action{}, "InkFoundry is opening" })
 	if err := v.Setup.Computer.Open(ctx); err != nil {
 		return v.trouble(err, v.begin)
 	}

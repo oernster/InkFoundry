@@ -13,6 +13,9 @@ import (
 // errLookAgain is a question the user gave up, to have the tablet looked for afresh.
 var errLookAgain = errors.New("the user chose to look for the tablet again")
 
+// slowTitle is over a question that has had no answer yet.
+const slowTitle = "Waiting for the tablet"
+
 // read asks the tablet something while the page says so. A tablet that sleeps or whose cable came
 // out can take minutes to be given up, so once it is slow the page says what to do and offers to
 // look for it afresh.
@@ -42,7 +45,7 @@ func (s *Session) waiting(giveUp func()) {
 	s.Log.Line("the tablet is slow to answer")
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	s.scene.Title = "Waiting for the tablet"
+	s.scene.Title = slowTitle
 	s.scene.Lead = "It may be asleep or its cable may have come out. Press its power button once. InkFoundry keeps trying."
 	s.scene.Actions = []Action{goAhead("again", "Look again")}
 	s.now = map[string]func(){"again": giveUp}

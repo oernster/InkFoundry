@@ -8,7 +8,8 @@ package window
 type Scene struct {
 	// Serial rises with every change, so the page can drop one that arrives late.
 	Serial int `json:"serial"`
-	// Page stays the same while one screen only changes what it shows.
+	// Page stays the same while one screen only changes what it shows, as does work that follows
+	// on other work.
 	Page int `json:"page"`
 	// Screen names the layout.
 	Screen string `json:"screen"`

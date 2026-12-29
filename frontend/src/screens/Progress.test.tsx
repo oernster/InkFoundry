@@ -2,7 +2,7 @@ import { act, screen } from '@testing-library/react'
 import { afterEach, expect, test, vi } from 'vitest'
 import { opened } from '../testing/opened'
 import { scenes } from '../testing/program'
-import { FULL_MS } from '../useFullBar'
+import { FOUND_MS, FULL_MS } from '../useFullBar'
 
 const bar = () => screen.getByRole('progressbar')
 const title = () => screen.getByRole('heading').textContent
@@ -39,6 +39,22 @@ test('the bar fills before a good verdict takes its place', async () => {
   expect(bar().getAttribute('aria-valuenow')).toBe('100')
   act(() => void vi.advanceTimersByTime(FULL_MS))
   expect(title()).toBe(scenes.setupdone.title)
+})
+
+test('work that follows on a search keeps its bar, which then fills before the list', async () => {
+  const program = await opened('finding')
+  const first = bar()
+  act(() => program.show(scenes.waiting, { page: 1 }))
+  expect(bar()).toBe(first)
+  act(() => program.show(scenes.installing, { page: 1 }))
+  expect(bar()).toBe(first)
+  act(() => program.show(scenes.waiting, { page: 2 }))
+  vi.useFakeTimers()
+  act(() => program.show(scenes.apps, { page: 3 }))
+  expect(bar().className).toContain('full')
+  expect(title()).toBe(scenes.waiting.title)
+  act(() => void vi.advanceTimersByTime(FOUND_MS))
+  expect(title()).toBe(scenes.apps.title)
 })
 
 test('a verdict that something failed is not kept waiting', async () => {

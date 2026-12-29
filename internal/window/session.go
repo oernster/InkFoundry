@@ -228,18 +228,38 @@ func (s *Session) set(scene Scene, now map[string]func()) {
 	s.hand()
 }
 
-// work turns to the progress of something under way. A button there acts at once, by now.
+// work shows the progress of something under way. A button there acts at once, by now. Work that
+// follows on other work stays on its page, so one bar runs through all of it (FR-135).
 func (s *Session) work(scene Scene, now map[string]func()) {
 	scene.Screen = screenProgress
 	if now == nil {
 		now = map[string]func(){}
 	}
-	s.turnTo(scene, now)
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	scene.Page, scene.Serial = s.scene.Page, s.scene.Serial
+	if !s.goesOn(scene.Progress) {
+		scene.Page++
+	}
+	s.set(scene, now)
 }
 
-// working is work that offers nothing and has no stages to show.
+// goesOn tells whether work carries on the bar that is shown; s.mu is held. A bar that measured
+// something cannot turn into one that does not: that work was broken off.
+func (s *Session) goesOn(next *Progress) bool {
+	return s.scene.Screen == screenProgress && (next.Measured || !s.scene.Progress.Measured)
+}
+
+// working is work that offers nothing and has no stages to show. In the middle of other work the
+// title stays, so that only the words under the bar change.
 func (s *Session) working(title, status string) {
-	s.work(Scene{Title: title, Progress: &Progress{Status: status}}, nil)
+	next := &Progress{Status: status}
+	s.mu.Lock()
+	if s.goesOn(next) && s.scene.Title != slowTitle {
+		title = s.scene.Title
+	}
+	s.mu.Unlock()
+	s.work(Scene{Title: title, Progress: next}, nil)
 }
 
 // amend changes what the page shows without turning it.

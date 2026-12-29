@@ -602,11 +602,14 @@ move to a progress screen naming the step now running, the app and the bytes
 done.
 Verified by: `frontend/src/screens/Progress.test.tsx`
 
-**FR-135 The bar goes one way.** While the window shows work whose length is known, its bar
-shall start at nought, glide from one step to the next and never go back, also when a copy
-begins again. When the work went well, the bar shall reach its end before the verdict takes
-its place. If the work fails, then the verdict shall come at once.
-Verified by: `internal/window/bar_test.go::TestTheBarNeverGoesBack`,
+**FR-135 One bar, one way.** While work is under way, the window shall show one bar, which
+starts at nought, glides from one step to the next and never goes back, also when a copy
+begins again. When work follows on other work with nothing asked in between, the window shall
+carry on the same bar: from opening to the list of apps there is one. When the work went well,
+the bar shall reach its end before what it led to takes its place. If the work fails, then the
+window shall say so at once. When setup opens InkFoundry, setup shall show no bar for it.
+Verified by: `internal/window/bar_test.go::TestOpeningHasOneBar`,
+`internal/window/bar_test.go::TestTheBarNeverGoesBack`,
 `frontend/src/screens/Progress.test.tsx`
 
 **FR-129 The step under way stays in sight.** While the steps are more than the window can

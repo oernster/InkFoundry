@@ -51,7 +51,9 @@ func TestAFirstInstall(t *testing.T) {
 	v.see(installed18).says("in the Start menu and on the desktop", "you can delete it").keep("setupdone").offers("Close", "Open InkFoundry")
 	did(t, c, "PutProgram KeepSetup Enter SetExtras")
 	same(t, "the shortcuts", c.Now.Extras, application.Extras{StartMenu: true, Desktop: true})
-	v.press("Open InkFoundry").see("Opening InkFoundry").closes()
+	v.press("Open InkFoundry").until("the page with its buttons gone", func(s Scene) bool { return s.Note == "InkFoundry is opening" }).offers()
+	same(t, "no second bar", v.now.Progress == nil, true)
+	v.closes()
 }
 
 func TestAnInstallWithoutShortcuts(t *testing.T) {

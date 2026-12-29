@@ -7,28 +7,50 @@ import (
 	"inkfoundry/internal/application"
 )
 
-// steady watches the bar of every visit (FR-135): on one page it never goes back, nor does it change
-// from one that only moves to one that measures.
+// steady watches the bar of every visit (FR-135): it never goes back; work that follows on other work
+// carries on the same bar, on the same page.
 type steady struct {
 	sync.Mutex
-	page int
-	last *Progress
+	last Scene
 }
 
 func (b *steady) watch(t *testing.T, s Scene) {
 	b.Lock()
 	defer b.Unlock()
 	before := b.last
-	if s.Page != b.page {
-		before = nil
-	}
-	b.page, b.last = s.Page, s.Progress
-	if before == nil || s.Progress == nil {
+	b.last = s
+	if before.Progress == nil || s.Progress == nil {
 		return
 	}
-	if s.Progress.Measured != before.Measured || s.Progress.Percent < before.Percent {
-		t.Errorf("%s: the bar went from %+v to %+v", s.Title, *before, *s.Progress)
+	brokenOff := before.Progress.Measured && !s.Progress.Measured
+	if s.Page != before.Page {
+		if !brokenOff {
+			t.Errorf("%s: a second bar follows the one of %s", s.Title, before.Title)
+		}
+		return
 	}
+	if brokenOff || s.Progress.Percent < before.Progress.Percent {
+		t.Errorf("%s: the bar went from %+v to %+v", s.Title, *before.Progress, *s.Progress)
+	}
+}
+
+// TestOpeningHasOneBar follows a visit from its first bar to the list of apps.
+func TestOpeningHasOneBar(t *testing.T) {
+	t.Parallel()
+	v := returning(t).begin().see("Finding your tablet")
+	page := v.now.Page
+	said := map[string]bool{}
+	v.until("the end of the bar", func(s Scene) bool {
+		if s.Progress == nil {
+			return true
+		}
+		same(t, "the page of "+s.Progress.Status, s.Page, page)
+		same(t, "the title of "+s.Progress.Status, s.Title, "Finding your tablet")
+		said[s.Progress.Status] = true
+		return false
+	})
+	same(t, "it leads to", v.now.Title, "Choose your apps")
+	same(t, "the tablet is read under the same bar", said["Reading the tablet"], true)
 }
 
 // TestTheBarNeverGoesBack is a copy that begins again after a lost connection.
