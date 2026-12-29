@@ -30,7 +30,6 @@ export function App() {
   const [about, setAbout] = useState<AboutWords | null>(null)
   const [over, setOver] = useState<Over>(null)
   useKeyboard(shell)
-  useAutoScroll(reading, over === 'licence')
 
   useEffect(() => {
     // Scenes can arrive out of order: the first is asked for, the rest are sent.
@@ -45,6 +44,8 @@ export function App() {
   }, [])
 
   const page = scene?.page ?? 0
+  // What is only there to be read reads itself. A screen with something to choose never moves.
+  useAutoScroll(reading, over ?? (scene?.screen === 'verdict' ? `verdict ${page}` : null))
   const text = typed.page === page ? typed.text : (scene?.field?.value ?? '')
   const type = (next: string) => setTyped({ page, text: next })
   const calls: Calls = {

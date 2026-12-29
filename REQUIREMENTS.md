@@ -584,11 +584,13 @@ Verified by: `internal/application/closing_test.go::TestClosingDuringPreparation
 
 **FR-114 About.** The window shall offer About, with the version, the licence, the
 libraries used directly and credit to the authors of xovi, AppLoad and remagic,
-plus the donation button the other apps' sites carry.
+plus the donation button the other apps' sites carry. That InkFoundry is not made or
+endorsed by reMarkable shall stand under its title and stay in view.
 Verified by: `frontend/src/screens/About.test.tsx`
 
-**FR-115 The licence reads itself.** While the licence shows, the window shall hold it
-still for 5 seconds, then move it slowly to its end and back; when the user scrolls,
+**FR-115 What is only read reads itself.** While About, the licence or a verdict is longer
+than the window can show, the window shall hold it still for 5 seconds, then move it slowly
+to its end and back. The title of About and of a verdict shall stay in view. When the user scrolls,
 presses a key or clicks, it shall stay still for 2.5 seconds, then go on from there.
 Verified by: `frontend/src/useAutoScroll.test.tsx`
 

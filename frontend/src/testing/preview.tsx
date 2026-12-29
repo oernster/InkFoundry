@@ -1,6 +1,7 @@
 // Shows the kept scenes to a person. With ?scene=<name> it is that one, whole; without, a sheet of
 // all of them, else of those named in ?only=<a,b>. &theme=<light or dark> chooses the look and
-// &rows=<n> fills the list of apps, also while they are installed, with &at=<n> of them under way.
+// &rows=<n> fills the list of apps, also while they are installed, with &at=<n> of them under way,
+// then in the verdict. It gives About as many credits.
 
 import { createRoot } from 'react-dom/client'
 import { App } from '../App'
@@ -24,6 +25,10 @@ function filled(scene: Scene): Scene {
   if (scene.progress?.stages && rows) {
     const stages = Array.from({ length: rows }, (_, i) => ({ words: `App ${i + 1}`, state: i < at ? 'done' : i === at ? 'now' : '' }))
     return { ...scene, progress: { ...scene.progress, stages } }
+  }
+  if (scene.verdict?.results && rows) {
+    const results = Array.from({ length: rows }, (_, i) => ({ name: `App ${i + 1}`, ok: true, words: 'installed' }))
+    return { ...scene, verdict: { ...scene.verdict, results } }
   }
   const some = scene.list?.rows
   if (!scene.list || !some?.length || !rows) return scene
@@ -52,6 +57,7 @@ function Sheet() {
 const name = asked.get('scene')
 if (name) {
   localStorage.setItem('theme', theme)
-  standIn(filled(scenes[name]))
+  const credits = Array.from({ length: rows }, (_, i) => ({ title: `Credit ${i + 1}`, lines: ['A library by its author, MIT'] }))
+  standIn(filled(scenes[name]), rows ? credits : undefined)
 }
 createRoot(document.getElementById('root')!).render(name ? <App /> : <Sheet />)

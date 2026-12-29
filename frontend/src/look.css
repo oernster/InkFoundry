@@ -89,8 +89,11 @@ input:checked + .check::after { transform: rotate(45deg) scale(1); }
 .app.update .s { color: var(--accent); font-weight: 600; }
 .app .btn { background: var(--panel); }
 
-/* progress */
+/* what stays in sight while the rest goes by beneath it */
 .overseen { position: sticky; top: 0; background: var(--surface); padding-bottom: 6px; }
+.overseen > p:last-child { margin-bottom: 0; }
+
+/* progress */
 .track { height: 9px; background: var(--raised); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; margin: 14px 0 9px; }
 .track.searching .fill { width: 30%; animation: searching 1.6s ease-in-out infinite alternate; }
 @keyframes searching { to { margin-left: 70%; } }
@@ -140,8 +143,8 @@ input:checked + .check::after { transform: rotate(45deg) scale(1); }
 .appcard img { width: 96px; height: 96px; }
 
 /* about */
-.aboutpage { display: grid; grid-template-columns: 1fr 210px; gap: 34px; align-items: center; }
-.donate { padding: 12px; align-items: center; }
+.aboutpage { display: grid; grid-template-columns: 1fr 210px; gap: 34px; align-items: start; }
+.donate { padding: 12px; align-items: center; position: sticky; top: 0; }
 .donate img { width: 170px; }
 /* A column in the middle, as wide as most of the licence's lines; its few longer ones run on past it.
    The scroll bar's room is kept on both sides, else the bar would push the column off the middle. */

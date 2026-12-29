@@ -23,7 +23,7 @@ export interface Program {
   show: (scene: Scene, change?: Partial<Scene>) => void
 }
 
-export function standIn(first: Scene): Program {
+export function standIn(first: Scene, credits = words.credits): Program {
   const asked: string[] = []
   let serial = 1
   let refusal = ''
@@ -41,7 +41,7 @@ export function standIn(first: Scene): Program {
         Tick: (page, name, on) => answer(`tick ${page} [${name}] ${on}`, undefined),
         CheckForUpdates: () => answer('check', undefined),
         UpdateNow: () => answer('update', undefined),
-        About: () => answer('about', words),
+        About: () => answer('about', { ...words, credits }),
         Donate: () => answer('donate', undefined),
       },
     },

@@ -7,15 +7,17 @@ export function About({ about, donate }: { about: Words; donate: () => void }) {
   return (
     <div className="aboutpage">
       <div>
-        <h1>{about.name} {about.version}</h1>
-        <p className="lead">{about.by}</p>
+        <div className="overseen">
+          <h1>{about.name} {about.version}</h1>
+          <p className="lead">{about.by}</p>
+          <p className="lead">{about.disclaimer}</p>
+        </div>
         {about.credits.map((credit) => (
           <div key={credit.title} className="box">
             <b className="boxtitle">{credit.title}</b>
             {credit.lines.map((line) => <div key={line}>{line}</div>)}
           </div>
         ))}
-        <p className="lead small gap">{about.disclaimer}</p>
       </div>
       <button type="button" className="choice donate" onClick={donate}>
         <img src={donateIcon} alt="Donate" />

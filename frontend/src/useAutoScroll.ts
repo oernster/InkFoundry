@@ -5,15 +5,16 @@ import { TICK_MS, autoScrollTick, initialAutoScrollState, suspended } from './au
 import { byHand } from './byHand'
 
 /**
- * useAutoScroll has a surface read itself while on is true, afresh each time it becomes so.
+ * useAutoScroll has a surface read itself while it shows what is named, afresh for each name. With
+ * null it stays still.
  *
  * It does not look at prefers-reduced-motion: on Windows that follows the general animation switch,
  * which people turn off for speed. Whoever wants the text still touches it.
  */
-export function useAutoScroll(surface: RefObject<HTMLElement | null>, on: boolean): void {
+export function useAutoScroll(surface: RefObject<HTMLElement | null>, shows: string | null): void {
   useEffect(() => {
     const node = surface.current
-    if (!on || !node) return
+    if (shows === null || !node) return
     let state = initialAutoScrollState()
     const stop = byHand(node, () => { state = suspended(state) })
     const timer = window.setInterval(() => {
@@ -25,5 +26,5 @@ export function useAutoScroll(surface: RefObject<HTMLElement | null>, on: boolea
       window.clearInterval(timer)
       stop()
     }
-  }, [surface, on])
+  }, [surface, shows])
 }

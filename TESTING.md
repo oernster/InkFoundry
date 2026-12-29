@@ -66,7 +66,7 @@ The gate counts the unrun statements rather than reading the total, which rounds
   reaches a file or the log.
 - **The commands.** `cmd/package` and `cmd/catalogue` against made-up repositories and
   a made-up GitHub, with everything that must be refused.
-- **The page.** Each kind of screen, the keyboard, the licence that reads itself, the list
+- **The page.** Each kind of screen, the keyboard, the screens that read themselves, the list
   of steps that follows the one under way.
 - **The structure.** The invariants listed in [ARCHITECTURE.md](ARCHITECTURE.md).
 

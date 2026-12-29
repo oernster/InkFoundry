@@ -1,4 +1,4 @@
-// The licence reads itself. jsdom has no layout, so the surface's measures are stood in for.
+// What is only there to be read reads itself. jsdom has no layout, so the surface's measures are stood in for.
 
 import { act, fireEvent, screen } from '@testing-library/react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
@@ -50,11 +50,28 @@ test.each([
   expect(text.scrollTop).toBeGreaterThan(left)
 })
 
-test('nothing else moves by itself', async () => {
+test('About reads itself, afresh when the licence leads back to it', async () => {
   const text = await licence()
   press('Back')
-  expect(vi.getTimerCount()).toBe(0)
-  wait(START_HOLD_MS + A_WHILE)
+  const about = screen.getByRole('main')
+  expect(about).not.toBe(text)
+  wait(START_HOLD_MS - TICK_MS)
+  expect(about.scrollTop).toBe(0)
+  wait(A_WHILE)
+  expect(about.scrollTop).toBeGreaterThan(0)
   expect(text.scrollTop).toBe(0)
+})
+
+test('how an install ended reads itself', async () => {
+  vi.useFakeTimers({ shouldAdvanceTime: true })
+  await opened('verdict')
+  wait(START_HOLD_MS + A_WHILE)
+  expect(screen.getByRole('main').scrollTop).toBeGreaterThan(0)
+})
+
+test.each(['welcome', 'apps', 'installing'])('%s has something to do or to follow, so it stays still', async (scene) => {
+  vi.useFakeTimers({ shouldAdvanceTime: true })
+  await opened(scene)
+  wait(START_HOLD_MS + A_WHILE)
   expect(screen.getByRole('main').scrollTop).toBe(0)
 })

@@ -56,8 +56,10 @@ export function Ending({ scene }: ScreenProps) {
   if (!end) return <Heading scene={scene} />
   return (
     <div className="centred">
-      <div className={`verdict ${end.good ? 'good' : 'bad'}`} aria-hidden="true">{end.good ? '\u2713' : '\u26A0'}</div>
-      <Heading scene={scene} />
+      <div className="overseen">
+        <div className={`verdict ${end.good ? 'good' : 'bad'}`} aria-hidden="true">{end.good ? '\u2713' : '\u26A0'}</div>
+        <Heading scene={scene} />
+      </div>
       {end.results && (
         <ul className="results box">
           {end.results.map((one) => (
